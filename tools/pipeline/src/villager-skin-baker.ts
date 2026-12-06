@@ -683,6 +683,157 @@ function generateSafariScout(): GeneratedSkin {
   return { argbPixels: px, slimArms: false };
 }
 
+function generateArcaneCartographer(): GeneratedSkin {
+  const px = new Uint32Array(SKIN_WIDTH * SKIN_HEIGHT);
+  const skin = 0xfff2c6aa;
+  const skinShade = shade(skin, 0.87);
+  const hair = 0xff6b7384;
+  const hairShade = shade(hair, 0.78);
+  const hairHi = shade(hair, 1.15);
+  const indigo = 0xff34427a;
+  const indigoShade = 0xff222b54;
+  const gold = 0xffe3bd5e;
+  const leather = 0xff4a2f1d;
+
+  paintAnimeFaceBase(px, skin, skinShade, 0xff2868b8, hairShade, false);
+  paintHair(px, 2, hair, hairShade, hairHi, false, skin);
+
+  const outfit: OutfitPalette = {
+    shirt: indigo,
+    shirtShade: indigoShade,
+    trim: gold,
+    apron: 0xfff4efe4,
+    belt: leather,
+    buckle: gold,
+    sleevesRolled: false
+  };
+  paintProfessionHeadgear(px, "cartographer", outfit, true);
+  paintShadedTorso(px, skin, outfit);
+  paintProfessionTorsoOverlay(px, "cartographer", outfit);
+
+  paintArm(px, 40, 16, 40, 32, 3, skin, skinShade, outfit);
+  paintArm(px, 32, 48, 48, 48, 3, skin, skinShade, outfit);
+  paintLeg(px, 0, 16, 0, 32, 0xff2b384f, 0xff1e2738, leather, 0xff2e1b10, outfit);
+  paintLeg(px, 16, 48, 0, 48, 0xff2b384f, 0xff1e2738, leather, 0xff2e1b10, outfit);
+
+  return { argbPixels: px, slimArms: true };
+}
+
+function generateMasterTinkerer(): GeneratedSkin {
+  const px = new Uint32Array(SKIN_WIDTH * SKIN_HEIGHT);
+  const skin = 0xffc68a62;
+  const skinShade = shade(skin, 0.87);
+  const hair = 0xff2b2220;
+  const hairShade = shade(hair, 0.78);
+  const hairHi = shade(hair, 1.15);
+  const coat = 0xff5a555e;
+  const coatShade = 0xff3b373e;
+  const amber = 0xffd98236;
+  const apron = 0xff6e4326;
+  const leather = 0xff3d2515;
+
+  paintAnimeFaceBase(px, skin, skinShade, 0xff9a6628, hairShade, false);
+  paintHair(px, 0, hair, hairShade, hairHi, true, skin);
+
+  const outfit: OutfitPalette = {
+    shirt: coat,
+    shirtShade: coatShade,
+    trim: amber,
+    apron,
+    belt: leather,
+    buckle: 0xffc5ccd6,
+    sleevesRolled: true
+  };
+  paintProfessionHeadgear(px, "armorer", outfit, true);
+  paintShadedTorso(px, skin, outfit);
+  paintProfessionTorsoOverlay(px, "armorer", outfit);
+  // Brass gadget pouch on chest
+  fillRect(px, 22, 24, 4, 2, 0xff38b2ac);
+
+  paintArm(px, 40, 16, 40, 32, 4, skin, skinShade, outfit);
+  paintArm(px, 32, 48, 48, 48, 4, skin, skinShade, outfit);
+  paintLeg(px, 0, 16, 0, 32, 0xff3e352d, 0xff2b251f, 0xff242934, 0xff191c24, outfit);
+  paintLeg(px, 16, 48, 0, 48, 0xff3e352d, 0xff2b251f, 0xff242934, 0xff191c24, outfit);
+
+  return { argbPixels: px, slimArms: false };
+}
+
+function generateBotanistHerbalist(): GeneratedSkin {
+  const px = new Uint32Array(SKIN_WIDTH * SKIN_HEIGHT);
+  const skin = 0xfffadbc8;
+  const skinShade = shade(skin, 0.87);
+  const hair = 0xff8c512d;
+  const hairShade = shade(hair, 0.78);
+  const hairHi = shade(hair, 1.15);
+  const moss = 0xff4e7d47;
+  const mossShade = 0xff365831;
+  const lavender = 0xffb784d8;
+  const leather = 0xff5a3a22;
+
+  paintAnimeFaceBase(px, skin, skinShade, 0xff2a8a5c, hairShade, true);
+  paintHair(px, 3, hair, hairShade, hairHi, false, skin);
+
+  const outfit: OutfitPalette = {
+    shirt: moss,
+    shirtShade: mossShade,
+    trim: lavender,
+    apron: 0xffd8cdb8,
+    belt: leather,
+    buckle: 0xffe4b44b,
+    sleevesRolled: false
+  };
+  paintProfessionHeadgear(px, "farmer", outfit, false);
+  paintShadedTorso(px, skin, outfit);
+  fillRect(px, 21, 36, 6, 9, 0xfff0eadc);
+  fillRect(px, 22, 38, 4, 1, lavender);
+
+  paintArm(px, 40, 16, 40, 32, 3, skin, skinShade, outfit);
+  paintArm(px, 32, 48, 48, 48, 3, skin, skinShade, outfit);
+  paintLeg(px, 0, 16, 0, 32, 0xff36453a, 0xff263129, leather, 0xff3a2414, outfit);
+  paintLeg(px, 16, 48, 0, 48, 0xff36453a, 0xff263129, leather, 0xff3a2414, outfit);
+
+  return { argbPixels: px, slimArms: true };
+}
+
+function generateBattleVeteran(): GeneratedSkin {
+  const px = new Uint32Array(SKIN_WIDTH * SKIN_HEIGHT);
+  const skin = 0xff9e6443;
+  const skinShade = shade(skin, 0.87);
+  const hair = 0xffd9dfe8;
+  const hairShade = shade(hair, 0.78);
+  const hairHi = shade(hair, 1.15);
+  const crimson = 0xff9e2f38;
+  const crimsonShade = 0xff6e1f26;
+  const silver = 0xffd4dce6;
+  const leather = 0xff2c2628;
+
+  paintAnimeFaceBase(px, skin, skinShade, 0xff7948a6, hairShade, false);
+  paintHair(px, 1, hair, hairShade, hairHi, true, skin);
+  // Crimson battle headband across hat layer
+  fillRect(px, 32, 9, 32, 2, crimson);
+  fillRect(px, 43, 9, 2, 1, silver);
+
+  const outfit: OutfitPalette = {
+    shirt: crimson,
+    shirtShade: crimsonShade,
+    trim: silver,
+    apron: 0xff2b303a,
+    belt: leather,
+    buckle: 0xffffd66b,
+    sleevesRolled: true
+  };
+  paintShadedTorso(px, skin, outfit);
+  fillRect(px, 20, 36, 8, 2, crimsonShade);
+  fillRect(px, 23, 36, 2, 7, silver);
+
+  paintArm(px, 40, 16, 40, 32, 4, skin, skinShade, outfit);
+  paintArm(px, 32, 48, 48, 48, 4, skin, skinShade, outfit);
+  paintLeg(px, 0, 16, 0, 32, 0xff242934, 0xff181b22, leather, 0xff443c3f, outfit);
+  paintLeg(px, 16, 48, 0, 48, 0xff242934, 0xff181b22, leather, 0xff443c3f, outfit);
+
+  return { argbPixels: px, slimArms: false };
+}
+
 function generateVillagerFromSpec(spec: SkinSpec): GeneratedSkin {
   const px = new Uint32Array(SKIN_WIDTH * SKIN_HEIGHT);
   const skin = SKIN_BASE[floorMod(spec.skinIdx, SKIN_BASE.length)]!;
@@ -864,12 +1015,16 @@ function createBaseNpcComponents(family: string[]): Record<string, unknown> {
   };
 }
 
-function buildBpVillagerEntity(villagers: BakedSkinEntry[]): Record<string, unknown> {
+function buildBpVariantNpcEntity(
+  identifier: string,
+  families: string[],
+  entries: BakedSkinEntry[]
+): Record<string, unknown> {
   const componentGroups: Record<string, unknown> = {};
   const randomize: Array<{ weight: number; add: { component_groups: string[] } }> = [];
 
-  for (let i = 0; i < villagers.length; i++) {
-    const entry = villagers[i]!;
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i]!;
     const groupId = `livingrealms:variant_${String(i).padStart(2, "0")}`;
     componentGroups[groupId] = {
       "minecraft:variant": { value: i },
@@ -887,16 +1042,16 @@ function buildBpVillagerEntity(villagers: BakedSkinEntry[]): Record<string, unkn
     format_version: "1.21.50",
     "minecraft:entity": {
       description: {
-        identifier: "livingrealms:npc_villager",
+        identifier,
         is_spawnable: true,
         is_summonable: true,
         is_experimental: false
       },
       component_groups: componentGroups,
       components: {
-        ...createBaseNpcComponents(["livingrealms_npc", "villager", "mob"]),
+        ...createBaseNpcComponents(families),
         "minecraft:variant": { value: 0 },
-        "minecraft:mark_variant": { value: villagers[0]?.slimArms ? 1 : 0 }
+        "minecraft:mark_variant": { value: entries[0]?.slimArms ? 1 : 0 }
       },
       events: {
         "minecraft:entity_spawned": {
@@ -1089,15 +1244,32 @@ export async function bakeVillagerSkins(opts: {
     generateNurseJoy()
   );
 
-  const safariScoutEntry = await writeSkin(
-    {
-      id: "traveler_safari_scout",
-      role: "traveler",
-      archetype: "safari_scout",
-      slimArms: false
-    },
-    generateSafariScout()
-  );
+  const travelerArchetypes: Array<{
+    id: string;
+    archetype: string;
+    generator: () => GeneratedSkin;
+  }> = [
+    { id: "traveler_0", archetype: "safari_scout", generator: generateSafariScout },
+    { id: "traveler_1", archetype: "arcane_cartographer", generator: generateArcaneCartographer },
+    { id: "traveler_2", archetype: "master_tinkerer", generator: generateMasterTinkerer },
+    { id: "traveler_3", archetype: "botanist_herbalist", generator: generateBotanistHerbalist },
+    { id: "traveler_4", archetype: "battle_veteran", generator: generateBattleVeteran }
+  ];
+
+  const travelerEntries: BakedSkinEntry[] = [];
+  for (const spec of travelerArchetypes) {
+    const skin = spec.generator();
+    const entry = await writeSkin(
+      {
+        id: spec.id,
+        role: "traveler",
+        archetype: spec.archetype,
+        slimArms: skin.slimArms
+      },
+      skin
+    );
+    travelerEntries.push(entry);
+  }
 
   const villagerEntries: BakedSkinEntry[] = [];
   for (let i = 0; i < opts.villagerCount; i++) {
@@ -1163,27 +1335,32 @@ export async function bakeVillagerSkins(opts: {
     }
   );
 
-  // Emit BP & RP files for Traveler (Safari Scout)
+  // Emit BP & RP files for Traveling Merchants (variants 0..4)
   await writeJson(
     path.join(opts.bpOutDir, "entities", "npc_traveler.json"),
-    buildBpSingleNpcEntity({
-      identifier: "livingrealms:npc_traveler",
-      families: ["livingrealms_npc", "traveler", "mob"],
-      variant: 0,
-      markVariant: safariScoutEntry.slimArms ? 1 : 0
-    })
+    buildBpVariantNpcEntity(
+      "livingrealms:npc_traveler",
+      ["livingrealms_npc", "traveler", "mob"],
+      travelerEntries
+    )
   );
+  const travelerTextures: Record<string, string> = {};
+  const travelerSkinArrayRefs: string[] = [];
+  for (const t of travelerEntries) {
+    travelerTextures[t.id] = t.texturePath;
+    travelerSkinArrayRefs.push(`Texture.${t.id}`);
+  }
   await writeJson(
     path.join(opts.rpOutDir, "entity", "npc_traveler.entity.json"),
     buildRpClientEntity({
       identifier: "livingrealms:npc_traveler",
-      textures: { safari_scout: safariScoutEntry.texturePath },
+      textures: travelerTextures,
       geometry: {
         wide: "geometry.livingrealms.humanoid_wide",
         slim: "geometry.livingrealms.humanoid_slim"
       },
       renderControllerId: "controller.render.livingrealms.npc_traveler",
-      alphaBlend: safariScoutEntry.alphaBlend,
+      alphaBlend: travelerEntries.some((t) => t.alphaBlend),
       spawnEgg: { base_color: "#C8B078", overlay_color: "#28965A" }
     })
   );
@@ -1202,7 +1379,7 @@ export async function bakeVillagerSkins(opts: {
               "Array.geos": ["Geometry.wide", "Geometry.slim"]
             },
             textures: {
-              "Array.skins": ["Texture.safari_scout"]
+              "Array.skins": travelerSkinArrayRefs
             }
           },
           geometry: "Array.geos[query.mark_variant]",
@@ -1217,7 +1394,11 @@ export async function bakeVillagerSkins(opts: {
   if (villagerEntries.length > 0) {
     await writeJson(
       path.join(opts.bpOutDir, "entities", "npc_villager.json"),
-      buildBpVillagerEntity(villagerEntries)
+      buildBpVariantNpcEntity(
+        "livingrealms:npc_villager",
+        ["livingrealms_npc", "villager", "mob"],
+        villagerEntries
+      )
     );
 
     const villagerTextures: Record<string, string> = {};
@@ -1270,7 +1451,7 @@ export async function bakeVillagerSkins(opts: {
 
   const langEntries: Array<[string, string]> = [
     ["entity.livingrealms:npc_nurse_joy.name", "Nurse Joy"],
-    ["entity.livingrealms:npc_traveler.name", "Safari Scout"]
+    ["entity.livingrealms:npc_traveler.name", "Traveling Merchant"]
   ];
   if (villagerEntries.length > 0) {
     langEntries.push(["entity.livingrealms:npc_villager.name", "Villager"]);

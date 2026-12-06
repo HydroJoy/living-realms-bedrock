@@ -7,7 +7,13 @@ import {
   type EntityInventoryComponent
 } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { ArchitectWorkbenchService, BIOME_THEME_UNLOCKS, EventBus } from "@living-realms/core";
+import {
+  ArchitectWorkbenchService,
+  BIOME_THEME_UNLOCKS,
+  ChunkClaimService,
+  EventBus,
+  TrainerProgressService
+} from "@living-realms/core";
 import { detectBiomeId } from "./biome-detect.js";
 
 const BIOME_DISCOVERY_LABELS: Record<string, { biomeName: string; themeName: string }> = {
@@ -80,11 +86,37 @@ function consumeItems(player: Player, itemId: string, count: number): void {
   }
 }
 
+function formatBadgeLabel(badgeId: string): string {
+  return badgeId
+    .split("_")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+async function openTrophyPedestal(
+  player: Player,
+  trainerProgressService?: TrainerProgressService
+): Promise<void> {
+  const badges = trainerProgressService?.getBadges(player.id) ?? [];
+  const form = new ActionFormData()
+    .title("Trophy Pedestal")
+    .body(
+      badges.length === 0
+        ? "No Gym Badges displayed yet.\n\nChallenge Gym Leaders across the world to earn badges for your Trophy Pedestal."
+        : `Trainer: ${player.name}\nBadges Earned: ${badges.length}\n\n${badges.map((b) => `- ${formatBadgeLabel(b)}`).join("\n")}`
+    )
+    .button("Close");
+  await form.show(player);
+}
+
 export function registerArchitectRuntime(deps: {
   architectService: ArchitectWorkbenchService;
   bus: EventBus;
+  claimService?: ChunkClaimService;
+  trainerProgressService?: TrainerProgressService;
 }): void {
-  const { architectService, bus } = deps;
+  const { architectService, bus, claimService, trainerProgressService } = deps;
   const discoveredByPlayer = new Map<string, Set<string>>();
 
   async function openWorkbench(player: Player): Promise<void> {
@@ -153,6 +185,51 @@ export function registerArchitectRuntime(deps: {
       ev.cancel = true;
       system.run(() => {
         void openWorkbench(ev.player);
+      });
+      return;
+    }
+
+    if (ev.itemStack?.typeId === "livingrealms:architect_chisel") {
+      const dimensionId = ev.block.dimension.id.replace(/^minecraft:/, "");
+      if (
+        claimService &&
+        !claimService.canPlayerModify(
+          ev.player.id,
+          dimensionId,
+          Math.floor(ev.block.location.x),
+          Math.floor(ev.block.location.z)
+        )
+      ) {
+        ev.cancel = true;
+        system.run(() => {
+          ev.player.sendMessage("[Architect] Cannot chisel blocks inside a claimed chunk.");
+        });
+        return;
+      }
+
+      const cycled = architectService.cycleChiselVariant(ev.player.id, ev.block.typeId);
+      if (cycled.ok && cycled.nextBlockId) {
+        ev.cancel = true;
+        const targetBlock = ev.block;
+        const nextBlockId = cycled.nextBlockId;
+        system.run(() => {
+          targetBlock.setType(nextBlockId);
+          ev.player.playSound("use.stone");
+        });
+      } else if (!cycled.ok && cycled.error) {
+        ev.cancel = true;
+        const msg = cycled.error;
+        system.run(() => {
+          ev.player.sendMessage(`[Architect] ${msg}`);
+        });
+      }
+      return;
+    }
+
+    if (ev.block.typeId === "livingrealms:trophy_pedestal") {
+      ev.cancel = true;
+      system.run(() => {
+        void openTrophyPedestal(ev.player, trainerProgressService);
       });
     }
   });

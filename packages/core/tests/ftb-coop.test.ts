@@ -353,12 +353,22 @@ describe("FTB Co-op Engine", () => {
       const events = new Set(
         (questsConfig.quests as QuestDef[]).map((q) => q.trigger.event)
       );
+      expect(questsConfig.quests).toHaveLength(25);
+      for (const ch of chapterIds) {
+        const count = (questsConfig.quests as QuestDef[]).filter(
+          (q) => q.chapterId === ch
+        ).length;
+        expect(count, `chapter ${ch} quest count`).toBe(5);
+      }
       expect(events.has("CHUNK_CLAIMED")).toBe(true);
       expect(events.has("POKEMON_CAUGHT")).toBe(true);
       expect(events.has("BACKPACK_CRAFTED")).toBe(true);
       expect(events.has("BIOME_DISCOVERED")).toBe(true);
       expect(events.has("BLOCK_ARCHITECTED")).toBe(true);
       expect(events.has("VILLAGER_INTERACTED")).toBe(true);
+      expect(events.has("TRAINER_DEFEATED")).toBe(true);
+      expect(events.has("WAYSTONE_UNLOCKED")).toBe(true);
+      expect(events.has("GRAVE_CLAIMED")).toBe(true);
     });
 
     it("completes quests for the whole team via EventBus while tracking individual reward claims", () => {

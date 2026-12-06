@@ -93,9 +93,9 @@ world.afterEvents.worldLoad.subscribe(() => {
   });
 
   registerPokemonRuntime({ partyStore, battleEngine, pvpEngine });
-  registerBackpackRuntime({ backpackStore });
+  registerBackpackRuntime({ backpackStore, partyStore });
   registerFtbRuntime({ teamStore, claimService, questEngine, teleportService, jade });
-  registerArchitectRuntime({ architectService, bus });
+  registerArchitectRuntime({ architectService, bus, claimService, trainerProgressService });
   registerVillagerRuntime({ villagerService, partyStore, architectService });
   registerQolRuntime({
     gravestoneService,

@@ -37,7 +37,7 @@ describe("palette-compiler", () => {
     });
 
     expect(result.biomeCount).toBe(6);
-    expect(result.blockCount).toBe(37);
+    expect(result.blockCount).toBe(42);
     expect(result.permutationCount).toBeLessThan(500);
     expect(result.permutationCount).toBeGreaterThanOrEqual(result.blockCount);
 
@@ -191,9 +191,14 @@ describe("palette-compiler", () => {
       "adobe_stucco",
       "adobe_terracotta_trim",
       "adobe_sun_brick",
-      "adobe_clay_lantern"
+      "adobe_clay_lantern",
+      "pokeball_display_case",
+      "trainer_plush_shelf",
+      "cozy_lantern_table",
+      "camp_hearth",
+      "trophy_pedestal"
     ];
-    expect(expectedBlocks).toHaveLength(37);
+    expect(expectedBlocks).toHaveLength(42);
     const allBlockFiles = await fs.readdir(path.join(bpOutDir, "blocks"));
     expect(allBlockFiles).toHaveLength(expectedBlocks.length);
     for (const slug of expectedBlocks) {
@@ -239,7 +244,16 @@ describe("palette-compiler", () => {
       { slug: "party_roster", maxStack: 1 },
       { slug: "coop_guidebook", maxStack: 1 },
       { slug: "leather_backpack", maxStack: 1 },
+      { slug: "iron_backpack", maxStack: 1 },
+      { slug: "gold_backpack", maxStack: 1 },
+      { slug: "diamond_backpack", maxStack: 1 },
+      { slug: "netherite_backpack", maxStack: 1 },
       { slug: "magnet_chip", maxStack: 16 },
+      { slug: "autofeed_chip", maxStack: 16 },
+      { slug: "crafting_chip", maxStack: 16 },
+      { slug: "void_filter_chip", maxStack: 16 },
+      { slug: "pokecare_chip", maxStack: 16 },
+      { slug: "architect_chisel", maxStack: 1 },
       { slug: "mystery_egg", maxStack: 1 },
       { slug: "fire_stone", maxStack: 16 },
       { slug: "water_stone", maxStack: 16 },
@@ -273,16 +287,25 @@ describe("palette-compiler", () => {
     ).toBe("livingrealms:poke_ball_projectile");
 
     // 6. Entities (backpack prop & poke ball projectile)
-    const backpackProp = JSON.parse(
-      await fs.readFile(path.join(bpOutDir, "entities/leather_backpack_prop.json"), "utf8")
-    );
-    expect(backpackProp["minecraft:entity"].description.identifier).toBe(
-      "livingrealms:leather_backpack_prop"
-    );
-    expect(backpackProp["minecraft:entity"].components["minecraft:inventory"]).toMatchObject({
-      inventory_size: 18,
-      container_type: "container"
-    });
+    const expectedBackpacks: Array<{ slug: string; slots: number }> = [
+      { slug: "leather", slots: 18 },
+      { slug: "iron", slots: 27 },
+      { slug: "gold", slots: 27 },
+      { slug: "diamond", slots: 27 },
+      { slug: "netherite", slots: 27 }
+    ];
+    for (const bp of expectedBackpacks) {
+      const bpProp = JSON.parse(
+        await fs.readFile(path.join(bpOutDir, `entities/${bp.slug}_backpack_prop.json`), "utf8")
+      );
+      expect(bpProp["minecraft:entity"].description.identifier).toBe(
+        `livingrealms:${bp.slug}_backpack_prop`
+      );
+      expect(bpProp["minecraft:entity"].components["minecraft:inventory"]).toMatchObject({
+        inventory_size: bp.slots,
+        container_type: "container"
+      });
+    }
     for (const ballSlug of ["poke_ball", "great_ball", "ultra_ball", "nest_ball", "dusk_ball"]) {
       const ballProj = JSON.parse(
         await fs.readFile(path.join(bpOutDir, `entities/${ballSlug}_projectile.json`), "utf8")
@@ -296,11 +319,20 @@ describe("palette-compiler", () => {
     // 7. Recipes
     for (const recipeSlug of [
       "architect_workbench",
+      "architect_chisel",
       "leather_backpack",
+      "iron_backpack",
+      "gold_backpack",
+      "diamond_backpack",
+      "netherite_backpack",
       "coop_guidebook",
       "party_roster",
       "poke_ball",
       "magnet_chip",
+      "autofeed_chip",
+      "crafting_chip",
+      "void_filter_chip",
+      "pokecare_chip",
       "great_ball",
       "ultra_ball",
       "nest_ball",
@@ -493,6 +525,23 @@ describe("palette-compiler", () => {
     expect(
       pbRc.render_controllers["controller.render.livingrealms.poke_ball_projectile"]
     ).toBeDefined();
+
+    await fs.access(path.join(bpOutDir, "features/amethyst_grotto_feature.json"));
+    await fs.access(path.join(bpOutDir, "feature_rules/overworld_amethyst_grotto_rule.json"));
+    for (const furnitureSlug of [
+      "pokeball_display_case",
+      "trainer_plush_shelf",
+      "cozy_lantern_table",
+      "camp_hearth",
+      "trophy_pedestal"
+    ]) {
+      const furnGeo = JSON.parse(
+        await fs.readFile(path.join(rpOutDir, `models/blocks/${furnitureSlug}.geo.json`), "utf8")
+      );
+      expect(furnGeo["minecraft:geometry"][0].description.identifier).toBe(
+        `geometry.livingrealms.${furnitureSlug}`
+      );
+    }
 
     const fogJson = JSON.parse(
       await fs.readFile(path.join(rpOutDir, "fogs/autumn_maple_grove.json"), "utf8")

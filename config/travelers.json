@@ -2,7 +2,9 @@
   "travelers": {
     "safari_scout": {
       "id": "safari_scout",
+      "variantIndex": 0,
       "displayName": "Safari Scout",
+      "specialty": "Balls, Stones & Mystery Eggs",
       "entityId": "livingrealms:npc_traveler",
       "trades": [
         {
@@ -193,6 +195,311 @@
           "costItemId": "minecraft:emerald",
           "costAmount": 8,
           "unlockTheme": "canyon_adobe"
+        }
+      ]
+    },
+    "arcane_cartographer": {
+      "id": "arcane_cartographer",
+      "variantIndex": 1,
+      "displayName": "Arcane Cartographer",
+      "specialty": "Blueprints, Waystones & Chisels",
+      "entityId": "livingrealms:npc_traveler",
+      "trades": [
+        {
+          "id": "architect_chisel",
+          "displayName": "Architect Chisel",
+          "itemId": "livingrealms:architect_chisel",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 4
+        },
+        {
+          "id": "architect_workbench",
+          "displayName": "Architect Workbench",
+          "itemId": "livingrealms:architect_workbench",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "waystone",
+          "displayName": "Waystone",
+          "itemId": "livingrealms:waystone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 12
+        },
+        {
+          "id": "compass",
+          "displayName": "Explorer Compass",
+          "itemId": "minecraft:compass",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 3
+        },
+        {
+          "id": "tudor_blueprint_scroll",
+          "displayName": "Tudor Blueprint Scroll",
+          "itemId": "livingrealms:tudor_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6,
+          "unlockTheme": "tudor"
+        },
+        {
+          "id": "sakura_zen_blueprint_scroll",
+          "displayName": "Sakura Zen Blueprint Scroll",
+          "itemId": "livingrealms:sakura_zen_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "sakura_zen"
+        },
+        {
+          "id": "lavender_cottage_blueprint_scroll",
+          "displayName": "Lavender Cottage Blueprint Scroll",
+          "itemId": "livingrealms:lavender_cottage_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "lavender_cottage"
+        },
+        {
+          "id": "frost_nordic_blueprint_scroll",
+          "displayName": "Frost Nordic Blueprint Scroll",
+          "itemId": "livingrealms:frost_nordic_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "frost_nordic"
+        },
+        {
+          "id": "canyon_adobe_blueprint_scroll",
+          "displayName": "Canyon Adobe Blueprint Scroll",
+          "itemId": "livingrealms:canyon_adobe_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "canyon_adobe"
+        }
+      ]
+    },
+    "master_tinkerer": {
+      "id": "master_tinkerer",
+      "variantIndex": 2,
+      "displayName": "Master Tinkerer",
+      "specialty": "Backpacks & Upgrade Chips",
+      "entityId": "livingrealms:npc_traveler",
+      "trades": [
+        {
+          "id": "leather_backpack",
+          "displayName": "Leather Backpack",
+          "itemId": "livingrealms:leather_backpack",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "iron_backpack",
+          "displayName": "Iron Backpack",
+          "itemId": "livingrealms:iron_backpack",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 16
+        },
+        {
+          "id": "magnet_chip",
+          "displayName": "Magnet Chip",
+          "itemId": "livingrealms:magnet_chip",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "autofeed_chip",
+          "displayName": "Auto-Feed Chip",
+          "itemId": "livingrealms:autofeed_chip",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "crafting_chip",
+          "displayName": "Portable Crafting Chip",
+          "itemId": "livingrealms:crafting_chip",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 10
+        },
+        {
+          "id": "void_filter_chip",
+          "displayName": "Void Filter Chip",
+          "itemId": "livingrealms:void_filter_chip",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "pokecare_chip",
+          "displayName": "Field Poke-Care Chip",
+          "itemId": "livingrealms:pokecare_chip",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 12
+        },
+        {
+          "id": "pc_terminal",
+          "displayName": "PC Terminal",
+          "itemId": "livingrealms:pc_terminal",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 14
+        }
+      ]
+    },
+    "botanist_herbalist": {
+      "id": "botanist_herbalist",
+      "variantIndex": 3,
+      "displayName": "Botanist Herbalist",
+      "specialty": "Biome Flora, Eggs & Healing",
+      "entityId": "livingrealms:npc_traveler",
+      "trades": [
+        {
+          "id": "mystery_egg",
+          "displayName": "Mystery Egg",
+          "itemId": "livingrealms:mystery_egg",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 10
+        },
+        {
+          "id": "healing_machine",
+          "displayName": "Healing Machine",
+          "itemId": "livingrealms:healing_machine",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 12
+        },
+        {
+          "id": "maple_log",
+          "displayName": "Maple Timber Bundle",
+          "itemId": "livingrealms:maple_log",
+          "quantity": 8,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 3
+        },
+        {
+          "id": "sakura_log",
+          "displayName": "Sakura Timber Bundle",
+          "itemId": "livingrealms:sakura_log",
+          "quantity": 8,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 3
+        },
+        {
+          "id": "cypress_log",
+          "displayName": "Cypress Timber Bundle",
+          "itemId": "livingrealms:cypress_log",
+          "quantity": 8,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 3
+        },
+        {
+          "id": "frostpine_log",
+          "displayName": "Frostpine Timber Bundle",
+          "itemId": "livingrealms:frostpine_log",
+          "quantity": 8,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 3
+        },
+        {
+          "id": "leaf_stone",
+          "displayName": "Leaf Stone",
+          "itemId": "livingrealms:leaf_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "sun_stone",
+          "displayName": "Sun Stone",
+          "itemId": "livingrealms:sun_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        }
+      ]
+    },
+    "battle_veteran": {
+      "id": "battle_veteran",
+      "variantIndex": 4,
+      "displayName": "Battle Veteran",
+      "specialty": "Ultra Balls, Evolution & Trophies",
+      "entityId": "livingrealms:npc_traveler",
+      "trades": [
+        {
+          "id": "great_ball",
+          "displayName": "Great Balls",
+          "itemId": "livingrealms:great_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 4
+        },
+        {
+          "id": "ultra_ball",
+          "displayName": "Ultra Balls",
+          "itemId": "livingrealms:ultra_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "dusk_ball",
+          "displayName": "Dusk Balls",
+          "itemId": "livingrealms:dusk_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 5
+        },
+        {
+          "id": "fire_stone",
+          "displayName": "Fire Stone",
+          "itemId": "livingrealms:fire_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "water_stone",
+          "displayName": "Water Stone",
+          "itemId": "livingrealms:water_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "thunder_stone",
+          "displayName": "Thunder Stone",
+          "itemId": "livingrealms:thunder_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "link_cable",
+          "displayName": "Link Cable",
+          "itemId": "livingrealms:link_cable",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "trophy_pedestal",
+          "displayName": "Trophy Pedestal",
+          "itemId": "livingrealms:trophy_pedestal",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 10
         }
       ]
     }

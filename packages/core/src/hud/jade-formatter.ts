@@ -141,9 +141,17 @@ export function formatJadeEntityTooltip(input: JadeEntityInput): string {
     return lines.join("\n");
   }
   if (input.typeId === "livingrealms:npc_traveler") {
+    const title =
+      input.nameTag && input.nameTag.trim().length > 0
+        ? input.nameTag.trim()
+        : "Safari Scout";
+    const specialty =
+      input.trainerSpecialty && input.trainerSpecialty.trim().length > 0
+        ? input.trainerSpecialty.trim()
+        : "Balls, Stones & Mystery Eggs";
     return [
-      "§f§lSafari Scout§r",
-      "§eBalls, Stones & Mystery Eggs§r",
+      `§f§l${title}§r`,
+      `§e${specialty}§r`,
       "§9§oLiving Realms"
     ].join("\n");
   }

@@ -215,6 +215,373 @@
           "displayName": "Ender Pearl"
         }
       ]
+    },
+    {
+      "id": "recover_gravestone",
+      "chapterId": "first_steps",
+      "chapterTitle": "First Steps",
+      "title": "Safe Recovery",
+      "description": "Claim a Gravestone to recover fallen adventure gear without losing items.",
+      "trigger": {
+        "event": "GRAVE_CLAIMED"
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "count": 1,
+          "displayName": "Golden Apple"
+        },
+        {
+          "itemId": "livingrealms:waystone",
+          "count": 1,
+          "displayName": "Waystone"
+        }
+      ]
+    },
+    {
+      "id": "nether_waystone_link",
+      "chapterId": "first_steps",
+      "chapterTitle": "First Steps",
+      "title": "Cross-Dimension Anchor",
+      "description": "Attune a Waystone inside the Nether to connect distant dimensions.",
+      "trigger": {
+        "event": "WAYSTONE_UNLOCKED",
+        "match": {
+          "dimensionId": "nether"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:obsidian",
+          "count": 4,
+          "displayName": "Portal Obsidian"
+        },
+        {
+          "itemId": "minecraft:ender_pearl",
+          "count": 2,
+          "displayName": "Ender Pearl"
+        }
+      ]
+    },
+    {
+      "id": "first_town_neighbor",
+      "chapterId": "first_steps",
+      "chapterTitle": "First Steps",
+      "title": "Clinic & Town Allies",
+      "description": "Visit Nurse Joy to heal your squad or greet a village neighbor.",
+      "trigger": {
+        "event": "VILLAGER_INTERACTED",
+        "match": {
+          "role": "nurse_joy"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:emerald",
+          "count": 2,
+          "displayName": "Welcome Emerald"
+        },
+        {
+          "itemId": "minecraft:lantern",
+          "count": 2,
+          "displayName": "Town Lantern"
+        }
+      ]
+    },
+    {
+      "id": "shiny_discovery",
+      "chapterId": "trainers_journey",
+      "chapterTitle": "Trainer's Journey",
+      "title": "Starlight Encounter",
+      "description": "Catch a rare Shiny wild Pokemon out on the frontier.",
+      "trigger": {
+        "event": "POKEMON_CAUGHT",
+        "match": {
+          "shiny": true
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:ultra_ball",
+          "count": 6,
+          "displayName": "Ultra Ball"
+        },
+        {
+          "itemId": "minecraft:diamond",
+          "count": 2,
+          "displayName": "Brilliant Diamond"
+        }
+      ]
+    },
+    {
+      "id": "boulder_badge_trial",
+      "chapterId": "trainers_journey",
+      "chapterTitle": "Trainer's Journey",
+      "title": "Stonewall Victory",
+      "description": "Defeat Pewter Gym Leader Brock to claim the Boulder Badge.",
+      "trigger": {
+        "event": "TRAINER_DEFEATED",
+        "match": {
+          "badgeId": "boulder_badge"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:trophy_pedestal",
+          "count": 1,
+          "displayName": "Trophy Pedestal"
+        },
+        {
+          "itemId": "livingrealms:link_cable",
+          "count": 1,
+          "displayName": "Link Cable"
+        }
+      ]
+    },
+    {
+      "id": "upgrade_iron_backpack",
+      "chapterId": "pack_and_provisions",
+      "chapterTitle": "Pack & Provisions",
+      "title": "Reinforced Pack",
+      "description": "Upgrade to an Iron Backpack for 27 slots and two upgrade chip bays.",
+      "trigger": {
+        "event": "BACKPACK_CRAFTED",
+        "match": {
+          "tier": "iron"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:magnet_chip",
+          "count": 1,
+          "displayName": "Magnet Chip"
+        },
+        {
+          "itemId": "minecraft:iron_ingot",
+          "count": 4,
+          "displayName": "Iron Ingot"
+        }
+      ]
+    },
+    {
+      "id": "upgrade_gold_backpack",
+      "chapterId": "pack_and_provisions",
+      "chapterTitle": "Pack & Provisions",
+      "title": "Two-Page Vault",
+      "description": "Upgrade to a Gold Backpack for dual-page storage and three chip slots.",
+      "trigger": {
+        "event": "BACKPACK_CRAFTED",
+        "match": {
+          "tier": "gold"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:autofeed_chip",
+          "count": 1,
+          "displayName": "Auto-Feed Chip"
+        },
+        {
+          "itemId": "minecraft:gold_ingot",
+          "count": 4,
+          "displayName": "Gold Ingot"
+        }
+      ]
+    },
+    {
+      "id": "upgrade_diamond_backpack",
+      "chapterId": "pack_and_provisions",
+      "chapterTitle": "Pack & Provisions",
+      "title": "Expedition Carrier",
+      "description": "Upgrade to a Diamond Backpack for three pages and four upgrade bays.",
+      "trigger": {
+        "event": "BACKPACK_CRAFTED",
+        "match": {
+          "tier": "diamond"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:crafting_chip",
+          "count": 1,
+          "displayName": "Portable Crafting Chip"
+        },
+        {
+          "itemId": "livingrealms:void_filter_chip",
+          "count": 1,
+          "displayName": "Void Filter Chip"
+        }
+      ]
+    },
+    {
+      "id": "upgrade_netherite_backpack",
+      "chapterId": "pack_and_provisions",
+      "chapterTitle": "Pack & Provisions",
+      "title": "Apex Field Pack",
+      "description": "Forge a Netherite Backpack with all four storage pages and five chip slots.",
+      "trigger": {
+        "event": "BACKPACK_CRAFTED",
+        "match": {
+          "tier": "netherite"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:pokecare_chip",
+          "count": 1,
+          "displayName": "Field Poke-Care Chip"
+        },
+        {
+          "itemId": "minecraft:netherite_scrap",
+          "count": 2,
+          "displayName": "Netherite Scrap"
+        }
+      ]
+    },
+    {
+      "id": "discover_lavender_highlands",
+      "chapterId": "frontier_biomes",
+      "chapterTitle": "Frontier Biomes",
+      "title": "Lavender Breeze",
+      "description": "Traverse the rolling amethyst hills of the Lavender Highlands.",
+      "trigger": {
+        "event": "BIOME_DISCOVERED",
+        "match": {
+          "biomeId": "livingrealms:lavender_highlands"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:great_ball",
+          "count": 4,
+          "displayName": "Great Ball"
+        },
+        {
+          "itemId": "minecraft:amethyst_shard",
+          "count": 6,
+          "displayName": "Amethyst Shard"
+        }
+      ]
+    },
+    {
+      "id": "discover_cypress_bayou",
+      "chapterId": "frontier_biomes",
+      "chapterTitle": "Frontier Biomes",
+      "title": "Lanterns in the Mire",
+      "description": "Venture into the misty waterways of the Cypress Bayou.",
+      "trigger": {
+        "event": "BIOME_DISCOVERED",
+        "match": {
+          "biomeId": "livingrealms:cypress_bayou"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:cypress_log",
+          "count": 8,
+          "displayName": "Cypress Log"
+        },
+        {
+          "itemId": "livingrealms:dusk_ball",
+          "count": 4,
+          "displayName": "Dusk Ball"
+        }
+      ]
+    },
+    {
+      "id": "discover_frostpine_taiga",
+      "chapterId": "frontier_biomes",
+      "chapterTitle": "Frontier Biomes",
+      "title": "Northern Conifers",
+      "description": "Reach the snow-dusted Frostpine Taiga and unlock Frost Nordic designs.",
+      "trigger": {
+        "event": "BIOME_DISCOVERED",
+        "match": {
+          "biomeId": "livingrealms:frostpine_taiga"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:frostpine_log",
+          "count": 8,
+          "displayName": "Frostpine Log"
+        },
+        {
+          "itemId": "livingrealms:ice_stone",
+          "count": 1,
+          "displayName": "Ice Stone"
+        }
+      ]
+    },
+    {
+      "id": "build_sakura_zen",
+      "chapterId": "architect_and_towns",
+      "chapterTitle": "Architect & Towns",
+      "title": "Shoji Sanctuary",
+      "description": "Craft blocks from the Sakura Zen theme at the Architect Workbench.",
+      "trigger": {
+        "event": "BLOCK_ARCHITECTED",
+        "match": {
+          "themeId": "sakura_zen"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:zen_paper_lantern",
+          "count": 4,
+          "displayName": "Zen Paper Lantern"
+        }
+      ]
+    },
+    {
+      "id": "craft_cozy_furniture",
+      "chapterId": "architect_and_towns",
+      "chapterTitle": "Architect & Towns",
+      "title": "Trainer Interior",
+      "description": "Craft or chisel 3D Trainer Furniture pieces to furnish your home.",
+      "trigger": {
+        "event": "BLOCK_ARCHITECTED",
+        "match": {
+          "themeId": "furniture"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:pokeball_display_case",
+          "count": 1,
+          "displayName": "Poke Ball Display Case"
+        },
+        {
+          "itemId": "livingrealms:cozy_lantern_table",
+          "count": 1,
+          "displayName": "Cozy Lantern Table"
+        }
+      ]
+    },
+    {
+      "id": "befriend_traveling_merchant",
+      "chapterId": "architect_and_towns",
+      "chapterTitle": "Architect & Towns",
+      "title": "Roadside Caravan",
+      "description": "Trade with a specialized Traveling Merchant along your journey.",
+      "trigger": {
+        "event": "VILLAGER_INTERACTED",
+        "match": {
+          "role": "traveler"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:architect_chisel",
+          "count": 1,
+          "displayName": "Architect Chisel"
+        },
+        {
+          "itemId": "minecraft:emerald",
+          "count": 5,
+          "displayName": "Caravan Emerald"
+        }
+      ]
     }
   ]
 }

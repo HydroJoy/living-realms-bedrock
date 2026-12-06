@@ -13,6 +13,10 @@
       "displayName": "Architect Utility",
       "description": "Crafting, storage, travel, and theme selection stations"
     },
+    "furniture": {
+      "displayName": "Cozy Trainer Furniture",
+      "description": "3D display cases, plush shelves, lantern tables, camp hearths, and trophy pedestals"
+    },
     "sakura": {
       "displayName": "Sakura Wood",
       "description": "Soft spring cherry blossom timber and foliage"
@@ -818,6 +822,111 @@
         "primary": "#8C4830",
         "secondary": "#E8A238",
         "accent": "#FFE399"
+      }
+    },
+    {
+      "id": "livingrealms:pokeball_display_case",
+      "slug": "pokeball_display_case",
+      "displayName": "Poke Ball Display Case",
+      "theme": "furniture",
+      "category": "construction",
+      "destructSeconds": 1.2,
+      "explosionResistance": 3.0,
+      "lightEmission": 4,
+      "lightDampening": 0,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#C44D4D",
+      "rotatable": true,
+      "textureStyle": "furniture",
+      "palette": {
+        "primary": "#7A5236",
+        "secondary": "#4D3220",
+        "accent": "#E84848"
+      }
+    },
+    {
+      "id": "livingrealms:trainer_plush_shelf",
+      "slug": "trainer_plush_shelf",
+      "displayName": "Trainer Plush Shelf",
+      "theme": "furniture",
+      "category": "construction",
+      "destructSeconds": 1.0,
+      "explosionResistance": 2.5,
+      "lightEmission": 0,
+      "lightDampening": 0,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#D69E52",
+      "rotatable": true,
+      "textureStyle": "furniture",
+      "palette": {
+        "primary": "#9E6A42",
+        "secondary": "#623E24",
+        "accent": "#F2CA38"
+      }
+    },
+    {
+      "id": "livingrealms:cozy_lantern_table",
+      "slug": "cozy_lantern_table",
+      "displayName": "Cozy Lantern Table",
+      "theme": "furniture",
+      "category": "construction",
+      "destructSeconds": 1.0,
+      "explosionResistance": 2.5,
+      "lightEmission": 12,
+      "lightDampening": 0,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#E8B852",
+      "rotatable": true,
+      "textureStyle": "furniture",
+      "palette": {
+        "primary": "#8C5A34",
+        "secondary": "#543620",
+        "accent": "#FFE496"
+      }
+    },
+    {
+      "id": "livingrealms:camp_hearth",
+      "slug": "camp_hearth",
+      "displayName": "Cozy Camp Hearth",
+      "theme": "furniture",
+      "category": "construction",
+      "destructSeconds": 1.5,
+      "explosionResistance": 4.0,
+      "lightEmission": 14,
+      "lightDampening": 0,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#D86C34",
+      "rotatable": true,
+      "textureStyle": "furniture",
+      "palette": {
+        "primary": "#6E6E74",
+        "secondary": "#424248",
+        "accent": "#FF8C32"
+      }
+    },
+    {
+      "id": "livingrealms:trophy_pedestal",
+      "slug": "trophy_pedestal",
+      "displayName": "Gym Trophy Pedestal",
+      "theme": "furniture",
+      "category": "construction",
+      "destructSeconds": 1.5,
+      "explosionResistance": 5.0,
+      "lightEmission": 6,
+      "lightDampening": 0,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#E8C652",
+      "rotatable": true,
+      "textureStyle": "furniture",
+      "palette": {
+        "primary": "#D8D6D0",
+        "secondary": "#7A7A82",
+        "accent": "#F4CA42"
       }
     }
   ]

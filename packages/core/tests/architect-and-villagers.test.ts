@@ -51,15 +51,31 @@ describe("constraints and config/travelers.json", () => {
     expect(EMOJI_PATTERN.test(raw)).toBe(false);
 
     const parsed = JSON.parse(raw) as {
-      travelers: {
-        safari_scout: {
+      travelers: Record<
+        string,
+        {
+          id: string;
+          variantIndex: number;
+          displayName: string;
+          specialty: string;
           trades: Array<{ id: string; itemId: string }>;
-        };
-      };
+        }
+      >;
       mysteryEggPools: Record<string, string[]>;
     };
 
-    const scoutTrades = parsed.travelers.safari_scout.trades;
+    expect(Object.keys(parsed.travelers)).toEqual([
+      "safari_scout",
+      "arcane_cartographer",
+      "master_tinkerer",
+      "botanist_herbalist",
+      "battle_veteran"
+    ]);
+    expect(Object.values(parsed.travelers).map((t) => t.variantIndex)).toEqual([
+      0, 1, 2, 3, 4
+    ]);
+
+    const scoutTrades = parsed.travelers.safari_scout!.trades;
     const tradeItemIds = scoutTrades.map((t) => t.itemId);
     expect(tradeItemIds).toContain("livingrealms:poke_ball");
     expect(tradeItemIds).toContain("livingrealms:magnet_chip");
@@ -113,7 +129,9 @@ describe("ArchitectWorkbenchService", () => {
 
     expect(workbench.isThemeUnlocked("alice", "tudor")).toBe(false);
     expect(workbench.isThemeUnlocked("bob", "tudor")).toBe(false);
-    expect(workbench.getAvailableConversions("alice")).toEqual([]);
+    expect(
+      workbench.getAvailableConversions("alice").filter((r) => r.themeId !== "furniture")
+    ).toEqual([]);
 
     bus.emit("BIOME_DISCOVERED", {
       playerId: "alice",
@@ -529,6 +547,43 @@ describe("VillagerService", () => {
     expect(step2.hatched).toBe(true);
     expect(step2.speciesId).toBe(eggA.hiddenSpeciesId);
     expect(step2.egg.stepsWalked).toBe(eggA.requiredSteps);
+  });
+
+  it("serves at least 18 distinct rumors and tracks deterministic one-per-day villager Daily Favors", () => {
+    const store = createMemoryStore();
+    const bus = new EventBus();
+    const service = new VillagerService(store, bus);
+    const interactions: Array<LivingRealmsEventMap["VILLAGER_INTERACTED"]> = [];
+    bus.on("VILLAGER_INTERACTED", (p) => interactions.push(p));
+
+    const seenRumors = new Set<string>();
+    for (let s = 0; s < 120; s++) {
+      seenRumors.add(service.getRumor(`villager_${s % 16}`, s));
+    }
+    expect(seenRumors.size).toBeGreaterThanOrEqual(18);
+
+    const favorDay1 = service.getDailyFavor("villager_02", 1);
+    expect(favorDay1).toEqual(service.getDailyFavor("villager_02", 1));
+    expect(service.hasCompletedDailyFavor("p1", "villager_02", 1)).toBe(false);
+
+    const done1 = service.completeFavor("p1", "villager_02", 1);
+    expect(done1.ok).toBe(true);
+    expect(done1.emeraldReward).toBe(favorDay1.emeraldReward);
+    expect(done1.points).toBe(favorDay1.friendshipPoints);
+    expect(EMOJI_PATTERN.test(done1.message)).toBe(false);
+    expect(service.hasCompletedDailyFavor("p1", "villager_02", 1)).toBe(true);
+    expect(interactions).toHaveLength(1);
+
+    const duplicate = service.completeFavor("p1", "villager_02", 1);
+    expect(duplicate.ok).toBe(false);
+    expect(duplicate.alreadyCompleted).toBe(true);
+    expect(duplicate.emeraldReward).toBe(0);
+    expect(interactions).toHaveLength(1);
+
+    expect(service.hasCompletedDailyFavor("p1", "villager_02", 2)).toBe(false);
+    const doneDay2 = service.completeFavor("p1", "villager_02", 2);
+    expect(doneDay2.ok).toBe(true);
+    expect(doneDay2.points).toBe(done1.points + doneDay2.favor.friendshipPoints);
   });
 
   it("generates unique eggUids across service restarts and isolates caller eggPools", () => {

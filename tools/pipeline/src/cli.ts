@@ -53,7 +53,7 @@ export async function runBuild(rootDir = process.cwd()): Promise<void> {
   const villagerResult = await bakeVillagerSkins({
     bpOutDir,
     rpOutDir,
-    villagerCount: 8
+    villagerCount: 16
   });
 
   const trainersConfigPath = path.join(rootDir, "config/trainers.json");

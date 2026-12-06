@@ -47,7 +47,7 @@ function assertRegionOpaque(png: PNG, x0: number, y0: number, w: number, h: numb
 }
 
 describe("bakeVillagerSkins", () => {
-  it("bakes strict 64x64 RGBA PNGs and valid BP/RP/render controller files for nurse_joy, safari_scout, and 8 villagers", async () => {
+  it("bakes strict 64x64 RGBA PNGs and valid BP/RP/render controller files for nurse_joy, 5 travelers, and 8 villagers", async () => {
     const { bpOutDir, rpOutDir } = await makeTempOutDirs();
 
     const entries = await bakeVillagerSkins({
@@ -56,7 +56,7 @@ describe("bakeVillagerSkins", () => {
       villagerCount: 8
     });
 
-    expect(entries).toHaveLength(10);
+    expect(entries).toHaveLength(14);
 
     const nurseJoy = entries.find((e) => e.role === "nurse_joy");
     expect(nurseJoy).toBeDefined();
@@ -65,14 +65,22 @@ describe("bakeVillagerSkins", () => {
     expect(nurseJoy?.alphaBlend).toBe(false);
     expect(nurseJoy?.texturePath).toBe("textures/entity/npc/nurse_joy");
 
-    const safariScout = entries.find(
-      (e) => e.role === "traveler" && e.archetype === "safari_scout"
-    );
-    expect(safariScout).toBeDefined();
-    expect(safariScout?.id).toBe("traveler_safari_scout");
-    expect(safariScout?.slimArms).toBe(false);
-    expect(safariScout?.alphaBlend).toBe(false);
-    expect(safariScout?.texturePath).toBe("textures/entity/npc/traveler_safari_scout");
+    const travelers = entries.filter((e) => e.role === "traveler");
+    expect(travelers).toHaveLength(5);
+    expect(travelers.map((t) => t.archetype)).toEqual([
+      "safari_scout",
+      "arcane_cartographer",
+      "master_tinkerer",
+      "botanist_herbalist",
+      "battle_veteran"
+    ]);
+    expect(travelers.map((t) => t.id)).toEqual([
+      "traveler_0",
+      "traveler_1",
+      "traveler_2",
+      "traveler_3",
+      "traveler_4"
+    ]);
 
     const villagers = entries.filter((e) => e.role === "villager");
     expect(villagers).toHaveLength(8);
@@ -91,6 +99,7 @@ describe("bakeVillagerSkins", () => {
 
     // Verify all PNGs exist, are strict 64x64 RGBA, and have opaque head/torso regions
     const villagerBuffers: string[] = [];
+    const travelerBuffers: string[] = [];
     for (const entry of entries) {
       expect(entry.texturePath.endsWith(".png")).toBe(false);
       const pngFile = path.join(rpOutDir, `${entry.texturePath}.png`);
@@ -128,11 +137,14 @@ describe("bakeVillagerSkins", () => {
 
       if (entry.role === "villager") {
         villagerBuffers.push(buf.toString("base64"));
+      } else if (entry.role === "traveler") {
+        travelerBuffers.push(buf.toString("base64"));
       }
     }
 
-    // All 8 villagers should be visually distinct
+    // All 8 villagers and all 5 travelers should be visually distinct
     expect(new Set(villagerBuffers).size).toBe(8);
+    expect(new Set(travelerBuffers).size).toBe(5);
 
     // Verify Nurse Joy signature pink hair on head top (10, 2)
     const nursePng = PNG.sync.read(
@@ -207,7 +219,15 @@ describe("bakeVillagerSkins", () => {
       "livingrealms:npc_traveler"
     );
     expect(bpTraveler["minecraft:entity"].description.is_experimental).toBe(false);
-    expect(bpTraveler["minecraft:entity"].components["minecraft:mark_variant"].value).toBe(0);
+    expect(bpTraveler["minecraft:entity"].events["minecraft:entity_spawned"].randomize).toHaveLength(5);
+    for (let i = 0; i < 5; i++) {
+      const grp = bpTraveler["minecraft:entity"].component_groups[
+        `livingrealms:variant_${String(i).padStart(2, "0")}`
+      ];
+      expect(grp).toBeDefined();
+      expect(grp["minecraft:variant"].value).toBe(i);
+      expect(grp["minecraft:mark_variant"].value).toBe(travelers[i]!.slimArms ? 1 : 0);
+    }
 
     const geoRaw = await fs.readFile(
       path.join(rpOutDir, "models/entity/npc_humanoid.geo.json"),
@@ -245,7 +265,7 @@ describe("bakeVillagerSkins", () => {
         entityFile: "entity/npc_traveler.entity.json",
         rcFile: "render_controllers/npc_traveler.render_controllers.json",
         identifier: "livingrealms:npc_traveler",
-        expectedTextureCount: 1,
+        expectedTextureCount: 5,
         expectedGeometries: [
           "geometry.livingrealms.humanoid_wide",
           "geometry.livingrealms.humanoid_slim"
@@ -328,8 +348,15 @@ describe("bakeVillagerSkins", () => {
       villagerCount: 0
     });
 
-    expect(entries).toHaveLength(2);
-    expect(entries.map((e) => e.role)).toEqual(["nurse_joy", "traveler"]);
+    expect(entries).toHaveLength(6);
+    expect(entries.map((e) => e.role)).toEqual([
+      "nurse_joy",
+      "traveler",
+      "traveler",
+      "traveler",
+      "traveler",
+      "traveler"
+    ]);
     await expect(
       fs.access(path.join(bpOutDir, "entities/npc_villager.json"))
     ).rejects.toThrow();
@@ -346,7 +373,7 @@ describe("bakeVillagerSkins", () => {
       villagerCount: 1
     });
 
-    expect(entries).toHaveLength(3);
+    expect(entries).toHaveLength(7);
     const villager = entries.find((e) => e.role === "villager");
     expect(villager?.id).toBe("villager_00");
     expect(villager?.slimArms).toBe(false);
@@ -369,6 +396,25 @@ describe("bakeVillagerSkins", () => {
         "Array.skins"
       ]
     ).toEqual(["Texture.villager_00"]);
+  });
+
+  it("bakes 16 distinct villager skins for living towns", async () => {
+    const { bpOutDir, rpOutDir } = await makeTempOutDirs();
+
+    const entries = await bakeVillagerSkins({
+      bpOutDir,
+      rpOutDir,
+      villagerCount: 16
+    });
+
+    const villagers = entries.filter((e) => e.role === "villager");
+    expect(villagers).toHaveLength(16);
+    const buffers = await Promise.all(
+      villagers.map(async (v) =>
+        (await fs.readFile(path.join(rpOutDir, `${v.texturePath}.png`))).toString("base64")
+      )
+    );
+    expect(new Set(buffers).size).toBe(16);
   });
 
   it("rejects negative or non-integer villagerCount", async () => {

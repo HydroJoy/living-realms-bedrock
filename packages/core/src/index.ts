@@ -54,10 +54,20 @@ export { isBlockedNbtItem } from "./backpack/nbt-blocklist.js";
 export {
   BACKPACK_TIER_CONFIG,
   BackpackStore,
+  hasChipInstalled,
+  normalizeChipKey,
   type BackpackData,
   type BackpackTier,
   type SerializedItem
 } from "./backpack/backpack-store.js";
+export {
+  DEFAULT_VOID_JUNK,
+  FOOD_HUNGER_VALUES,
+  PORTABLE_CRAFT_RECIPES,
+  shouldVoidItem,
+  tryAutoFeedFromBackpack,
+  type PortableRecipeDef
+} from "./backpack/backpack-chips.js";
 export { tryMagnetInsert } from "./backpack/magnet-chip.js";
 
 export { TeamStore, type TeamRecord } from "./ftb/team-store.js";
@@ -120,6 +130,7 @@ export {
 } from "./architect/workbench-service.js";
 export {
   VillagerService,
+  type DailyFavorDef,
   type FriendshipTier,
   type MysteryEggData
 } from "./villagers/villager-service.js";

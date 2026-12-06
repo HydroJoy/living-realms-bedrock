@@ -4,7 +4,8 @@ import {
   Player,
   system,
   world,
-  type EntityInventoryComponent
+  type EntityInventoryComponent,
+  type EntityVariantComponent
 } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import {
@@ -78,12 +79,23 @@ export function registerVillagerRuntime(deps: {
 
   async function openVillagerMenu(player: Player, npcId: string): Promise<void> {
     const fr = villagerService.getFriendship(player.id, npcId);
+    const dayIndex = Math.floor(world.getAbsoluteTime() / 24000);
+    const favor = villagerService.getDailyFavor(npcId, dayIndex);
+    const favorDone = villagerService.hasCompletedDailyFavor(player.id, npcId, dayIndex);
+
     const form = new ActionFormData()
       .title("Living Villager")
-      .body(`Friendship: ${fr.tier} (${fr.points} pts)`)
+      .body(
+        `Friendship: ${fr.tier} (${fr.points} pts)\nToday's Favor: ${favor.title} (${favor.quantity}x ${favor.itemLabel} -> ${favor.emeraldReward} Emeralds)`
+      )
       .button("Talk / Local Rumor")
       .button("Give Emerald Gift")
-      .button("Give Apple Gift");
+      .button("Give Apple Gift")
+      .button(
+        favorDone
+          ? `Daily Favor Completed (${favor.title})`
+          : `Fulfill Daily Favor (${favor.quantity}x ${favor.itemLabel})`
+      );
 
     const res = await form.show(player);
     if (res.canceled || res.selection === undefined) {
@@ -99,21 +111,48 @@ export function registerVillagerRuntime(deps: {
       }
       const g = villagerService.giveGift(player.id, npcId, "minecraft:emerald");
       player.sendMessage(`${g.reply} (${g.tier} - ${g.points} pts)`);
-    } else {
+    } else if (res.selection === 2) {
       if (!consumeCurrency(player, "minecraft:apple", 1)) {
         player.sendMessage("You need 1 Apple to give as a gift.");
         return;
       }
       const g = villagerService.giveGift(player.id, npcId, "minecraft:apple");
       player.sendMessage(`${g.reply} (${g.tier} - ${g.points} pts)`);
+    } else if (res.selection === 3) {
+      if (favorDone) {
+        player.sendMessage(`Villager: "You already helped me today! Check back tomorrow."`);
+        return;
+      }
+      if (!consumeCurrency(player, favor.itemId, favor.quantity)) {
+        player.sendMessage(
+          `Villager: "${favor.prompt}" (Need ${favor.quantity}x ${favor.itemLabel})`
+        );
+        return;
+      }
+      const outcome = villagerService.completeFavor(player.id, npcId, dayIndex);
+      if (outcome.ok && outcome.emeraldReward > 0) {
+        const inv = player.getComponent(EntityComponentTypes.Inventory) as
+          | EntityInventoryComponent
+          | undefined;
+        inv?.container?.addItem(new ItemStack("minecraft:emerald", outcome.emeraldReward));
+      }
+      player.sendMessage(
+        `${outcome.message} (${outcome.tier} - ${outcome.points} pts)`
+      );
     }
   }
 
-  async function openSafariScoutMenu(player: Player): Promise<void> {
-    const trades = travelersConfig.travelers.safari_scout.trades;
+  async function openTravelerMenu(player: Player, variantIndex: number): Promise<void> {
+    const travelers = Object.values(travelersConfig.travelers).sort(
+      (a, b) => a.variantIndex - b.variantIndex
+    );
+    const traveler =
+      travelers.find((t) => t.variantIndex === variantIndex) ??
+      travelersConfig.travelers.safari_scout;
+    const trades = traveler.trades;
     const form = new ActionFormData()
-      .title("Safari Scout")
-      .body("Rare field supplies, Mystery Pokemon Eggs, and architectural scrolls.");
+      .title(traveler.displayName)
+      .body(`Specialty: ${traveler.specialty}`);
 
     for (const t of trades) {
       form.button(`${t.displayName} x${t.quantity} (${t.costAmount} Emeralds)`);
@@ -138,7 +177,9 @@ export function registerVillagerRuntime(deps: {
 
     if ("unlockTheme" in trade && typeof trade.unlockTheme === "string") {
       architectService.unlockTheme(player.id, trade.unlockTheme);
-      player.sendMessage(`Safari Scout taught you the "${trade.unlockTheme}" architectural blueprint!`);
+      player.sendMessage(
+        `${traveler.displayName} taught you the "${trade.unlockTheme}" architectural blueprint!`
+      );
       return;
     }
 
@@ -159,7 +200,7 @@ export function registerVillagerRuntime(deps: {
     }
 
     inv?.container?.addItem(new ItemStack(trade.itemId, trade.quantity));
-    player.sendMessage(`Purchased ${trade.quantity}x ${trade.displayName}.`);
+    player.sendMessage(`Purchased ${trade.quantity}x ${trade.displayName} from ${traveler.displayName}.`);
   }
 
   world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
@@ -183,8 +224,12 @@ export function registerVillagerRuntime(deps: {
     } else if (typeId === "livingrealms:npc_traveler") {
       ev.cancel = true;
       const player = ev.player;
+      const varComp = ev.target.getComponent(EntityComponentTypes.Variant) as
+        | EntityVariantComponent
+        | undefined;
+      const variantIndex = Math.max(0, Math.min(4, Math.floor(varComp?.value ?? 0)));
       system.run(() => {
-        void openSafariScoutMenu(player);
+        void openTravelerMenu(player, variantIndex);
       });
     }
   });

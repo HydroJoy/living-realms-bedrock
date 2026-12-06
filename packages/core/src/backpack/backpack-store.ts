@@ -39,10 +39,39 @@ export const BACKPACK_TIER_CONFIG: Record<
 
 const MAX_NATIVE_PAGE_SLOTS = 27;
 const BACKPACK_KEY_PREFIX = "lr:backpack:";
-const MAGNET_CHIP_ALIASES = new Set(["magnet", "livingrealms:magnet_chip"]);
+const BACKPACK_TIER_ORDER: readonly BackpackTier[] = [
+  "leather",
+  "iron",
+  "gold",
+  "diamond",
+  "netherite"
+];
 
-function normalizeChipKey(chipId: string): string {
-  return MAGNET_CHIP_ALIASES.has(chipId) ? "livingrealms:magnet_chip" : chipId;
+const CHIP_ALIASES: Record<string, string> = {
+  magnet: "livingrealms:magnet_chip",
+  "livingrealms:magnet_chip": "livingrealms:magnet_chip",
+  autofeed: "livingrealms:autofeed_chip",
+  auto_feed: "livingrealms:autofeed_chip",
+  "livingrealms:autofeed_chip": "livingrealms:autofeed_chip",
+  crafting: "livingrealms:crafting_chip",
+  portable_crafting: "livingrealms:crafting_chip",
+  "livingrealms:crafting_chip": "livingrealms:crafting_chip",
+  void_filter: "livingrealms:void_filter_chip",
+  filter: "livingrealms:void_filter_chip",
+  "livingrealms:void_filter_chip": "livingrealms:void_filter_chip",
+  pokecare: "livingrealms:pokecare_chip",
+  poke_care: "livingrealms:pokecare_chip",
+  "livingrealms:pokecare_chip": "livingrealms:pokecare_chip"
+};
+
+export function normalizeChipKey(chipId: string): string {
+  const key = chipId.trim().toLowerCase();
+  return CHIP_ALIASES[key] ?? chipId.trim();
+}
+
+export function hasChipInstalled(pack: Pick<BackpackData, "chips">, chipId: string): boolean {
+  const target = normalizeChipKey(chipId);
+  return pack.chips.some((existing) => normalizeChipKey(existing) === target);
 }
 
 function generateUuid(): string {
@@ -246,5 +275,76 @@ export class BackpackStore {
     pack.chips.push(normalizedChip);
     this.save(pack);
     return { ok: true };
+  }
+
+  upgradeTier(
+    uuid: string,
+    targetTier: BackpackTier
+  ): { ok: boolean; error?: string; pack?: BackpackData } {
+    const pack = this.load(uuid);
+    if (!pack) {
+      return { ok: false, error: "Backpack not found" };
+    }
+    const targetConfig = BACKPACK_TIER_CONFIG[targetTier];
+    if (!targetConfig) {
+      return { ok: false, error: `Unknown backpack tier: ${String(targetTier)}` };
+    }
+    const currentIdx = BACKPACK_TIER_ORDER.indexOf(pack.tier);
+    const targetIdx = BACKPACK_TIER_ORDER.indexOf(targetTier);
+    if (targetIdx <= currentIdx) {
+      return { ok: false, error: `Cannot upgrade from ${pack.tier} to ${targetTier}` };
+    }
+
+    const nextPages = pack.pages.map((page) => {
+      const expanded = [...page];
+      while (expanded.length < targetConfig.slotsPerPage) {
+        expanded.push(null);
+      }
+      return expanded;
+    });
+    while (nextPages.length < targetConfig.pages) {
+      nextPages.push(Array<SerializedItem | null>(targetConfig.slotsPerPage).fill(null));
+    }
+
+    const upgraded: BackpackData = {
+      ...pack,
+      tier: targetTier,
+      pages: nextPages
+    };
+    this.save(upgraded);
+    this.bus.emit("BACKPACK_CRAFTED", { playerId: pack.ownerId, tier: targetTier });
+    return { ok: true, pack: upgraded };
+  }
+
+  setActivePage(uuid: string, pageIndex: number): boolean {
+    const pack = this.load(uuid);
+    if (!pack) return false;
+    const config = BACKPACK_TIER_CONFIG[pack.tier];
+    if (!Number.isInteger(pageIndex) || pageIndex < 0 || pageIndex >= config.pages) {
+      return false;
+    }
+    pack.activePage = pageIndex;
+    this.save(pack);
+    return true;
+  }
+
+  updateFilter(
+    uuid: string,
+    filterMode: "whitelist" | "blacklist",
+    filterList: string[]
+  ): boolean {
+    const pack = this.load(uuid);
+    if (!pack) return false;
+    const cleaned = [
+      ...new Set(
+        filterList
+          .map((id) => id.trim().toLowerCase())
+          .filter((id) => id.length > 0 && id.length <= 64)
+      )
+    ];
+    pack.filterMode = filterMode;
+    pack.filterList = cleaned;
+    this.save(pack);
+    return true;
   }
 }

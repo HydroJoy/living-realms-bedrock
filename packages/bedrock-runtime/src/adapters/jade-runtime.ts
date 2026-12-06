@@ -20,6 +20,7 @@ import {
   type RadarPing
 } from "@living-realms/core";
 import trainersConfig from "../../../../config/trainers.json" with { type: "json" };
+import travelersConfig from "../../../../config/travelers.json" with { type: "json" };
 
 const JADE_PREFIX = "lr_jade:";
 const JM_PREFIX = "lr_jm:";
@@ -318,6 +319,13 @@ export function registerJadeRuntime(deps: {
                 trainerTitle = def.title;
                 trainerSpecialty = def.specialty;
               }
+            } else if (targetEntity.typeId === "livingrealms:npc_traveler") {
+              const idx = Math.max(0, Math.min(4, Math.floor(varComp?.value ?? 0)));
+              const traveler =
+                Object.values(travelersConfig.travelers).find((t) => t.variantIndex === idx) ??
+                travelersConfig.travelers.safari_scout;
+              trainerNameTag = traveler.displayName;
+              trainerSpecialty = traveler.specialty;
             }
 
             jadeText = formatJadeEntityTooltip({

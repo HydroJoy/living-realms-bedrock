@@ -75,7 +75,9 @@ export interface BlockConfig {
     | "waystone"
     | "shoji"
     | "stone_brick"
-    | "glass";
+    | "glass"
+    | "furniture";
+  model3d?: string;
   palette: {
     primary: string;
     secondary: string;
@@ -181,6 +183,90 @@ const EVO_STONE_PALETTES: Record<
   ice_stone: { core: [122, 216, 244], rim: [52, 128, 176], glow: [226, 248, 255] }
 };
 
+interface BackpackTierStyle {
+  slug: string;
+  tier: string;
+  displayName: string;
+  slots: number;
+  base: [number, number, number];
+  pocket: [number, number, number];
+  border: [number, number, number];
+  flap: [number, number, number];
+  buckle: [number, number, number];
+}
+
+const BACKPACK_TIER_STYLES: BackpackTierStyle[] = [
+  {
+    slug: "leather_backpack",
+    tier: "leather",
+    displayName: "Leather Backpack",
+    slots: 18,
+    base: [138, 82, 42],
+    pocket: [164, 102, 56],
+    border: [78, 44, 24],
+    flap: [112, 66, 34],
+    buckle: [226, 184, 72]
+  },
+  {
+    slug: "iron_backpack",
+    tier: "iron",
+    displayName: "Iron Backpack",
+    slots: 27,
+    base: [166, 174, 182],
+    pocket: [198, 206, 214],
+    border: [86, 92, 102],
+    flap: [134, 142, 152],
+    buckle: [232, 198, 82]
+  },
+  {
+    slug: "gold_backpack",
+    tier: "gold",
+    displayName: "Gold Backpack",
+    slots: 27,
+    base: [218, 174, 46],
+    pocket: [244, 206, 82],
+    border: [134, 96, 18],
+    flap: [188, 144, 32],
+    buckle: [252, 246, 212]
+  },
+  {
+    slug: "diamond_backpack",
+    tier: "diamond",
+    displayName: "Diamond Backpack",
+    slots: 27,
+    base: [68, 196, 212],
+    pocket: [118, 234, 242],
+    border: [28, 114, 134],
+    flap: [46, 158, 178],
+    buckle: [236, 248, 255]
+  },
+  {
+    slug: "netherite_backpack",
+    tier: "netherite",
+    displayName: "Netherite Backpack",
+    slots: 27,
+    base: [66, 58, 64],
+    pocket: [96, 86, 94],
+    border: [34, 28, 34],
+    flap: [52, 44, 52],
+    buckle: [218, 168, 72]
+  }
+];
+
+const BACKPACK_STYLE_BY_SLUG: Record<string, BackpackTierStyle> = Object.fromEntries(
+  BACKPACK_TIER_STYLES.map((b) => [b.slug, b])
+);
+
+const CHIP_PALETTES: Record<
+  string,
+  { accent: [number, number, number]; trim: [number, number, number] }
+> = {
+  autofeed_chip: { accent: [232, 112, 56], trim: [248, 212, 92] },
+  crafting_chip: { accent: [176, 116, 62], trim: [232, 214, 176] },
+  void_filter_chip: { accent: [148, 66, 212], trim: [224, 166, 252] },
+  pokecare_chip: { accent: [234, 72, 98], trim: [252, 244, 248] }
+};
+
 const M1_ITEMS: ItemDefinition[] = [
   ...BALL_TIERS.map((b) => ({
     id: `${NAMESPACE}:${b.slug}`,
@@ -209,18 +295,58 @@ const M1_ITEMS: ItemDefinition[] = [
     maxStackSize: 1,
     handEquipped: true
   },
-  {
-    id: `${NAMESPACE}:leather_backpack`,
-    slug: "leather_backpack",
-    displayName: "Leather Backpack",
-    category: "equipment",
+  ...BACKPACK_TIER_STYLES.map((b) => ({
+    id: `${NAMESPACE}:${b.slug}`,
+    slug: b.slug,
+    displayName: b.displayName,
+    category: "equipment" as const,
     maxStackSize: 1,
     handEquipped: false
+  })),
+  {
+    id: `${NAMESPACE}:architect_chisel`,
+    slug: "architect_chisel",
+    displayName: "Architect's Chisel",
+    category: "equipment",
+    maxStackSize: 1,
+    handEquipped: true
   },
   {
     id: `${NAMESPACE}:magnet_chip`,
     slug: "magnet_chip",
     displayName: "Magnet Chip",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:autofeed_chip`,
+    slug: "autofeed_chip",
+    displayName: "Auto-Feed Chip",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:crafting_chip`,
+    slug: "crafting_chip",
+    displayName: "Portable Crafting Chip",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:void_filter_chip`,
+    slug: "void_filter_chip",
+    displayName: "Void Filter Chip",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:pokecare_chip`,
+    slug: "pokecare_chip",
+    displayName: "Field Poke-Care Chip",
     category: "items",
     maxStackSize: 16,
     handEquipped: false
@@ -581,6 +707,13 @@ function buildBlockPng(block: BlockConfig, seed: number): Buffer {
           }
           break;
         }
+        case "furniture": {
+          const border = x === 0 || x === 15 || y === 0 || y === 15;
+          const trim = x === 3 || x === 12 || y === 4 || y === 11;
+          const emblem = x >= 6 && x <= 9 && y >= 6 && y <= 9;
+          rgb = border ? secondary : emblem ? accent : trim ? secondary : primary;
+          break;
+        }
         default: {
           const exhaustive: never = block.textureStyle;
           throw new Error(`Unsupported textureStyle '${String(exhaustive)}' for block '${block.id}'.`);
@@ -677,21 +810,41 @@ function buildItemPng(slug: string): Buffer {
                 ? [245, 206, 92, 255]
                 : [158, 46, 38, 255];
         }
-      } else if (slug === "leather_backpack") {
+      } else if (BACKPACK_STYLE_BY_SLUG[slug]) {
+        const bpStyle = BACKPACK_STYLE_BY_SLUG[slug]!;
         if (x >= 3 && x <= 12 && y >= 3 && y <= 13) {
           const border = x === 3 || x === 12 || y === 3 || y === 13;
           const flap = y === 7;
           const buckle = x >= 7 && x <= 8 && y >= 7 && y <= 8;
           const pocket = x >= 5 && x <= 10 && y >= 9 && y <= 12;
           rgba = border
-            ? [78, 44, 24, 255]
+            ? [bpStyle.border[0], bpStyle.border[1], bpStyle.border[2], 255]
             : buckle
-              ? [226, 184, 72, 255]
+              ? [bpStyle.buckle[0], bpStyle.buckle[1], bpStyle.buckle[2], 255]
               : flap
-                ? [92, 54, 30, 255]
+                ? [bpStyle.flap[0], bpStyle.flap[1], bpStyle.flap[2], 255]
                 : pocket
-                  ? [164, 102, 56, 255]
-                  : [138, 82, 42, 255];
+                  ? [bpStyle.pocket[0], bpStyle.pocket[1], bpStyle.pocket[2], 255]
+                  : [bpStyle.base[0], bpStyle.base[1], bpStyle.base[2], 255];
+        }
+      } else if (slug === "architect_chisel") {
+        if (x + y >= 14 && x + y <= 16 && x >= 3 && x <= 12 && y >= 3 && y <= 12) {
+          const blade = x >= 9 && y <= 6;
+          rgba = blade ? [196, 206, 218, 255] : x >= 7 ? [146, 98, 204, 255] : [118, 72, 38, 255];
+        }
+      } else if (CHIP_PALETTES[slug]) {
+        const chip = CHIP_PALETTES[slug]!;
+        if (x >= 2 && x <= 13 && y >= 2 && y <= 13) {
+          const border = x === 2 || x === 13 || y === 2 || y === 13;
+          const core = x >= 5 && x <= 10 && y >= 5 && y <= 10;
+          const pin = (x === 7 || x === 8) && (y === 4 || y === 11);
+          rgba = border
+            ? [184, 134, 48, 255]
+            : core
+              ? [chip.accent[0], chip.accent[1], chip.accent[2], 255]
+              : pin
+                ? [chip.trim[0], chip.trim[1], chip.trim[2], 255]
+                : [38, 88, 66, 255];
         }
       } else if (slug === "magnet_chip") {
         if (x >= 2 && x <= 13 && y >= 2 && y <= 13) {
@@ -737,8 +890,8 @@ function buildItemPng(slug: string): Buffer {
   return PNG.sync.write(png);
 }
 
-function buildBackpackEntityPng(): Buffer {
-  // Exact 32x32 box-UV atlas matching leather_backpack_prop.geo.json cubes:
+function buildBackpackEntityPng(style: BackpackTierStyle = BACKPACK_TIER_STYLES[0]!): Buffer {
+  // Exact 32x32 box-UV atlas matching *_backpack_prop.geo.json cubes:
   // - body [8,8,5] at uv [0,0] -> x=[0..25], y=[0..12]
   // - flap [8,2,5] at uv [0,13] -> x=[0..25], y=[13..19]
   // - pocket [6,5,1] at uv [0,20] -> x=[0..13], y=[20..25]
@@ -747,21 +900,21 @@ function buildBackpackEntityPng(): Buffer {
   for (let y = 0; y < 32; y++) {
     for (let x = 0; x < 32; x++) {
       const noise = (hash2D(x, y, 101) - 0.5) * 12;
-      let rgb: [number, number, number] = [138, 82, 42];
+      let rgb: [number, number, number] = [...style.base];
       const inBuckle = x >= 14 && x <= 19 && y >= 20 && y <= 22;
       const inPocket = x <= 13 && y >= 20 && y <= 25;
       const inFlap = x <= 25 && y >= 13 && y <= 19;
       if (inBuckle) {
-        rgb = [222, 180, 68];
+        rgb = [...style.buckle];
       } else if (inPocket) {
         const edge = x === 0 || x === 13 || y === 20 || y === 25;
-        rgb = edge ? [94, 54, 28] : [164, 102, 56];
+        rgb = edge ? [...style.border] : [...style.pocket];
       } else if (inFlap) {
         const stitch = y === 18 || y === 19;
-        rgb = stitch ? [84, 48, 24] : [112, 66, 34];
+        rgb = stitch ? [...style.border] : [...style.flap];
       } else {
         const seam = x % 8 === 0 || y % 8 === 0;
-        rgb = seam ? [88, 50, 26] : [138, 82, 42];
+        rgb = seam ? [...style.border] : [...style.base];
       }
       const shaded = shadeColor(rgb, noise);
       setPixel(png, x, y, [shaded[0], shaded[1], shaded[2], 255]);
@@ -1109,6 +1262,76 @@ export async function compilePalettes(opts: {
     langLines.push(`biome.${biome.id}.name=${biome.displayName}`);
   }
 
+  // 1b. Underground Amethyst Grotto Geode Feature & Rule
+  await writeJson(path.join(opts.bpOutDir, "features/amethyst_grotto_feature.json"), {
+    format_version: TREE_FEATURE_FORMAT_VERSION,
+    "minecraft:geode_feature": {
+      description: {
+        identifier: `${NAMESPACE}:amethyst_grotto_feature`
+      },
+      filler: "minecraft:air",
+      inner_layer: "minecraft:amethyst_block",
+      alternate_inner_layer: "minecraft:budding_amethyst",
+      middle_layer: "minecraft:calcite",
+      outer_layer: "minecraft:smooth_basalt",
+      inner_placements: ["minecraft:amethyst_cluster", "minecraft:moss_block"],
+      min_outer_wall_distance: 4,
+      max_outer_wall_distance: 6,
+      min_distribution_points: 3,
+      max_distribution_points: 4,
+      min_point_offset: 1,
+      max_point_offset: 3,
+      max_radius: 14,
+      crack_point_offset: 2,
+      generate_crack_chance: 0.9,
+      base_crack_size: 2.0,
+      noise_multiplier: 0.025,
+      use_potential_placements_chance: 0.35,
+      use_alternate_layer0_chance: 0.08,
+      placements_require_layer0_alternate: true,
+      invalid_blocks_threshold: 1
+    }
+  });
+
+  await writeJson(path.join(opts.bpOutDir, "feature_rules/overworld_amethyst_grotto_rule.json"), {
+    format_version: FEATURE_FORMAT_VERSION,
+    "minecraft:feature_rules": {
+      description: {
+        identifier: `${NAMESPACE}:overworld_amethyst_grotto_rule`,
+        places_feature: `${NAMESPACE}:amethyst_grotto_feature`
+      },
+      conditions: {
+        placement_pass: "underground_pass",
+        "minecraft:biome_filter": [
+          {
+            test: "has_biome_tag",
+            operator: "==",
+            value: "overworld"
+          }
+        ]
+      },
+      distribution: {
+        iterations: 1,
+        scatter_chance: {
+          numerator: 1,
+          denominator: 24
+        },
+        x: {
+          distribution: "uniform",
+          extent: [0, 16]
+        },
+        y: {
+          distribution: "uniform",
+          extent: [-32, 32]
+        },
+        z: {
+          distribution: "uniform",
+          extent: [0, 16]
+        }
+      }
+    }
+  });
+
   // 2. Compile Blocks (BP blocks + RP terrain textures + blocks.json)
   const terrainTextureData: Record<string, { textures: string }> = {};
   const rpBlocksJson: Record<string, unknown> = {
@@ -1120,8 +1343,12 @@ export async function compilePalettes(opts: {
     assertNamespacedId(block.id, "Block id");
     const textureKey = `${NAMESPACE}_${block.slug}`;
 
+    const isFurniture = block.textureStyle === "furniture";
+    const blockGeoRef = isFurniture
+      ? `geometry.${NAMESPACE}.${block.slug}`
+      : "minecraft:geometry.full_block";
     const blockComponents: Record<string, unknown> = {
-      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:geometry": blockGeoRef,
       "minecraft:destructible_by_mining": {
         seconds_to_destroy: block.destructSeconds
       },
@@ -1137,6 +1364,62 @@ export async function compilePalettes(opts: {
         }
       }
     };
+
+    if (isFurniture) {
+      const furnitureGeoCubes =
+        block.slug === "pokeball_display_case"
+          ? [
+              { origin: [-7, 0, -7], size: [14, 4, 14], uv: [0, 0] },
+              { origin: [-6, 4, -6], size: [12, 10, 12], uv: [0, 0] }
+            ]
+          : block.slug === "trainer_plush_shelf"
+            ? [
+                { origin: [-8, 0, -4], size: [16, 14, 12], uv: [0, 0] },
+                { origin: [-5, 14, -2], size: [4, 2, 4], uv: [0, 0] },
+                { origin: [1, 14, -2], size: [4, 2, 4], uv: [0, 0] }
+              ]
+            : block.slug === "cozy_lantern_table"
+              ? [
+                  { origin: [-7, 9, -7], size: [14, 3, 14], uv: [0, 0] },
+                  { origin: [-6, 0, -6], size: [2, 9, 2], uv: [0, 0] },
+                  { origin: [4, 0, -6], size: [2, 9, 2], uv: [0, 0] },
+                  { origin: [-6, 0, 4], size: [2, 9, 2], uv: [0, 0] },
+                  { origin: [4, 0, 4], size: [2, 9, 2], uv: [0, 0] },
+                  { origin: [-2, 12, -2], size: [4, 4, 4], uv: [0, 0] }
+                ]
+              : block.slug === "camp_hearth"
+                ? [
+                    { origin: [-7, 0, -7], size: [14, 3, 14], uv: [0, 0] },
+                    { origin: [-4, 3, -4], size: [8, 7, 8], uv: [0, 0] }
+                  ]
+                : [
+                    { origin: [-6, 0, -6], size: [12, 4, 12], uv: [0, 0] },
+                    { origin: [-3, 4, -3], size: [6, 8, 6], uv: [0, 0] },
+                    { origin: [-5, 12, -5], size: [10, 3, 10], uv: [0, 0] }
+                  ];
+      await writeJson(path.join(opts.rpOutDir, `models/blocks/${block.slug}.geo.json`), {
+        format_version: "1.12.0",
+        "minecraft:geometry": [
+          {
+            description: {
+              identifier: blockGeoRef,
+              texture_width: 16,
+              texture_height: 16,
+              visible_bounds_width: 2,
+              visible_bounds_height: 2,
+              visible_bounds_offset: [0, 0.5, 0]
+            },
+            bones: [
+              {
+                name: "base",
+                pivot: [0, 0, 0],
+                cubes: furnitureGeoCubes
+              }
+            ]
+          }
+        ]
+      });
+    }
 
     if (block.lightEmission > 0) {
       blockComponents["minecraft:light_emission"] = block.lightEmission;
@@ -1351,67 +1634,65 @@ export async function compilePalettes(opts: {
     });
   }
 
-  await writeJson(path.join(opts.bpOutDir, "entities/leather_backpack_prop.json"), {
-    format_version: FORMAT_VERSION,
-    "minecraft:entity": {
-      description: {
-        identifier: `${NAMESPACE}:leather_backpack_prop`,
-        is_spawnable: false,
-        is_summonable: true,
-        is_experimental: false
-      },
-      components: {
-        "minecraft:collision_box": {
-          width: 0.6,
-          height: 0.6
+  const backpackPropSlugs: string[] = [];
+  for (const bpStyle of BACKPACK_TIER_STYLES) {
+    const propSlug = `${bpStyle.slug}_prop`;
+    backpackPropSlugs.push(propSlug);
+    await writeJson(path.join(opts.bpOutDir, `entities/${propSlug}.json`), {
+      format_version: FORMAT_VERSION,
+      "minecraft:entity": {
+        description: {
+          identifier: `${NAMESPACE}:${propSlug}`,
+          is_spawnable: false,
+          is_summonable: true,
+          is_experimental: false
         },
-        "minecraft:health": {
-          value: 10,
-          max: 10
-        },
-        "minecraft:inventory": {
-          inventory_size: 18,
-          container_type: "container",
-          can_be_siphoned_from: false,
-          private: false
-        },
-        "minecraft:knockback_resistance": {
-          value: 1.0
-        },
-        "minecraft:nameable": {
-          allow_name_tag_renaming: true,
-          always_show: false
-        },
-        "minecraft:physics": {
-          has_gravity: true,
-          has_collision: true
-        },
-        "minecraft:pushable": {
-          is_pushable: false,
-          is_pushable_by_piston: false
+        components: {
+          "minecraft:collision_box": {
+            width: 0.6,
+            height: 0.6
+          },
+          "minecraft:health": {
+            value: 10,
+            max: 10
+          },
+          "minecraft:inventory": {
+            inventory_size: bpStyle.slots,
+            container_type: "container",
+            can_be_siphoned_from: false,
+            private: false
+          },
+          "minecraft:knockback_resistance": {
+            value: 1.0
+          },
+          "minecraft:nameable": {
+            allow_name_tag_renaming: true,
+            always_show: false
+          },
+          "minecraft:physics": {
+            has_gravity: true,
+            has_collision: true
+          },
+          "minecraft:pushable": {
+            is_pushable: false,
+            is_pushable_by_piston: false
+          }
         }
       }
-    }
-  });
+    });
 
-  langLines.push(`entity.${NAMESPACE}:leather_backpack_prop.name=Leather Backpack`);
+    langLines.push(`entity.${NAMESPACE}:${propSlug}.name=${bpStyle.displayName}`);
 
-  // Backpack entity texture & geometry
-  const bpPropTexAbs = path.join(
-    opts.rpOutDir,
-    "textures/entity/leather_backpack_prop.png"
-  );
-  await fs.mkdir(path.dirname(bpPropTexAbs), { recursive: true });
-  await fs.writeFile(bpPropTexAbs, buildBackpackEntityPng());
+    const bpPropTexAbs = path.join(opts.rpOutDir, `textures/entity/${propSlug}.png`);
+    await fs.mkdir(path.dirname(bpPropTexAbs), { recursive: true });
+    await fs.writeFile(bpPropTexAbs, buildBackpackEntityPng(bpStyle));
 
-  await writeJson(
-    path.join(opts.rpOutDir, "models/entity/leather_backpack_prop.geo.json"),
-    {
+    await writeJson(path.join(opts.rpOutDir, `models/entity/${propSlug}.geo.json`), {
       format_version: "1.12.0",
       "minecraft:geometry": [
         {
           description: {
-            identifier: `geometry.${NAMESPACE}.leather_backpack_prop`,
+            identifier: `geometry.${NAMESPACE}.${propSlug}`,
             texture_width: 32,
             texture_height: 32,
             visible_bounds_width: 1.5,
@@ -1432,11 +1713,11 @@ export async function compilePalettes(opts: {
           ]
         }
       ]
-    }
-  );
+    });
+  }
 
   // Client entities & render controllers
-  for (const entitySlug of ["leather_backpack_prop", ...ballEntitySlugs]) {
+  for (const entitySlug of [...backpackPropSlugs, ...ballEntitySlugs]) {
     await writeJson(path.join(opts.rpOutDir, `entity/${entitySlug}.entity.json`), {
       format_version: "1.10.0",
       "minecraft:client_entity": {
@@ -1816,6 +2097,115 @@ export async function compilePalettes(opts: {
       },
       unlock: "minecraft:ender_pearl",
       result: `${NAMESPACE}:waystone`,
+      count: 1
+    },
+    {
+      file: "iron_backpack",
+      pattern: ["III", "IBI", "III"],
+      key: {
+        I: { item: "minecraft:iron_ingot" },
+        B: { item: `${NAMESPACE}:leather_backpack` }
+      },
+      unlock: `${NAMESPACE}:leather_backpack`,
+      result: `${NAMESPACE}:iron_backpack`,
+      count: 1
+    },
+    {
+      file: "gold_backpack",
+      pattern: ["GGG", "GBG", "GGG"],
+      key: {
+        G: { item: "minecraft:gold_ingot" },
+        B: { item: `${NAMESPACE}:iron_backpack` }
+      },
+      unlock: `${NAMESPACE}:iron_backpack`,
+      result: `${NAMESPACE}:gold_backpack`,
+      count: 1
+    },
+    {
+      file: "diamond_backpack",
+      pattern: ["DDD", "DBD", "DDD"],
+      key: {
+        D: { item: "minecraft:diamond" },
+        B: { item: `${NAMESPACE}:gold_backpack` }
+      },
+      unlock: `${NAMESPACE}:gold_backpack`,
+      result: `${NAMESPACE}:diamond_backpack`,
+      count: 1
+    },
+    {
+      file: "netherite_backpack",
+      pattern: [" N ", "IBI", " I "],
+      key: {
+        N: { item: "minecraft:netherite_ingot" },
+        I: { item: "minecraft:iron_ingot" },
+        B: { item: `${NAMESPACE}:diamond_backpack` }
+      },
+      unlock: `${NAMESPACE}:diamond_backpack`,
+      result: `${NAMESPACE}:netherite_backpack`,
+      count: 1
+    },
+    {
+      file: "autofeed_chip",
+      pattern: [" A ", "RBR", "III"],
+      key: {
+        A: { item: "minecraft:golden_carrot" },
+        R: { item: "minecraft:redstone" },
+        B: { item: "minecraft:bread" },
+        I: { item: "minecraft:iron_ingot" }
+      },
+      unlock: "minecraft:golden_carrot",
+      result: `${NAMESPACE}:autofeed_chip`,
+      count: 1
+    },
+    {
+      file: "crafting_chip",
+      pattern: [" C ", "RTR", "III"],
+      key: {
+        C: { item: "minecraft:crafting_table" },
+        R: { item: "minecraft:redstone" },
+        T: { item: "minecraft:chest" },
+        I: { item: "minecraft:iron_ingot" }
+      },
+      unlock: "minecraft:crafting_table",
+      result: `${NAMESPACE}:crafting_chip`,
+      count: 1
+    },
+    {
+      file: "void_filter_chip",
+      pattern: [" O ", "RER", "III"],
+      key: {
+        O: { item: "minecraft:obsidian" },
+        R: { item: "minecraft:redstone" },
+        E: { item: "minecraft:ender_pearl" },
+        I: { item: "minecraft:iron_ingot" }
+      },
+      unlock: "minecraft:obsidian",
+      result: `${NAMESPACE}:void_filter_chip`,
+      count: 1
+    },
+    {
+      file: "pokecare_chip",
+      pattern: [" P ", "RGR", "III"],
+      key: {
+        P: { item: `${NAMESPACE}:poke_ball` },
+        R: { item: "minecraft:redstone" },
+        G: { item: "minecraft:glistering_melon_slice" },
+        I: { item: "minecraft:iron_ingot" }
+      },
+      unlock: `${NAMESPACE}:poke_ball`,
+      result: `${NAMESPACE}:pokecare_chip`,
+      count: 1
+    },
+    {
+      file: "architect_chisel",
+      pattern: ["  I", " A ", "S  "],
+      key: {
+        I: { item: "minecraft:iron_ingot" },
+        A: { item: "minecraft:amethyst_shard" },
+        S: { item: "minecraft:stick" }
+      },
+      unlock: "minecraft:amethyst_shard",
+      result: `${NAMESPACE}:architect_chisel`,
       count: 1
     }
   ];

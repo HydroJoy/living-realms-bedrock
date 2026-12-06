@@ -94,6 +94,23 @@ const DEFAULT_THEME_RECIPES: Array<{
       "livingrealms:adobe_sun_brick",
       "livingrealms:adobe_clay_lantern"
     ]
+  },
+  {
+    themeId: "furniture",
+    inputs: [
+      "minecraft:oak_planks",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "livingrealms:maple_planks",
+      "livingrealms:sakura_planks"
+    ],
+    targets: [
+      "livingrealms:pokeball_display_case",
+      "livingrealms:trainer_plush_shelf",
+      "livingrealms:cozy_lantern_table",
+      "livingrealms:camp_hearth",
+      "livingrealms:trophy_pedestal"
+    ]
   }
 ];
 
@@ -187,6 +204,7 @@ export class ArchitectWorkbenchService {
 
   getAvailableConversions(playerId: string): ConversionRecipe[] {
     const unlocked = new Set(this.getUnlockedThemes(playerId));
+    unlocked.add("furniture");
     return this.recipes
       .filter((recipe) => unlocked.has(recipe.themeId))
       .map((recipe) => ({ ...recipe }));
@@ -223,6 +241,7 @@ export class ArchitectWorkbenchService {
     }
 
     const unlockedSet = new Set(this.getUnlockedThemes(playerId));
+    unlockedSet.add("furniture");
     const recipe = matching.find((r) => unlockedSet.has(r.themeId)) ?? matching[0]!;
 
     if (!unlockedSet.has(recipe.themeId)) {
@@ -256,6 +275,40 @@ export class ArchitectWorkbenchService {
     return {
       ok: true,
       outputCount
+    };
+  }
+
+  cycleChiselVariant(
+    playerId: string,
+    currentBlockId: string
+  ): { ok: boolean; nextBlockId?: string; themeId?: string; error?: string } {
+    if (!playerId || !playerId.trim()) {
+      return { ok: false, error: "playerId must be a non-empty string." };
+    }
+    const group = DEFAULT_THEME_RECIPES.find((g) => g.targets.includes(currentBlockId));
+    if (!group) {
+      return {
+        ok: false,
+        error: `Block "${currentBlockId}" has no chiseled theme variants.`
+      };
+    }
+    if (group.themeId !== "furniture" && !this.isThemeUnlocked(playerId, group.themeId)) {
+      return {
+        ok: false,
+        error: `Theme "${group.themeId}" is not unlocked yet.`
+      };
+    }
+    const idx = group.targets.indexOf(currentBlockId);
+    const nextBlockId = group.targets[(idx + 1) % group.targets.length]!;
+    this.bus.emit("BLOCK_ARCHITECTED", {
+      playerId,
+      themeId: group.themeId,
+      blockId: nextBlockId
+    });
+    return {
+      ok: true,
+      nextBlockId,
+      themeId: group.themeId
     };
   }
 

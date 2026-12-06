@@ -88,6 +88,14 @@ describe("jade-formatter", () => {
     const scout = formatJadeEntityTooltip({ typeId: "livingrealms:npc_traveler" });
     expect(scout).toContain("Safari Scout");
 
+    const cartographer = formatJadeEntityTooltip({
+      typeId: "livingrealms:npc_traveler",
+      nameTag: "Arcane Cartographer",
+      trainerSpecialty: "Blueprints, Waystones & Chisels"
+    });
+    expect(cartographer).toContain("Arcane Cartographer");
+    expect(cartographer).toContain("Blueprints, Waystones & Chisels");
+
     const villager = formatJadeEntityTooltip({
       typeId: "livingrealms:npc_villager",
       hp: 20,

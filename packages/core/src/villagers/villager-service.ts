@@ -16,6 +16,17 @@ export interface MysteryEggData {
   requiredSteps: number;
 }
 
+export interface DailyFavorDef {
+  id: string;
+  title: string;
+  prompt: string;
+  itemId: string;
+  itemLabel: string;
+  quantity: number;
+  emeraldReward: number;
+  friendshipPoints: number;
+}
+
 const DEFAULT_EGG_REQUIRED_STEPS = 250;
 
 const DEFAULT_EGG_POOLS: Record<string, string[]> = {
@@ -62,7 +73,100 @@ const RUMOR_POOL: readonly string[] = [
   "Scouts spotted Eevee and Pikachu resting beneath crimson maple canopies at dusk.",
   "Keep walking with a Mystery Egg in your pack; steady steps coax the shell to hatch.",
   "The Safari Scout trades Magnet Chips that pull stray drops straight into your backpack.",
-  "Villagers remember kindness; thoughtful gifts open new trust and warmer conversations."
+  "Villagers remember kindness; thoughtful gifts open new trust and warmer conversations.",
+  "Petals drift through the Sakura Blossom Meadow where Fairy-type Pokemon love to gather.",
+  "High winds across the Lavender Highlands shelter Wooloo, Mareep, and Tinkatink near ridges.",
+  "Mist lingers inside the Cypress Bayou; Dusk Balls perform best under its crooked boughs.",
+  "Bundle up in the Frostpine Taiga where wild ice dwellers prowl beneath deep conifers.",
+  "Deep underground below stone and slate, Amethyst Grottos shimmer with budding crystals.",
+  "Eight Gym Leaders stand ready to test seasoned squads and award official Gym Badges.",
+  "Five specialized Traveling Merchants roam the frontier, each with their own stock and skin.",
+  "Attuning a physical Waystone lets your entire co-op team fast-travel safely between hubs.",
+  "Strike any themed building block with an Architect Chisel to cycle through architectural styles.",
+  "Cozy furniture crafted at the Architect Workbench unlocks display cases, hearths, and trophy pedestals."
+];
+
+const DAILY_FAVORS: readonly DailyFavorDef[] = [
+  {
+    id: "harvest_wheat",
+    title: "Fresh Bakery Flour",
+    prompt: "Could you bring 4 Wheat for the village hearth?",
+    itemId: "minecraft:wheat",
+    itemLabel: "Wheat",
+    quantity: 4,
+    emeraldReward: 3,
+    friendshipPoints: 25
+  },
+  {
+    id: "orchard_apples",
+    title: "Sweet Orchard Treat",
+    prompt: "Do you have 2 Apples to spare for today's pie?",
+    itemId: "minecraft:apple",
+    itemLabel: "Apple",
+    quantity: 2,
+    emeraldReward: 4,
+    friendshipPoints: 25
+  },
+  {
+    id: "campfire_logs",
+    title: "Warm Hearth Timber",
+    prompt: "Could you spare 4 Oak Logs to keep the town lantern posts stocked?",
+    itemId: "minecraft:oak_log",
+    itemLabel: "Oak Log",
+    quantity: 4,
+    emeraldReward: 3,
+    friendshipPoints: 20
+  },
+  {
+    id: "smithy_coal",
+    title: "Furnace Fuel Run",
+    prompt: "Our workshop kiln needs 4 Coal before sunset.",
+    itemId: "minecraft:coal",
+    itemLabel: "Coal",
+    quantity: 4,
+    emeraldReward: 4,
+    friendshipPoints: 25
+  },
+  {
+    id: "mason_cobble",
+    title: "Pathway Repair Stone",
+    prompt: "Could you drop off 8 Cobblestone for fixing the town plaza?",
+    itemId: "minecraft:cobblestone",
+    itemLabel: "Cobblestone",
+    quantity: 8,
+    emeraldReward: 3,
+    friendshipPoints: 20
+  },
+  {
+    id: "tinker_iron",
+    title: "Trainer Gear Rivets",
+    prompt: "I need 2 Iron Ingots to mend traveling packs.",
+    itemId: "minecraft:iron_ingot",
+    itemLabel: "Iron Ingot",
+    quantity: 2,
+    emeraldReward: 5,
+    friendshipPoints: 30
+  },
+  {
+    id: "trail_rations",
+    title: "Scout Trail Rations",
+    prompt: "Could you share 2 Bread for scouts heading into the frontier?",
+    itemId: "minecraft:bread",
+    itemLabel: "Bread",
+    quantity: 2,
+    emeraldReward: 3,
+    friendshipPoints: 20
+  },
+  {
+    id: "berry_tea",
+    title: "Wild Berry Tea",
+    prompt: "Do you have 4 Sweet Berries for afternoon tea?",
+    itemId: "minecraft:sweet_berries",
+    itemLabel: "Sweet Berries",
+    quantity: 4,
+    emeraldReward: 3,
+    friendshipPoints: 25
+  }
 ];
 
 function computeFriendshipTier(points: number): FriendshipTier {
@@ -195,6 +299,77 @@ export class VillagerService {
     return RUMOR_POOL[idx]!;
   }
 
+  getDailyFavor(npcId: string, dayIndex: number): DailyFavorDef {
+    const cleanDay = Number.isFinite(dayIndex) ? Math.floor(dayIndex) : 0;
+    const base = hashString(`favor:${npcId}:${cleanDay}`);
+    const idx = ((base % DAILY_FAVORS.length) + DAILY_FAVORS.length) % DAILY_FAVORS.length;
+    return { ...DAILY_FAVORS[idx]! };
+  }
+
+  hasCompletedDailyFavor(playerId: string, npcId: string, dayIndex: number): boolean {
+    const cleanDay = Number.isFinite(dayIndex) ? Math.floor(dayIndex) : 0;
+    const favors = this.readFavorCompletionMap(playerId);
+    return favors[npcId] === cleanDay;
+  }
+
+  completeFavor(
+    playerId: string,
+    npcId: string,
+    dayIndex: number
+  ): {
+    ok: boolean;
+    alreadyCompleted?: boolean;
+    favor: DailyFavorDef;
+    points: number;
+    tier: FriendshipTier;
+    emeraldReward: number;
+    message: string;
+  } {
+    const cleanDay = Number.isFinite(dayIndex) ? Math.floor(dayIndex) : 0;
+    const favor = this.getDailyFavor(npcId, cleanDay);
+    const favors = this.readFavorCompletionMap(playerId);
+    if (favors[npcId] === cleanDay) {
+      const current = this.getFriendship(playerId, npcId);
+      return {
+        ok: false,
+        alreadyCompleted: true,
+        favor,
+        points: current.points,
+        tier: current.tier,
+        emeraldReward: 0,
+        message: "Thank you again! Come back tomorrow for a fresh daily favor."
+      };
+    }
+
+    favors[npcId] = cleanDay;
+    this.writeFavorCompletionMap(playerId, favors);
+
+    const map = this.readFriendshipMap(playerId);
+    const prev =
+      typeof map[npcId] === "number" && Number.isFinite(map[npcId])
+        ? Math.max(0, map[npcId]!)
+        : 0;
+    const nextPoints = prev + favor.friendshipPoints;
+    map[npcId] = nextPoints;
+    this.writeFriendshipMap(playerId, map);
+
+    const tier = computeFriendshipTier(nextPoints);
+    this.bus.emit("VILLAGER_INTERACTED", {
+      playerId,
+      npcId,
+      role: inferNpcRole(npcId)
+    });
+
+    return {
+      ok: true,
+      favor,
+      points: nextPoints,
+      tier,
+      emeraldReward: favor.emeraldReward,
+      message: `Thank you for the ${favor.itemLabel}! Here are ${favor.emeraldReward} Emeralds for your help.`
+    };
+  }
+
   recordNurseJoyHeal(playerId: string, npcId: string): string {
     const healKey = `lr:npc:heals:${playerId}`;
     const existing = this.store.readJson<{ count: number }>(healKey);
@@ -324,5 +499,22 @@ export class VillagerService {
     map: Record<string, number>
   ): void {
     this.store.writeJson(`lr:npc:friendship:${playerId}`, map);
+  }
+
+  private readFavorCompletionMap(playerId: string): Record<string, number> {
+    const stored = this.store.readJson<Record<string, number>>(
+      `lr:npc:favors:${playerId}`
+    );
+    if (!stored || typeof stored !== "object") {
+      return {};
+    }
+    return { ...stored };
+  }
+
+  private writeFavorCompletionMap(
+    playerId: string,
+    map: Record<string, number>
+  ): void {
+    this.store.writeJson(`lr:npc:favors:${playerId}`, map);
   }
 }

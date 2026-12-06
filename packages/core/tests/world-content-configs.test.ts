@@ -29,7 +29,8 @@ const PINNED_TEXTURE_STYLES = new Set([
   "waystone",
   "shoji",
   "stone_brick",
-  "glass"
+  "glass",
+  "furniture"
 ]);
 
 function readJson<T>(relPath: string): { raw: string; data: T } {
@@ -167,6 +168,9 @@ describe("R4 world-content configs & service integrations", () => {
       const themeBlocks = data.blocks.filter((b) => b.theme === themeId);
       expect(themeBlocks).toHaveLength(4);
     }
+
+    expect(data.themes["furniture"]).toBeDefined();
+    expect(data.blocks.filter((b) => b.theme === "furniture")).toHaveLength(5);
 
     expect(blockById.has("livingrealms:sakura_log")).toBe(true);
     expect(blockById.has("livingrealms:sakura_leaves")).toBe(true);
