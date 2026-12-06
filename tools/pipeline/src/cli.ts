@@ -32,6 +32,14 @@ export async function runBuild(rootDir = process.cwd()): Promise<void> {
   await fs.writeFile(path.join(bpOutDir, "manifest.json"), bpManifest);
   await fs.writeFile(path.join(rpOutDir, "manifest.json"), rpManifest);
 
+  const rpUiSrcDir = path.join(rootDir, "packs/resource_pack/ui");
+  try {
+    await fs.access(rpUiSrcDir);
+    await fs.cp(rpUiSrcDir, path.join(rpOutDir, "ui"), { recursive: true });
+  } catch {
+    // optional UI overrides directory not present
+  }
+
   const jarPath = process.env.COBBLEMON_JAR || DEFAULT_COBBLEMON_JAR;
 
   const paletteResult = await compilePalettes({

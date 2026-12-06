@@ -82,3 +82,11 @@ export {
   type FriendshipTier,
   type MysteryEggData
 } from "./villagers/villager-service.js";
+export {
+  formatEvolutionHint,
+  formatJadeBlockTooltip,
+  formatJadeEntityTooltip,
+  humanizeIdentifier,
+  type JadeBlockInput,
+  type JadeEntityInput
+} from "./hud/jade-formatter.js";

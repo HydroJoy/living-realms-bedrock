@@ -22,6 +22,7 @@ import { registerBackpackRuntime } from "./adapters/backpack-runtime.js";
 import { registerFtbRuntime } from "./adapters/ftb-runtime.js";
 import { registerArchitectRuntime } from "./adapters/architect-runtime.js";
 import { registerVillagerRuntime } from "./adapters/villager-runtime.js";
+import { registerJadeRuntime } from "./adapters/jade-runtime.js";
 
 let initialized = false;
 
@@ -51,9 +52,10 @@ world.afterEvents.worldLoad.subscribe(() => {
   const architectService = new ArchitectWorkbenchService(store, bus, teamStore);
   const villagerService = new VillagerService(store, bus, travelersConfig.mysteryEggPools);
 
+  const jade = registerJadeRuntime({ claimService, teamStore, villagerService });
   registerPokemonRuntime({ partyStore, battleEngine, pvpEngine });
   registerBackpackRuntime({ backpackStore });
-  registerFtbRuntime({ teamStore, claimService, questEngine, teleportService });
+  registerFtbRuntime({ teamStore, claimService, questEngine, teleportService, jade });
   registerArchitectRuntime({ architectService, bus });
   registerVillagerRuntime({ villagerService, partyStore, architectService });
 });

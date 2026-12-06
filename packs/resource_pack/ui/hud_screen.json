@@ -1,0 +1,78 @@
+{
+  "namespace": "hud",
+  "lr_jade_panel": {
+    "type": "image",
+    "texture": "textures/ui/Black",
+    "alpha": 0.72,
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 6],
+    "size": ["100%c + 14px", "100%c + 8px"],
+    "layer": 20,
+    "controls": [
+      {
+        "jade_label": {
+          "type": "label",
+          "text": "#text",
+          "shadow": true,
+          "font_scale_factor": 0.9,
+          "text_alignment": "center",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "color": [1.0, 1.0, 1.0],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string - 'lr_jade:')",
+              "target_property_name": "#text"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - 'lr_jade:') = #hud_title_text_string) and not (#hud_title_text_string = 'lr_jade:'))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "hud_title_text/title_frame": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": [
+          {
+            "binding_name": "#hud_title_text_string"
+          },
+          {
+            "binding_type": "view",
+            "source_property_name": "((#hud_title_text_string - 'lr_jade:') = #hud_title_text_string)",
+            "target_property_name": "#visible"
+          }
+        ]
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "lr_jade_panel@hud.lr_jade_panel": {}
+          }
+        ]
+      }
+    ]
+  }
+}

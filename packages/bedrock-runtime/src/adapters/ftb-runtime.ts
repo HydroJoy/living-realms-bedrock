@@ -49,8 +49,12 @@ export function registerFtbRuntime(deps: {
   claimService: ChunkClaimService;
   questEngine: QuestEngine;
   teleportService: TeleportService;
+  jade?: {
+    isJadeEnabled: (playerId: string) => boolean;
+    toggleJade: (player: Player) => boolean;
+  };
 }): void {
-  const { teamStore, claimService, questEngine, teleportService } = deps;
+  const { teamStore, claimService, questEngine, teleportService, jade } = deps;
   const ultimineSettings = new Map<string, UltiminePlayerSettings>();
   const ultimineBusy = new Set<string>();
 
@@ -378,6 +382,7 @@ export function registerFtbRuntime(deps: {
 
   async function openGuidebook(player: Player): Promise<void> {
     const { cx, cz } = toChunkCoords(player.location.x, player.location.z);
+    const jadeOn = jade ? jade.isJadeEnabled(player.id) : false;
     const form = new ActionFormData()
       .title("Living Realms Co-op Guidebook")
       .body("Select a co-op pillar:")
@@ -386,6 +391,9 @@ export function registerFtbRuntime(deps: {
       .button("Ultimine Settings")
       .button("Quest Book")
       .button("Waypoints & Teleports");
+    if (jade) {
+      form.button(`Jade HUD: ${jadeOn ? "ON" : "OFF"}`);
+    }
 
     const res = await form.show(player);
     if (res.canceled || res.selection === undefined) {
@@ -399,8 +407,11 @@ export function registerFtbRuntime(deps: {
       await openUltimineMenu(player);
     } else if (res.selection === 3) {
       await openQuestBookMenu(player);
-    } else {
+    } else if (res.selection === 4) {
       await openTeleportMenu(player);
+    } else if (res.selection === 5 && jade) {
+      const enabled = jade.toggleJade(player);
+      player.sendMessage(`Jade HUD is now ${enabled ? "ON" : "OFF"}.`);
     }
   }
 
