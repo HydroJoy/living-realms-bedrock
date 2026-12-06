@@ -1,0 +1,136 @@
+{
+  "chapters": [
+    {
+      "id": "first_steps",
+      "title": "First Steps",
+      "description": "Form a co-op team, claim your homestead chunk, and master the Co-op Guidebook."
+    },
+    {
+      "id": "trainers_journey",
+      "title": "Trainer's Journey",
+      "description": "Craft Poke Balls and catch your first wild Pokemon companions."
+    },
+    {
+      "id": "pack_and_provisions",
+      "title": "Pack & Provisions",
+      "description": "Expand your inventory with portable backpacks and upgrade chips."
+    },
+    {
+      "id": "frontier_biomes",
+      "title": "Frontier Biomes",
+      "description": "Explore the new Living Realms surface biomes across the Overworld."
+    },
+    {
+      "id": "architect_and_towns",
+      "title": "Architect & Towns",
+      "description": "Build with curated architectural themes and befriend Living Villagers."
+    }
+  ],
+  "quests": [
+    {
+      "id": "claim_first_chunk",
+      "chapterId": "first_steps",
+      "chapterTitle": "First Steps",
+      "title": "Stake Your Claim",
+      "description": "Claim your team's first chunk using the Co-op Guidebook.",
+      "trigger": {
+        "event": "CHUNK_CLAIMED"
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:bread",
+          "count": 8,
+          "displayName": "Homestead Rations"
+        }
+      ]
+    },
+    {
+      "id": "catch_first_pokemon",
+      "chapterId": "trainers_journey",
+      "chapterTitle": "Trainer's Journey",
+      "title": "First Catch",
+      "description": "Catch any wild Pokemon with a thrown Poke Ball.",
+      "trigger": {
+        "event": "POKEMON_CAUGHT"
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:poke_ball",
+          "count": 5,
+          "displayName": "Poke Ball"
+        }
+      ]
+    },
+    {
+      "id": "craft_leather_backpack",
+      "chapterId": "pack_and_provisions",
+      "chapterTitle": "Pack & Provisions",
+      "title": "Field Pack",
+      "description": "Craft a Leather Backpack to carry supplies on the trail.",
+      "trigger": {
+        "event": "BACKPACK_CRAFTED"
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:leather",
+          "count": 4,
+          "displayName": "Tanned Leather"
+        }
+      ]
+    },
+    {
+      "id": "discover_autumn_maple_grove",
+      "chapterId": "frontier_biomes",
+      "chapterTitle": "Frontier Biomes",
+      "title": "Amber Canopy",
+      "description": "Step into the Autumn Maple Grove biome.",
+      "trigger": {
+        "event": "BIOME_DISCOVERED",
+        "match": {
+          "biomeId": "livingrealms:autumn_maple_grove"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:maple_log",
+          "count": 8,
+          "displayName": "Maple Log"
+        }
+      ]
+    },
+    {
+      "id": "place_tudor_architecture",
+      "chapterId": "architect_and_towns",
+      "chapterTitle": "Architect & Towns",
+      "title": "Half-Timbered Craft",
+      "description": "Craft or place an architectural theme block from the Architect Workbench.",
+      "trigger": {
+        "event": "BLOCK_ARCHITECTED"
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:tudor_plaster",
+          "count": 16,
+          "displayName": "Tudor Plaster"
+        }
+      ]
+    },
+    {
+      "id": "greet_living_villager",
+      "chapterId": "architect_and_towns",
+      "chapterTitle": "Architect & Towns",
+      "title": "Friendly Neighbors",
+      "description": "Speak with a Living Villager or Traveling Merchant.",
+      "trigger": {
+        "event": "VILLAGER_INTERACTED"
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:emerald",
+          "count": 3,
+          "displayName": "Town Emerald"
+        }
+      ]
+    }
+  ]
+}

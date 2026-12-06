@@ -1,0 +1,62 @@
+{
+  "travelers": {
+    "safari_scout": {
+      "id": "safari_scout",
+      "displayName": "Safari Scout",
+      "entityId": "livingrealms:npc_traveler",
+      "trades": [
+        {
+          "id": "poke_balls",
+          "displayName": "Poke Balls",
+          "itemId": "livingrealms:poke_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 2
+        },
+        {
+          "id": "magnet_chip",
+          "displayName": "Magnet Chip",
+          "itemId": "livingrealms:magnet_chip",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "mystery_egg",
+          "displayName": "Mystery Egg",
+          "itemId": "livingrealms:mystery_egg",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 12
+        },
+        {
+          "id": "tudor_blueprint_scroll",
+          "displayName": "Tudor Blueprint Scroll",
+          "itemId": "livingrealms:tudor_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6,
+          "unlockTheme": "tudor"
+        }
+      ]
+    }
+  },
+  "mysteryEggPools": {
+    "livingrealms:autumn_maple_grove": [
+      "pikachu",
+      "eevee",
+      "bulbasaur",
+      "charmander",
+      "wooloo",
+      "squirtle"
+    ],
+    "default": [
+      "pikachu",
+      "eevee",
+      "bulbasaur",
+      "charmander",
+      "wooloo",
+      "squirtle"
+    ]
+  }
+}
