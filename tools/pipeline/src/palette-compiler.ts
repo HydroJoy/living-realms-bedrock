@@ -32,7 +32,7 @@ export interface BiomeConfig {
     grassTint: string;
     foliageTint: string;
   };
-  mapleTreeFeature: {
+  mapleTreeFeature?: {
     trunkBlock: string;
     canopyBlock: string;
     trunkBaseHeight: number;
@@ -70,7 +70,12 @@ export interface BlockConfig {
     | "lantern"
     | "workbench"
     | "pc_terminal"
-    | "healing_machine";
+    | "healing_machine"
+    | "gravestone"
+    | "waystone"
+    | "shoji"
+    | "stone_brick"
+    | "glass";
   palette: {
     primary: string;
     secondary: string;
@@ -506,14 +511,88 @@ function buildBlockPng(block: BlockConfig, seed: number): Buffer {
           rgb = border ? secondary : cross ? accent : primary;
           break;
         }
+        case "gravestone": {
+          const border = x === 0 || x === 15 || y === 0 || y === 15;
+          const arch =
+            (y === 2 && x >= 5 && x <= 10) ||
+            (y === 3 && (x === 4 || x === 11)) ||
+            (y >= 4 && y <= 13 && (x === 3 || x === 12));
+          const slab = x >= 4 && x <= 11 && y >= 4 && y <= 13;
+          const rune =
+            (y === 6 && x >= 6 && x <= 9) ||
+            (x === 7 && y >= 5 && y <= 10) ||
+            (y === 12 && x >= 5 && x <= 10);
+          rgb = border
+            ? secondary
+            : rune
+              ? accent
+              : arch
+                ? secondary
+                : slab
+                  ? primary
+                  : secondary;
+          break;
+        }
+        case "waystone": {
+          const border = x === 0 || x === 15 || y === 0 || y === 15;
+          const pillar = x >= 3 && x <= 12 && y >= 1 && y <= 14;
+          const rune =
+            ((x === 7 || x === 8) && y >= 3 && y <= 12) ||
+            ((y === 5 || y === 9) && x >= 5 && x <= 10);
+          rgb = border
+            ? secondary
+            : rune
+              ? accent
+              : pillar
+                ? primary
+                : secondary;
+          break;
+        }
+        case "shoji": {
+          const outerFrame = x === 0 || x === 15 || y === 0 || y === 15;
+          const lattice = x === 5 || x === 10 || y === 5 || y === 10;
+          const paperGrain = hash2D(x, y, seed + 31) > 0.72;
+          rgb = outerFrame || lattice ? secondary : paperGrain ? accent : primary;
+          break;
+        }
+        case "stone_brick": {
+          const row = Math.floor(y / 4);
+          const offset = (row % 2) * 4;
+          const hMortar = y % 4 === 3;
+          const vMortar = (x + offset) % 8 === 0;
+          const bevelTop = y % 4 === 0 && !vMortar;
+          rgb = hMortar || vMortar ? secondary : bevelTop ? accent : primary;
+          break;
+        }
+        case "glass": {
+          const frame = x === 0 || x === 15 || y === 0 || y === 15;
+          const glint =
+            (x + y === 6 && x >= 2 && x <= 5) ||
+            (x + y === 7 && x >= 3 && x <= 5) ||
+            (x + y === 21 && x >= 10 && x <= 13);
+          if (frame) {
+            rgb = secondary;
+          } else if (glint) {
+            rgb = accent;
+          } else if (block.renderMethod === "alpha_test") {
+            alpha = 0;
+          } else {
+            rgb = primary;
+          }
+          break;
+        }
         default: {
           const exhaustive: never = block.textureStyle;
           throw new Error(`Unsupported textureStyle '${String(exhaustive)}' for block '${block.id}'.`);
         }
       }
 
-      const shaded = shadeColor(rgb, alpha === 0 ? 0 : noise);
-      setPixel(png, x, y, [shaded[0], shaded[1], shaded[2], alpha]);
+      if (alpha === 0) {
+        setPixel(png, x, y, [0, 0, 0, 0]);
+      } else {
+        const shaded = shadeColor(rgb, noise);
+        setPixel(png, x, y, [shaded[0], shaded[1], shaded[2], alpha]);
+      }
     }
   }
 
@@ -901,125 +980,131 @@ export async function compilePalettes(opts: {
       rpClientBiome
     );
 
-    // Features for Maple Trees
-    const trunkFeature = {
-      format_version: FEATURE_FORMAT_VERSION,
-      "minecraft:single_block_feature": {
-        description: {
-          identifier: `${NAMESPACE}:maple_tree_trunk_feature`
-        },
-        places_block: biome.mapleTreeFeature.trunkBlock,
-        enforce_survivability_rules: false,
-        enforce_placement_rules: false,
-        may_replace: ["minecraft:air"]
-      }
-    };
-    await writeJson(
-      path.join(opts.bpOutDir, "features/maple_tree_trunk_feature.json"),
-      trunkFeature
-    );
+    // Features for Biome Trees (when configured)
+    if (biome.mapleTreeFeature) {
+      const treeCfg = biome.mapleTreeFeature;
+      const trunkFeatureId = `${NAMESPACE}:${biome.slug}_tree_trunk_feature`;
+      const canopyFeatureId = `${NAMESPACE}:${biome.slug}_tree_canopy_feature`;
 
-    const canopyFeature = {
-      format_version: FEATURE_FORMAT_VERSION,
-      "minecraft:single_block_feature": {
-        description: {
-          identifier: `${NAMESPACE}:maple_tree_canopy_feature`
-        },
-        places_block: biome.mapleTreeFeature.canopyBlock,
-        enforce_survivability_rules: false,
-        enforce_placement_rules: false,
-        may_replace: ["minecraft:air"]
-      }
-    };
-    await writeJson(
-      path.join(opts.bpOutDir, "features/maple_tree_canopy_feature.json"),
-      canopyFeature
-    );
+      const buildSingleBlockFeature = (identifier: string, placesBlock: string) => ({
+        format_version: FEATURE_FORMAT_VERSION,
+        "minecraft:single_block_feature": {
+          description: {
+            identifier
+          },
+          places_block: placesBlock,
+          enforce_survivability_rules: false,
+          enforce_placement_rules: false,
+          may_replace: ["minecraft:air"]
+        }
+      });
 
-    const treeFeatureId = `${NAMESPACE}:${biome.slug}_tree_feature`;
-    const treeFeature = {
-      format_version: TREE_FEATURE_FORMAT_VERSION,
-      "minecraft:tree_feature": {
-        description: {
-          identifier: treeFeatureId
-        },
-        trunk: {
-          trunk_height: {
-            range_min: Math.max(1, biome.mapleTreeFeature.trunkBaseHeight),
-            range_max: Math.max(
-              Math.max(1, biome.mapleTreeFeature.trunkBaseHeight),
-              biome.mapleTreeFeature.trunkBaseHeight +
-                biome.mapleTreeFeature.trunkIntervals.reduce((a, b) => a + b, 0)
-            )
-          },
-          trunk_block: {
-            name: biome.mapleTreeFeature.trunkBlock
-          }
-        },
-        canopy: {
-          canopy_offset: {
-            min: -3,
-            max: 0
-          },
-          min_width: 1,
-          canopy_slope: {
-            rise: 1,
-            run: 2
-          },
-          leaf_block: biome.mapleTreeFeature.canopyBlock,
-          variation_chance: [
-            { numerator: 1, denominator: 2 },
-            { numerator: 1, denominator: 2 },
-            { numerator: 1, denominator: 3 },
-            { numerator: 1, denominator: 4 }
-          ]
-        },
-        base_block: ["minecraft:dirt", "minecraft:grass_block"],
-        may_grow_on: ["minecraft:dirt", "minecraft:grass_block", "minecraft:podzol"],
-        may_replace: ["minecraft:air", biome.mapleTreeFeature.canopyBlock],
-        may_grow_through: ["minecraft:dirt", "minecraft:grass_block"]
-      }
-    };
-    await writeJson(
-      path.join(opts.bpOutDir, `features/${biome.slug}_tree_feature.json`),
-      treeFeature
-    );
+      await writeJson(
+        path.join(opts.bpOutDir, `features/${biome.slug}_tree_trunk_feature.json`),
+        buildSingleBlockFeature(trunkFeatureId, treeCfg.trunkBlock)
+      );
+      await writeJson(
+        path.join(opts.bpOutDir, `features/${biome.slug}_tree_canopy_feature.json`),
+        buildSingleBlockFeature(canopyFeatureId, treeCfg.canopyBlock)
+      );
 
-    const treeRule = {
-      format_version: FEATURE_FORMAT_VERSION,
-      "minecraft:feature_rules": {
-        description: {
-          identifier: `${NAMESPACE}:${biome.slug}_trees_rule`,
-          places_feature: treeFeatureId
-        },
-        conditions: {
-          placement_pass: "surface_pass",
-          "minecraft:biome_filter": [
-            {
-              test: "has_biome_tag",
-              operator: "==",
-              value: biome.id
+      if (biome.slug === "autumn_maple_grove") {
+        await writeJson(
+          path.join(opts.bpOutDir, "features/maple_tree_trunk_feature.json"),
+          buildSingleBlockFeature(`${NAMESPACE}:maple_tree_trunk_feature`, treeCfg.trunkBlock)
+        );
+        await writeJson(
+          path.join(opts.bpOutDir, "features/maple_tree_canopy_feature.json"),
+          buildSingleBlockFeature(`${NAMESPACE}:maple_tree_canopy_feature`, treeCfg.canopyBlock)
+        );
+      }
+
+      const treeFeatureId = `${NAMESPACE}:${biome.slug}_tree_feature`;
+      const rangeMin = Math.max(1, treeCfg.trunkBaseHeight);
+      const rangeMax = Math.max(
+        rangeMin,
+        treeCfg.trunkBaseHeight + treeCfg.trunkIntervals.reduce((a, b) => a + b, 0)
+      );
+      const treeFeature = {
+        format_version: TREE_FEATURE_FORMAT_VERSION,
+        "minecraft:tree_feature": {
+          description: {
+            identifier: treeFeatureId
+          },
+          trunk: {
+            trunk_height: {
+              range_min: rangeMin,
+              range_max: rangeMax
+            },
+            trunk_block: {
+              name: treeCfg.trunkBlock
             }
-          ]
-        },
-        distribution: {
-          iterations: biome.mapleTreeFeature.scatterIterations,
-          x: {
-            distribution: "uniform",
-            extent: [0, 16]
           },
-          y: "query.heightmap(variable.worldx, variable.worldz)",
-          z: {
-            distribution: "uniform",
-            extent: [0, 16]
+          canopy: {
+            canopy_offset: {
+              min: -3,
+              max: 0
+            },
+            min_width: 1,
+            canopy_slope: {
+              rise: 1,
+              run: 2
+            },
+            leaf_block: treeCfg.canopyBlock,
+            variation_chance: [
+              { numerator: 1, denominator: 2 },
+              { numerator: 1, denominator: 2 },
+              { numerator: 1, denominator: 3 },
+              { numerator: 1, denominator: 4 }
+            ]
+          },
+          base_block: ["minecraft:dirt", "minecraft:grass_block"],
+          may_grow_on: ["minecraft:dirt", "minecraft:grass_block", "minecraft:podzol"],
+          may_replace: ["minecraft:air", treeCfg.canopyBlock],
+          may_grow_through: ["minecraft:dirt", "minecraft:grass_block"]
+        }
+      };
+      await writeJson(
+        path.join(opts.bpOutDir, `features/${biome.slug}_tree_feature.json`),
+        treeFeature
+      );
+
+      const treeRule = {
+        format_version: FEATURE_FORMAT_VERSION,
+        "minecraft:feature_rules": {
+          description: {
+            identifier: `${NAMESPACE}:${biome.slug}_trees_rule`,
+            places_feature: treeFeatureId
+          },
+          conditions: {
+            placement_pass: "surface_pass",
+            "minecraft:biome_filter": [
+              {
+                test: "has_biome_tag",
+                operator: "==",
+                value: biome.id
+              }
+            ]
+          },
+          distribution: {
+            iterations: treeCfg.scatterIterations,
+            x: {
+              distribution: "uniform",
+              extent: [0, 16]
+            },
+            y: "query.heightmap(variable.worldx, variable.worldz)",
+            z: {
+              distribution: "uniform",
+              extent: [0, 16]
+            }
           }
         }
-      }
-    };
-    await writeJson(
-      path.join(opts.bpOutDir, `feature_rules/${biome.slug}_trees_rule.json`),
-      treeRule
-    );
+      };
+      await writeJson(
+        path.join(opts.bpOutDir, `feature_rules/${biome.slug}_trees_rule.json`),
+        treeRule
+      );
+    }
 
     langLines.push(`biome.${biome.id}.name=${biome.displayName}`);
   }
@@ -1448,6 +1533,25 @@ export async function compilePalettes(opts: {
     }
   });
 
+  await writeJson(path.join(opts.bpOutDir, "recipes/party_roster.json"), {
+    format_version: "1.20.10",
+    "minecraft:recipe_shapeless": {
+      description: {
+        identifier: `${NAMESPACE}:recipe_party_roster`
+      },
+      tags: ["crafting_table"],
+      ingredients: [
+        { item: "minecraft:book" },
+        { item: "minecraft:red_dye" }
+      ],
+      unlock: [{ item: "minecraft:book" }],
+      result: {
+        item: `${NAMESPACE}:party_roster`,
+        count: 1
+      }
+    }
+  });
+
   await writeJson(path.join(opts.bpOutDir, "recipes/poke_ball.json"), {
     format_version: "1.20.10",
     "minecraft:recipe_shaped": {
@@ -1700,6 +1804,18 @@ export async function compilePalettes(opts: {
       },
       unlock: "minecraft:redstone",
       result: `${NAMESPACE}:link_cable`,
+      count: 1
+    },
+    {
+      file: "waystone",
+      pattern: [" S ", "SES", "OOO"],
+      key: {
+        S: { item: "minecraft:stone_bricks" },
+        E: { item: "minecraft:ender_pearl" },
+        O: { item: "minecraft:obsidian" }
+      },
+      unlock: "minecraft:ender_pearl",
+      result: `${NAMESPACE}:waystone`,
       count: 1
     }
   ];

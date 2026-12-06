@@ -10,6 +10,7 @@ export interface SerializedItem {
   durabilityDamage?: number;
   lore?: string[];
   enchantments?: Array<{ id: string; level: number }>;
+  dynamicProperties?: Record<string, string | number | boolean>;
 }
 
 export type BackpackTier = "leather" | "iron" | "gold" | "diamond" | "netherite";

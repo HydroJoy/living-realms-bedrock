@@ -38,6 +38,17 @@ export {
   type PvpChallenge,
   type PvpMatch
 } from "./pokemon/pvp-battle-engine.js";
+export {
+  TrainerBattleEngine,
+  TrainerProgressService,
+  type GymLeaderDef,
+  type TrainerBattleAction,
+  type TrainerBattleSession,
+  type TrainerDef,
+  type TrainerPokemonSpec,
+  type TrainerRareItem,
+  type TrainerTurnResult
+} from "./pokemon/trainer-battle-engine.js";
 
 export { isBlockedNbtItem } from "./backpack/nbt-blocklist.js";
 export {
@@ -73,7 +84,37 @@ export {
 export { TeleportService, type DimVec3 } from "./ftb/teleport-service.js";
 
 export {
+  KEPT_ON_DEATH_ITEM_IDS,
+  computeMissingKeptItems,
+  isKeptOnDeathItem,
+  type MissingKeptItemsInput
+} from "./qol/kept-items.js";
+export {
+  DEFAULT_GRAVE_EXCLUDED_ITEMS,
+  GravestoneService,
+  type GraveEventEmitter,
+  type GravestoneRecord
+} from "./qol/gravestone-service.js";
+export {
+  WaystoneService,
+  type WaystoneEventEmitter,
+  type WaystoneRecord
+} from "./qol/waystone-service.js";
+export {
+  isAxeItem,
+  isLeafBlock,
+  isLogBlock,
+  planTreeCapitator
+} from "./qol/tree-capitator.js";
+export {
+  deductReplantSeed,
+  getMatureCropHarvestSpec,
+  type CropHarvestSpec
+} from "./qol/crop-harvest.js";
+
+export {
   ArchitectWorkbenchService,
+  BIOME_THEME_UNLOCKS,
   type ConversionRecipe,
   type TeamLookup
 } from "./architect/workbench-service.js";

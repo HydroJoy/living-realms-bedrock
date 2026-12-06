@@ -58,6 +58,28 @@ export interface BakedSkinEntry {
   texturePath: string;
 }
 
+export interface BakedTrainerSkinEntry {
+  id: string;
+  role: "trainer" | "gym_leader";
+  variant: number;
+  slimArms: boolean;
+  alphaBlend: boolean;
+  texturePath: string;
+  displayName: string;
+}
+
+interface TrainerRoleConfig {
+  id: string;
+  displayName: string;
+  variant: number;
+  slimArms: boolean;
+}
+
+interface TrainersConfigFile {
+  trainers: TrainerRoleConfig[];
+  gymLeaders: TrainerRoleConfig[];
+}
+
 interface SkinSpec {
   skinIdx: number;
   hairIdx: number;
@@ -759,6 +781,31 @@ async function writeJson(filePath: string, data: unknown): Promise<void> {
   await fs.writeFile(filePath, serialized, "utf8");
 }
 
+async function mergeLangEntries(
+  rpOutDir: string,
+  entries: Array<[string, string]>
+): Promise<void> {
+  const langPath = path.join(rpOutDir, "texts", "en_US.lang");
+  let existingLines: string[] = [];
+  try {
+    const raw = await fs.readFile(langPath, "utf8");
+    existingLines = raw.split(/\r?\n/).filter((line) => line.length > 0);
+  } catch {
+    existingLines = [];
+  }
+  const keyPrefixes = entries.map(([k]) => `${k}=`);
+  const kept = existingLines.filter(
+    (line) => !keyPrefixes.some((prefix) => line.startsWith(prefix))
+  );
+  const merged = [...kept, ...entries.map(([k, v]) => `${k}=${v}`)];
+  const serialized = `${merged.join("\n")}\n`;
+  if (EMOJI_PATTERN.test(serialized)) {
+    throw new Error(`Unicode emoji detected in ${langPath}; emojis are strictly forbidden.`);
+  }
+  await fs.mkdir(path.dirname(langPath), { recursive: true });
+  await fs.writeFile(langPath, serialized, "utf8");
+}
+
 function createBaseNpcComponents(family: string[]): Record<string, unknown> {
   return {
     "minecraft:type_family": {
@@ -771,6 +818,14 @@ function createBaseNpcComponents(family: string[]): Record<string, unknown> {
     "minecraft:health": {
       value: 20,
       max: 20
+    },
+    "minecraft:damage_sensor": {
+      triggers: [
+        {
+          cause: "all",
+          deals_damage: "no"
+        }
+      ]
     },
     "minecraft:movement": {
       value: 0.4
@@ -1213,5 +1268,660 @@ export async function bakeVillagerSkins(opts: {
     );
   }
 
+  const langEntries: Array<[string, string]> = [
+    ["entity.livingrealms:npc_nurse_joy.name", "Nurse Joy"],
+    ["entity.livingrealms:npc_traveler.name", "Safari Scout"]
+  ];
+  if (villagerEntries.length > 0) {
+    langEntries.push(["entity.livingrealms:npc_villager.name", "Villager"]);
+  }
+  await mergeLangEntries(opts.rpOutDir, langEntries);
+
   return entries;
+}
+
+const DEFAULT_TRAINERS_FALLBACK: TrainerRoleConfig[] = [
+  { id: "youngster", displayName: "Youngster Joey", variant: 0, slimArms: false },
+  { id: "lass", displayName: "Lass Clara", variant: 1, slimArms: true },
+  { id: "bug_catcher", displayName: "Bug Catcher Sammy", variant: 2, slimArms: false },
+  { id: "hiker", displayName: "Hiker Nob", variant: 3, slimArms: false },
+  { id: "swimmer", displayName: "Swimmer Maya", variant: 4, slimArms: true },
+  { id: "ace_trainer", displayName: "Ace Trainer Vance", variant: 5, slimArms: false },
+  { id: "hex_maniac", displayName: "Hex Maniac Valerie", variant: 6, slimArms: true },
+  { id: "dragon_tamer", displayName: "Dragon Tamer Lance", variant: 7, slimArms: false }
+];
+
+const DEFAULT_GYM_LEADERS_FALLBACK: TrainerRoleConfig[] = [
+  { id: "brock_boulder", displayName: "Brock", variant: 0, slimArms: false },
+  { id: "misty_cascade", displayName: "Misty", variant: 1, slimArms: true },
+  { id: "surge_thunder", displayName: "Lt. Surge", variant: 2, slimArms: false },
+  { id: "erika_rainbow", displayName: "Erika", variant: 3, slimArms: true },
+  { id: "koga_soul", displayName: "Koga", variant: 4, slimArms: false },
+  { id: "sabrina_marsh", displayName: "Sabrina", variant: 5, slimArms: true },
+  { id: "blaine_volcano", displayName: "Blaine", variant: 6, slimArms: false },
+  { id: "giovanni_earth", displayName: "Giovanni", variant: 7, slimArms: false }
+];
+
+async function loadTrainersConfig(trainersConfigPath?: string): Promise<TrainersConfigFile> {
+  const candidates: string[] = [];
+  if (trainersConfigPath) {
+    candidates.push(trainersConfigPath);
+  } else {
+    candidates.push(path.resolve(process.cwd(), "config/trainers.json"));
+  }
+
+  for (const cand of candidates) {
+    try {
+      const raw = await fs.readFile(cand, "utf8");
+      if (EMOJI_PATTERN.test(raw)) {
+        throw new Error(`Unicode emoji detected in ${cand}; emojis are strictly forbidden.`);
+      }
+      const parsed = JSON.parse(raw) as TrainersConfigFile;
+      if (
+        Array.isArray(parsed.trainers) &&
+        parsed.trainers.length === 8 &&
+        Array.isArray(parsed.gymLeaders) &&
+        parsed.gymLeaders.length === 8
+      ) {
+        return {
+          trainers: [...parsed.trainers].sort((a, b) => a.variant - b.variant),
+          gymLeaders: [...parsed.gymLeaders].sort((a, b) => a.variant - b.variant)
+        };
+      }
+    } catch (err) {
+      if (trainersConfigPath) {
+        throw err;
+      }
+    }
+  }
+
+  return {
+    trainers: DEFAULT_TRAINERS_FALLBACK,
+    gymLeaders: DEFAULT_GYM_LEADERS_FALLBACK
+  };
+}
+
+interface TrainerVisualPreset {
+  skin: number;
+  hair: number;
+  hairStyle: number;
+  eye: number;
+  shirt: number;
+  trim: number;
+  pants: number;
+  shoes: number;
+  hatColor?: number;
+  capeOrTieColor?: number;
+  glasses?: boolean;
+  blush?: boolean;
+  sleevesRolled?: boolean;
+}
+
+const TRAINER_PRESETS: readonly TrainerVisualPreset[] = [
+  // 0: Youngster Joey (red cap, blue t-shirt, khaki shorts)
+  {
+    skin: 0xfff2c6aa,
+    hair: 0xff3d2b22,
+    hairStyle: 1,
+    eye: 0xff2868b8,
+    shirt: 0xff2d66b8,
+    trim: 0xffe4be3e,
+    pants: 0xffb89b6a,
+    shoes: 0xffc83e3b,
+    hatColor: 0xffd13b3b,
+    sleevesRolled: true
+  },
+  // 1: Lass Clara (pastel pink bow/hairband, sky blue cardigan, navy skirt/pants)
+  {
+    skin: 0xfffadbc8,
+    hair: 0xff9b5a34,
+    hairStyle: 3,
+    eye: 0xff2a8a5c,
+    shirt: 0xff5a9ee0,
+    trim: 0xfff288b0,
+    pants: 0xff2b384f,
+    shoes: 0xff8c4a32,
+    hatColor: 0xfff288b0,
+    blush: true,
+    sleevesRolled: false
+  },
+  // 2: Bug Catcher Sammy (straw sun hat, olive vest, brown shorts)
+  {
+    skin: 0xffe2ae8b,
+    hair: 0xff533322,
+    hairStyle: 0,
+    eye: 0xff684228,
+    shirt: 0xff5d873e,
+    trim: 0xffd6b254,
+    pants: 0xff6b5238,
+    shoes: 0xff4c3320,
+    hatColor: 0xffe0c05e,
+    sleevesRolled: true
+  },
+  // 3: Hiker Nob (orange flannel, rugged beard, dark brown vest/trousers)
+  {
+    skin: 0xffc68a62,
+    hair: 0xff3d251b,
+    hairStyle: 0,
+    eye: 0xff4a6b88,
+    shirt: 0xffc45a2d,
+    trim: 0xff6e482b,
+    pants: 0xff3e352d,
+    shoes: 0xff2c241d,
+    hatColor: 0xff4a5d3e,
+    sleevesRolled: true
+  },
+  // 4: Swimmer Maya (aqua swim rashguard, goggles on forehead)
+  {
+    skin: 0xffe2ae8b,
+    hair: 0xff2b5fa8,
+    hairStyle: 2,
+    eye: 0xff2868b8,
+    shirt: 0xff2ca8c8,
+    trim: 0xfff5d442,
+    pants: 0xff1e4e7a,
+    shoes: 0xff226688,
+    glasses: true,
+    blush: true,
+    sleevesRolled: true
+  },
+  // 5: Ace Trainer Vance (crimson & black tactical jacket, silver hair)
+  {
+    skin: 0xfff2c6aa,
+    hair: 0xffb8c2d0,
+    hairStyle: 2,
+    eye: 0xffb03a48,
+    shirt: 0xff2a2d36,
+    trim: 0xffd93848,
+    pants: 0xff1e222b,
+    shoes: 0xffd93848,
+    capeOrTieColor: 0xffd93848,
+    sleevesRolled: false
+  },
+  // 6: Hex Maniac Valerie (violet hair, dark gothic dress, mystical eye)
+  {
+    skin: 0xfffadbc8,
+    hair: 0xff5a3d82,
+    hairStyle: 3,
+    eye: 0xff9b52d6,
+    shirt: 0xff35244d,
+    trim: 0xff9b6be0,
+    pants: 0xff231836,
+    shoes: 0xff1b1328,
+    blush: true,
+    sleevesRolled: false
+  },
+  // 7: Dragon Tamer Lance (navy armor tunic, crimson cape collar, spiky red hair)
+  {
+    skin: 0xfff2c6aa,
+    hair: 0xffb8322a,
+    hairStyle: 1,
+    eye: 0xff9a6628,
+    shirt: 0xff233452,
+    trim: 0xffe3b84a,
+    pants: 0xff1a2236,
+    shoes: 0xff2c303a,
+    capeOrTieColor: 0xffb8242c,
+    sleevesRolled: false
+  }
+];
+
+const GYM_LEADER_PRESETS: readonly TrainerVisualPreset[] = [
+  // 0: Brock (spiky dark hair, olive vest over orange shirt, stone-gray trousers)
+  {
+    skin: 0xffc68a62,
+    hair: 0xff2b2220,
+    hairStyle: 0,
+    eye: 0xff3a2a20,
+    shirt: 0xff536b3e,
+    trim: 0xffd47a2e,
+    pants: 0xff5a5c63,
+    shoes: 0xff38332e,
+    sleevesRolled: true
+  },
+  // 1: Misty (orange side ponytail, yellow tank, denim blue)
+  {
+    skin: 0xfffadbc8,
+    hair: 0xffd96b27,
+    hairStyle: 2,
+    eye: 0xff288a8a,
+    shirt: 0xfff2cc46,
+    trim: 0xffe04848,
+    pants: 0xff3a6cb8,
+    shoes: 0xffd94646,
+    blush: true,
+    sleevesRolled: true
+  },
+  // 2: Lt. Surge (blonde flat-top, olive army jacket, gold dogtags/belt, shades)
+  {
+    skin: 0xffe2ae8b,
+    hair: 0xffe8c65a,
+    hairStyle: 0,
+    eye: 0xff2868b8,
+    shirt: 0xff465938,
+    trim: 0xffe8bd48,
+    pants: 0xff34402b,
+    shoes: 0xff26211c,
+    glasses: true,
+    sleevesRolled: false
+  },
+  // 3: Erika (dark navy kimono hair, emerald-gold floral kimono)
+  {
+    skin: 0xfffadbc8,
+    hair: 0xff1f2438,
+    hairStyle: 3,
+    eye: 0xff425278,
+    shirt: 0xff2d8258,
+    trim: 0xffe8b44c,
+    pants: 0xff9e384e,
+    shoes: 0xff70482c,
+    hatColor: 0xfff2a2c0,
+    blush: true,
+    sleevesRolled: false
+  },
+  // 4: Koga (purple ninja shinobi outfit, crimson scarf, dark headband)
+  {
+    skin: 0xffd9a07c,
+    hair: 0xff4c5468,
+    hairStyle: 1,
+    eye: 0xff684228,
+    shirt: 0xff482d63,
+    trim: 0xffc83b46,
+    pants: 0xff291c3a,
+    shoes: 0xff211e26,
+    capeOrTieColor: 0xffc83b46,
+    sleevesRolled: false
+  },
+  // 5: Sabrina (long dark-teal hair, crimson & gold psychic top, dark leggings)
+  {
+    skin: 0xfffadbc8,
+    hair: 0xff233c48,
+    hairStyle: 3,
+    eye: 0xffb8324e,
+    shirt: 0xffb83244,
+    trim: 0xffe8c05a,
+    pants: 0xff262833,
+    shoes: 0xff8a2232,
+    blush: true,
+    sleevesRolled: false
+  },
+  // 6: Blaine (white mustache/lab coat, crimson volcanic tie, dark sunglasses)
+  {
+    skin: 0xfff2c6aa,
+    hair: 0xffe4e8f0,
+    hairStyle: 0,
+    eye: 0xff4a6b88,
+    shirt: 0xfff0f2f7,
+    trim: 0xffd94828,
+    pants: 0xff4c2b34,
+    shoes: 0xff2a2024,
+    glasses: true,
+    capeOrTieColor: 0xffd94828,
+    sleevesRolled: false
+  },
+  // 7: Giovanni (slick dark hair, charcoal boss suit, crimson tie, gold pin)
+  {
+    skin: 0xffe2ae8b,
+    hair: 0xff241f22,
+    hairStyle: 1,
+    eye: 0xff3b322c,
+    shirt: 0xff2c303a,
+    trim: 0xffe4b846,
+    pants: 0xff20232b,
+    shoes: 0xff17191f,
+    capeOrTieColor: 0xffb82834,
+    sleevesRolled: false
+  }
+];
+
+function generateTrainerStyleSkin(
+  preset: TrainerVisualPreset,
+  slimArms: boolean,
+  isGymLeader: boolean
+): GeneratedSkin {
+  const px = new Uint32Array(SKIN_WIDTH * SKIN_HEIGHT);
+  const skinShade = shade(preset.skin, 0.87);
+  const hairShade = shade(preset.hair, 0.78);
+  const hairHi = shade(preset.hair, 1.15);
+  const shirtShade = shade(preset.shirt, 0.8);
+  const pantsShade = shade(preset.pants, 0.8);
+  const shoeSole = shade(preset.shoes, 0.75);
+
+  const outfit: OutfitPalette = {
+    shirt: preset.shirt,
+    shirtShade,
+    trim: preset.trim,
+    apron: preset.trim,
+    belt: isGymLeader ? 0xff282b33 : 0xff4d3422,
+    buckle: isGymLeader ? 0xffffd54f : 0xffe0b856,
+    sleevesRolled: preset.sleevesRolled ?? false
+  };
+
+  paintAnimeFaceBase(
+    px,
+    preset.skin,
+    skinShade,
+    preset.eye,
+    hairShade,
+    Boolean(preset.blush)
+  );
+  paintHair(
+    px,
+    preset.hairStyle,
+    preset.hair,
+    hairShade,
+    hairHi,
+    false,
+    preset.skin
+  );
+
+  // Optional headgear / glasses / gym headband
+  if (preset.hatColor) {
+    fillRect(px, 40, 0, 8, 8, preset.hatColor);
+    fillRect(px, 32, 8, 32, 2, shade(preset.hatColor, 0.85));
+    fillRect(px, 41, 9, 6, 1, 0xfff8fafc);
+  }
+  if (preset.glasses) {
+    fillRect(px, 41, 12, 2, 2, 0xff222630);
+    fillRect(px, 45, 12, 2, 2, 0xff222630);
+    setPixel(px, 43, 12, preset.trim);
+    setPixel(px, 44, 12, preset.trim);
+  }
+
+  paintShadedTorso(px, preset.skin, outfit);
+
+  // Torso badge/lapel/tie overlay
+  if (preset.capeOrTieColor) {
+    fillRect(px, 23, 36, 2, 9, preset.capeOrTieColor);
+    fillRect(px, 32, 36, 8, 11, preset.capeOrTieColor);
+  } else {
+    fillRect(px, 21, 36, 2, 10, preset.trim);
+    fillRect(px, 25, 36, 2, 10, preset.trim);
+  }
+  if (isGymLeader) {
+    setPixel(px, 22, 38, 0xffffe066);
+    setPixel(px, 25, 38, 0xffffe066);
+  }
+
+  const armW = slimArms ? 3 : 4;
+  paintArm(px, 40, 16, 40, 32, armW, preset.skin, skinShade, outfit);
+  paintArm(px, 32, 48, 48, 48, armW, preset.skin, skinShade, outfit);
+
+  paintLeg(
+    px,
+    0,
+    16,
+    0,
+    32,
+    preset.pants,
+    pantsShade,
+    preset.shoes,
+    shoeSole,
+    outfit
+  );
+  paintLeg(
+    px,
+    16,
+    48,
+    0,
+    48,
+    preset.pants,
+    pantsShade,
+    preset.shoes,
+    shoeSole,
+    outfit
+  );
+
+  return { argbPixels: px, slimArms };
+}
+
+function buildBpVariantEntity(opts: {
+  identifier: string;
+  families: string[];
+  entries: BakedTrainerSkinEntry[];
+}): Record<string, unknown> {
+  const componentGroups: Record<string, unknown> = {};
+  const randomize: Array<{ weight: number; add: { component_groups: string[] } }> = [];
+  const events: Record<string, unknown> = {};
+
+  for (const entry of opts.entries) {
+    const groupId = `livingrealms:variant_${String(entry.variant).padStart(2, "0")}`;
+    componentGroups[groupId] = {
+      "minecraft:variant": { value: entry.variant },
+      "minecraft:mark_variant": { value: entry.slimArms ? 1 : 0 }
+    };
+    randomize.push({
+      weight: 1,
+      add: {
+        component_groups: [groupId]
+      }
+    });
+    events[`livingrealms:set_variant_${String(entry.variant).padStart(2, "0")}`] = {
+      add: {
+        component_groups: [groupId]
+      }
+    };
+  }
+
+  events["minecraft:entity_spawned"] = { randomize };
+
+  return {
+    format_version: "1.21.50",
+    "minecraft:entity": {
+      description: {
+        identifier: opts.identifier,
+        is_spawnable: true,
+        is_summonable: true,
+        is_experimental: false
+      },
+      component_groups: componentGroups,
+      components: {
+        ...createBaseNpcComponents(opts.families),
+        "minecraft:variant": { value: opts.entries[0]?.variant ?? 0 },
+        "minecraft:mark_variant": { value: opts.entries[0]?.slimArms ? 1 : 0 }
+      },
+      events
+    }
+  };
+}
+
+export async function bakeTrainerSkins(opts: {
+  bpOutDir: string;
+  rpOutDir: string;
+  trainersConfigPath?: string;
+}): Promise<BakedTrainerSkinEntry[]> {
+  const cfg = await loadTrainersConfig(opts.trainersConfigPath);
+  const textureDir = path.join(opts.rpOutDir, "textures", "entity", "npc");
+  await fs.mkdir(textureDir, { recursive: true });
+
+  // Ensure humanoid geometry exists even when called standalone without bakeVillagerSkins
+  await writeJson(path.join(opts.rpOutDir, "models", "entity", "npc_humanoid.geo.json"), {
+    format_version: "1.12.0",
+    "minecraft:geometry": [
+      buildHumanoidGeometryModel("geometry.livingrealms.humanoid_wide", false),
+      buildHumanoidGeometryModel("geometry.livingrealms.humanoid_slim", true)
+    ]
+  });
+
+  const allEntries: BakedTrainerSkinEntry[] = [];
+
+  async function bakeRoleGroup(
+    role: "trainer" | "gym_leader",
+    defs: TrainerRoleConfig[],
+    presets: readonly TrainerVisualPreset[],
+    prefix: string
+  ): Promise<BakedTrainerSkinEntry[]> {
+    const groupEntries: BakedTrainerSkinEntry[] = [];
+    for (const def of defs) {
+      const padded = String(def.variant).padStart(2, "0");
+      const id = `${prefix}_${padded}`;
+      const preset = presets[def.variant % presets.length]!;
+      const skin = generateTrainerStyleSkin(preset, def.slimArms, role === "gym_leader");
+      const texturePath = `textures/entity/npc/${id}`;
+      const pngBuffer = encodePng64x64(skin.argbPixels);
+      await fs.writeFile(path.join(opts.rpOutDir, `${texturePath}.png`), pngBuffer);
+      const entry: BakedTrainerSkinEntry = {
+        id,
+        role,
+        variant: def.variant,
+        slimArms: def.slimArms,
+        alphaBlend: detectAlphaBlend(skin.argbPixels),
+        texturePath,
+        displayName: def.displayName
+      };
+      groupEntries.push(entry);
+      allEntries.push(entry);
+    }
+    return groupEntries;
+  }
+
+  const trainerEntries = await bakeRoleGroup(
+    "trainer",
+    cfg.trainers,
+    TRAINER_PRESETS,
+    "trainer"
+  );
+  const leaderEntries = await bakeRoleGroup(
+    "gym_leader",
+    cfg.gymLeaders,
+    GYM_LEADER_PRESETS,
+    "gym_leader"
+  );
+
+  // BP entities
+  await writeJson(
+    path.join(opts.bpOutDir, "entities", "npc_trainer.json"),
+    buildBpVariantEntity({
+      identifier: "livingrealms:npc_trainer",
+      families: ["livingrealms_npc", "trainer", "mob"],
+      entries: trainerEntries
+    })
+  );
+  await writeJson(
+    path.join(opts.bpOutDir, "entities", "npc_gym_leader.json"),
+    buildBpVariantEntity({
+      identifier: "livingrealms:npc_gym_leader",
+      families: ["livingrealms_npc", "gym_leader", "mob"],
+      entries: leaderEntries
+    })
+  );
+
+  // Spawn rule for roaming Trainers across Overworld surface biomes
+  await writeJson(path.join(opts.bpOutDir, "spawn_rules", "npc_trainer.json"), {
+    format_version: "1.8.0",
+    "minecraft:spawn_rules": {
+      description: {
+        identifier: "livingrealms:npc_trainer",
+        population_control: "animal"
+      },
+      conditions: [
+        {
+          "minecraft:spawns_on_surface": {},
+          "minecraft:brightness_filter": {
+            min: 7,
+            max: 15,
+            adjust_for_weather: true
+          },
+          "minecraft:weight": {
+            default: 6
+          },
+          "minecraft:herd": {
+            min_size: 1,
+            max_size: 1
+          },
+          "minecraft:density_limit": {
+            surface: 2
+          },
+          "minecraft:biome_filter": {
+            any_of: [
+              { test: "has_biome_tag", operator: "==", value: "overworld" },
+              { test: "has_biome_tag", operator: "==", value: "plains" },
+              { test: "has_biome_tag", operator: "==", value: "forest" },
+              { test: "has_biome_tag", operator: "==", value: "flower_forest" },
+              { test: "has_biome_tag", operator: "==", value: "meadow" },
+              { test: "has_biome_tag", operator: "==", value: "hills" },
+              { test: "has_biome_tag", operator: "==", value: "swamp" },
+              { test: "has_biome_tag", operator: "==", value: "taiga" },
+              { test: "has_biome_tag", operator: "==", value: "mesa" },
+              { test: "has_biome_tag", operator: "==", value: "desert" },
+              { test: "has_biome_tag", operator: "==", value: "livingrealms:autumn_maple_grove" },
+              { test: "has_biome_tag", operator: "==", value: "livingrealms:sakura_blossom_meadow" },
+              { test: "has_biome_tag", operator: "==", value: "livingrealms:lavender_highlands" },
+              { test: "has_biome_tag", operator: "==", value: "livingrealms:cypress_bayou" },
+              { test: "has_biome_tag", operator: "==", value: "livingrealms:frostpine_taiga" },
+              { test: "has_biome_tag", operator: "==", value: "livingrealms:sunstone_canyon" }
+            ]
+          }
+        }
+      ]
+    }
+  });
+
+  // RP client entities & render controllers
+  const roleGroups = [
+    {
+      entityId: "livingrealms:npc_trainer",
+      slug: "npc_trainer",
+      entries: trainerEntries,
+      spawnEgg: { base_color: "#D13B3B", overlay_color: "#2D66B8" }
+    },
+    {
+      entityId: "livingrealms:npc_gym_leader",
+      slug: "npc_gym_leader",
+      entries: leaderEntries,
+      spawnEgg: { base_color: "#2C303A", overlay_color: "#E4B846" }
+    }
+  ];
+
+  for (const grp of roleGroups) {
+    const textures: Record<string, string> = {};
+    const skinRefs: string[] = [];
+    for (const entry of grp.entries) {
+      textures[entry.id] = entry.texturePath;
+      skinRefs.push(`Texture.${entry.id}`);
+    }
+
+    await writeJson(path.join(opts.rpOutDir, "entity", `${grp.slug}.entity.json`), {
+      ...buildRpClientEntity({
+        identifier: grp.entityId,
+        textures,
+        geometry: {
+          wide: "geometry.livingrealms.humanoid_wide",
+          slim: "geometry.livingrealms.humanoid_slim"
+        },
+        renderControllerId: `controller.render.livingrealms.${grp.slug}`,
+        alphaBlend: grp.entries.some((e) => e.alphaBlend),
+        spawnEgg: grp.spawnEgg
+      })
+    });
+
+    await writeJson(
+      path.join(opts.rpOutDir, "render_controllers", `${grp.slug}.render_controllers.json`),
+      {
+        format_version: "1.8.0",
+        render_controllers: {
+          [`controller.render.livingrealms.${grp.slug}`]: {
+            arrays: {
+              geometries: {
+                "Array.geos": ["Geometry.wide", "Geometry.slim"]
+              },
+              textures: {
+                "Array.skins": skinRefs
+              }
+            },
+            geometry: "Array.geos[query.mark_variant]",
+            materials: [{ "*": "Material.default" }],
+            textures: ["Array.skins[query.variant]"]
+          }
+        }
+      }
+    );
+  }
+
+  await mergeLangEntries(opts.rpOutDir, [
+    ["entity.livingrealms:npc_trainer.name", "Pokemon Trainer"],
+    ["entity.livingrealms:npc_gym_leader.name", "Gym Leader"]
+  ]);
+
+  return allEntries;
 }

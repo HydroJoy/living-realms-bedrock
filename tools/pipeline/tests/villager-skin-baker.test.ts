@@ -2,8 +2,12 @@ import { describe, expect, it, afterEach } from "vitest";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
-import { bakeVillagerSkins } from "../src/villager-skin-baker.js";
+import { bakeTrainerSkins, bakeVillagerSkins } from "../src/villager-skin-baker.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../..");
 
 const EMOJI_REGEX = /\p{Extended_Pictographic}/u;
 
@@ -376,5 +380,127 @@ describe("bakeVillagerSkins", () => {
     await expect(
       bakeVillagerSkins({ bpOutDir, rpOutDir, villagerCount: 1.5 })
     ).rejects.toThrow();
+  });
+});
+
+describe("bakeTrainerSkins", () => {
+  it("bakes 8 trainer and 8 gym leader skins with matching slimArms, damage_sensor, spawn_rules, and RP assets", async () => {
+    const { bpOutDir, rpOutDir } = await makeTempOutDirs();
+    const trainersConfigPath = path.join(REPO_ROOT, "config/trainers.json");
+    const cfg = JSON.parse(await fs.readFile(trainersConfigPath, "utf8")) as {
+      trainers: Array<{ variant: number; slimArms: boolean; displayName: string }>;
+      gymLeaders: Array<{ variant: number; slimArms: boolean; displayName: string }>;
+    };
+
+    const entries = await bakeTrainerSkins({
+      bpOutDir,
+      rpOutDir,
+      trainersConfigPath
+    });
+
+    expect(entries).toHaveLength(16);
+    const trainers = entries.filter((e) => e.role === "trainer");
+    const leaders = entries.filter((e) => e.role === "gym_leader");
+    expect(trainers).toHaveLength(8);
+    expect(leaders).toHaveLength(8);
+
+    const trainerPngBuffers = new Set<string>();
+    const leaderPngBuffers = new Set<string>();
+
+    for (const entry of entries) {
+      expect(entry.alphaBlend).toBe(false);
+      const buf = await fs.readFile(path.join(rpOutDir, `${entry.texturePath}.png`));
+      const png = PNG.sync.read(buf);
+      expect(png.width).toBe(64);
+      expect(png.height).toBe(64);
+
+      assertRegionOpaque(png, 8, 8, 8, 8, `${entry.id} head face`);
+      assertRegionOpaque(png, 20, 20, 8, 12, `${entry.id} torso front`);
+      assertRegionOpaque(png, 0, 20, 16, 12, `${entry.id} right leg`);
+      assertRegionOpaque(png, 16, 52, 16, 12, `${entry.id} left leg`);
+
+      const [, , , rightArmEdgeA] = getPixelRgba(png, 54, 24);
+      const [, , , leftArmEdgeA] = getPixelRgba(png, 46, 56);
+      if (entry.slimArms) {
+        expect(rightArmEdgeA).toBe(0);
+        expect(leftArmEdgeA).toBe(0);
+      } else {
+        expect(rightArmEdgeA).toBe(255);
+        expect(leftArmEdgeA).toBe(255);
+      }
+
+      if (entry.role === "trainer") {
+        trainerPngBuffers.add(buf.toString("base64"));
+        const expected = cfg.trainers.find((t) => t.variant === entry.variant)!;
+        expect(entry.slimArms).toBe(expected.slimArms);
+      } else {
+        leaderPngBuffers.add(buf.toString("base64"));
+        const expected = cfg.gymLeaders.find((g) => g.variant === entry.variant)!;
+        expect(entry.slimArms).toBe(expected.slimArms);
+      }
+    }
+
+    expect(trainerPngBuffers.size).toBe(8);
+    expect(leaderPngBuffers.size).toBe(8);
+
+    // BP entity checks
+    for (const [slug, id, roleList] of [
+      ["npc_trainer", "livingrealms:npc_trainer", cfg.trainers],
+      ["npc_gym_leader", "livingrealms:npc_gym_leader", cfg.gymLeaders]
+    ] as const) {
+      const raw = await fs.readFile(path.join(bpOutDir, `entities/${slug}.json`), "utf8");
+      expect(EMOJI_REGEX.test(raw)).toBe(false);
+      const json = JSON.parse(raw);
+      expect(json["minecraft:entity"].description.identifier).toBe(id);
+
+      const damageSensor = json["minecraft:entity"].components["minecraft:damage_sensor"];
+      expect(damageSensor.triggers[0].deals_damage).toBe("no");
+
+      const groups = json["minecraft:entity"].component_groups as Record<
+        string,
+        Record<string, { value: number }>
+      >;
+      for (const item of roleList) {
+        const key = `livingrealms:variant_${String(item.variant).padStart(2, "0")}`;
+        expect(groups[key]).toBeDefined();
+        expect(groups[key]!["minecraft:variant"]!.value).toBe(item.variant);
+        expect(groups[key]!["minecraft:mark_variant"]!.value).toBe(item.slimArms ? 1 : 0);
+      }
+    }
+
+    // Spawn rules for roaming npc_trainer
+    const spawnRule = JSON.parse(
+      await fs.readFile(path.join(bpOutDir, "spawn_rules/npc_trainer.json"), "utf8")
+    );
+    expect(spawnRule["minecraft:spawn_rules"].description.identifier).toBe(
+      "livingrealms:npc_trainer"
+    );
+    expect(spawnRule["minecraft:spawn_rules"].conditions.length).toBeGreaterThan(0);
+
+    // RP client entities, render controllers, and en_US.lang
+    for (const slug of ["npc_trainer", "npc_gym_leader"]) {
+      const clientEntity = JSON.parse(
+        await fs.readFile(path.join(rpOutDir, `entity/${slug}.entity.json`), "utf8")
+      );
+      const rc = JSON.parse(
+        await fs.readFile(
+          path.join(rpOutDir, `render_controllers/${slug}.render_controllers.json`),
+          "utf8"
+        )
+      );
+      const desc = clientEntity["minecraft:client_entity"].description;
+      expect(Object.keys(desc.textures)).toHaveLength(8);
+      expect(desc.materials.default).toBe("entity_alphatest");
+      expect(
+        rc.render_controllers[`controller.render.livingrealms.${slug}`].arrays.textures[
+          "Array.skins"
+        ]
+      ).toHaveLength(8);
+    }
+
+    const lang = await fs.readFile(path.join(rpOutDir, "texts/en_US.lang"), "utf8");
+    expect(lang).toContain("entity.livingrealms:npc_trainer.name=Pokemon Trainer");
+    expect(lang).toContain("entity.livingrealms:npc_gym_leader.name=Gym Leader");
+    expect(EMOJI_REGEX.test(lang)).toBe(false);
   });
 });

@@ -42,6 +42,223 @@
         "canopyHeight": 3,
         "scatterIterations": 6
       }
+    },
+    {
+      "id": "livingrealms:sakura_blossom_meadow",
+      "slug": "sakura_blossom_meadow",
+      "displayName": "Sakura Blossom Meadow",
+      "dimension": "minecraft:overworld",
+      "replaces": ["minecraft:cherry_grove", "minecraft:flower_forest"],
+      "replaceAmount": 0.35,
+      "noiseFrequencyScale": 0.05,
+      "climate": {
+        "temperature": 0.6,
+        "downfall": 0.7,
+        "snowAccumulation": [0.0, 0.0]
+      },
+      "surface": {
+        "seaFloorDepth": 7,
+        "seaFloorMaterial": "minecraft:gravel",
+        "foundationMaterial": "minecraft:stone",
+        "midMaterial": "minecraft:dirt",
+        "topMaterial": "minecraft:grass_block",
+        "seaMaterial": "minecraft:water"
+      },
+      "tags": [
+        "livingrealms:sakura_blossom_meadow",
+        "overworld",
+        "overworld_generation",
+        "forest",
+        "meadow"
+      ],
+      "colors": {
+        "fog": "#F5D0E0",
+        "sky": "#9AD0F5",
+        "water": "#4BA3C3",
+        "waterOpacity": 0.6,
+        "grassTint": "#77C66E",
+        "foliageTint": "#F2A2C0"
+      },
+      "mapleTreeFeature": {
+        "trunkBlock": "livingrealms:sakura_log",
+        "canopyBlock": "livingrealms:sakura_leaves",
+        "trunkBaseHeight": 4,
+        "trunkIntervals": [1, 2],
+        "canopyHeight": 3,
+        "scatterIterations": 5
+      }
+    },
+    {
+      "id": "livingrealms:lavender_highlands",
+      "slug": "lavender_highlands",
+      "displayName": "Lavender Highlands",
+      "dimension": "minecraft:overworld",
+      "replaces": ["minecraft:windswept_hills", "minecraft:meadow"],
+      "replaceAmount": 0.35,
+      "noiseFrequencyScale": 0.05,
+      "climate": {
+        "temperature": 0.55,
+        "downfall": 0.6,
+        "snowAccumulation": [0.0, 0.0]
+      },
+      "surface": {
+        "seaFloorDepth": 7,
+        "seaFloorMaterial": "minecraft:gravel",
+        "foundationMaterial": "minecraft:stone",
+        "midMaterial": "minecraft:dirt",
+        "topMaterial": "minecraft:grass_block",
+        "seaMaterial": "minecraft:water"
+      },
+      "tags": [
+        "livingrealms:lavender_highlands",
+        "overworld",
+        "overworld_generation",
+        "hills",
+        "meadow",
+        "plains"
+      ],
+      "colors": {
+        "fog": "#CFC0E8",
+        "sky": "#A4B8F0",
+        "water": "#4A78B5",
+        "waterOpacity": 0.65,
+        "grassTint": "#877BB8",
+        "foliageTint": "#9B8CD1"
+      },
+      "mapleTreeFeature": {
+        "trunkBlock": "minecraft:birch_log",
+        "canopyBlock": "minecraft:azalea_leaves_flowered",
+        "trunkBaseHeight": 4,
+        "trunkIntervals": [1, 2],
+        "canopyHeight": 3,
+        "scatterIterations": 3
+      }
+    },
+    {
+      "id": "livingrealms:cypress_bayou",
+      "slug": "cypress_bayou",
+      "displayName": "Cypress Bayou",
+      "dimension": "minecraft:overworld",
+      "replaces": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "replaceAmount": 0.35,
+      "noiseFrequencyScale": 0.05,
+      "climate": {
+        "temperature": 0.8,
+        "downfall": 0.9,
+        "snowAccumulation": [0.0, 0.0]
+      },
+      "surface": {
+        "seaFloorDepth": 7,
+        "seaFloorMaterial": "minecraft:clay",
+        "foundationMaterial": "minecraft:stone",
+        "midMaterial": "minecraft:mud",
+        "topMaterial": "minecraft:grass_block",
+        "seaMaterial": "minecraft:water"
+      },
+      "tags": [
+        "livingrealms:cypress_bayou",
+        "overworld",
+        "overworld_generation",
+        "swamp"
+      ],
+      "colors": {
+        "fog": "#7A947E",
+        "sky": "#8CA89C",
+        "water": "#486353",
+        "waterOpacity": 0.78,
+        "grassTint": "#587849",
+        "foliageTint": "#4D6E41"
+      },
+      "mapleTreeFeature": {
+        "trunkBlock": "livingrealms:cypress_log",
+        "canopyBlock": "livingrealms:cypress_leaves",
+        "trunkBaseHeight": 5,
+        "trunkIntervals": [1, 3],
+        "canopyHeight": 3,
+        "scatterIterations": 5
+      }
+    },
+    {
+      "id": "livingrealms:frostpine_taiga",
+      "slug": "frostpine_taiga",
+      "displayName": "Frostpine Taiga",
+      "dimension": "minecraft:overworld",
+      "replaces": ["minecraft:snowy_taiga", "minecraft:taiga"],
+      "replaceAmount": 0.35,
+      "noiseFrequencyScale": 0.05,
+      "climate": {
+        "temperature": 0.05,
+        "downfall": 0.45,
+        "snowAccumulation": [0.0, 0.125]
+      },
+      "surface": {
+        "seaFloorDepth": 7,
+        "seaFloorMaterial": "minecraft:gravel",
+        "foundationMaterial": "minecraft:stone",
+        "midMaterial": "minecraft:dirt",
+        "topMaterial": "minecraft:grass_block",
+        "seaMaterial": "minecraft:water"
+      },
+      "tags": [
+        "livingrealms:frostpine_taiga",
+        "overworld",
+        "overworld_generation",
+        "taiga",
+        "cold"
+      ],
+      "colors": {
+        "fog": "#C4DFEA",
+        "sky": "#91BCD6",
+        "water": "#36658A",
+        "waterOpacity": 0.7,
+        "grassTint": "#649689",
+        "foliageTint": "#588A82"
+      },
+      "mapleTreeFeature": {
+        "trunkBlock": "livingrealms:frostpine_log",
+        "canopyBlock": "livingrealms:frostpine_leaves",
+        "trunkBaseHeight": 5,
+        "trunkIntervals": [2, 3],
+        "canopyHeight": 4,
+        "scatterIterations": 6
+      }
+    },
+    {
+      "id": "livingrealms:sunstone_canyon",
+      "slug": "sunstone_canyon",
+      "displayName": "Sunstone Canyon",
+      "dimension": "minecraft:overworld",
+      "replaces": ["minecraft:badlands", "minecraft:desert"],
+      "replaceAmount": 0.35,
+      "noiseFrequencyScale": 0.05,
+      "climate": {
+        "temperature": 1.6,
+        "downfall": 0.0,
+        "snowAccumulation": [0.0, 0.0]
+      },
+      "surface": {
+        "seaFloorDepth": 7,
+        "seaFloorMaterial": "minecraft:sandstone",
+        "foundationMaterial": "minecraft:stone",
+        "midMaterial": "minecraft:hardened_clay",
+        "topMaterial": "minecraft:red_sand",
+        "seaMaterial": "minecraft:water"
+      },
+      "tags": [
+        "livingrealms:sunstone_canyon",
+        "overworld",
+        "overworld_generation",
+        "mesa",
+        "desert"
+      ],
+      "colors": {
+        "fog": "#E8A66E",
+        "sky": "#F2BD85",
+        "water": "#46898E",
+        "waterOpacity": 0.65,
+        "grassTint": "#A87E3D",
+        "foliageTint": "#9E7835"
+      }
     }
   ]
 }

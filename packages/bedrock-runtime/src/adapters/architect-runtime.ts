@@ -7,8 +7,35 @@ import {
   type EntityInventoryComponent
 } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { ArchitectWorkbenchService, EventBus } from "@living-realms/core";
+import { ArchitectWorkbenchService, BIOME_THEME_UNLOCKS, EventBus } from "@living-realms/core";
 import { detectBiomeId } from "./biome-detect.js";
+
+const BIOME_DISCOVERY_LABELS: Record<string, { biomeName: string; themeName: string }> = {
+  "livingrealms:autumn_maple_grove": {
+    biomeName: "Autumn Maple Grove",
+    themeName: "Tudor"
+  },
+  "livingrealms:sakura_blossom_meadow": {
+    biomeName: "Sakura Blossom Meadow",
+    themeName: "Sakura Zen"
+  },
+  "livingrealms:lavender_highlands": {
+    biomeName: "Lavender Highlands",
+    themeName: "Lavender Cottage"
+  },
+  "livingrealms:frostpine_taiga": {
+    biomeName: "Frostpine Taiga",
+    themeName: "Frost Nordic"
+  },
+  "livingrealms:sunstone_canyon": {
+    biomeName: "Sunstone Canyon",
+    themeName: "Canyon Adobe"
+  },
+  "livingrealms:cypress_bayou": {
+    biomeName: "Cypress Bayou",
+    themeName: "Canyon Adobe"
+  }
+};
 
 function countItemInInventory(player: Player, itemId: string): number {
   const inv = player.getComponent(EntityComponentTypes.Inventory) as
@@ -68,7 +95,7 @@ export function registerArchitectRuntime(deps: {
       .title("Architect's Workbench")
       .body(
         unlocked.length === 0
-          ? "No architectural themes unlocked yet. Explore the Autumn Maple Grove biome or purchase a Tudor Blueprint Scroll from the Safari Scout."
+          ? "No architectural themes unlocked yet. Explore Living Realms biomes (Autumn Maple Grove, Sakura Blossom Meadow, Lavender Highlands, Frostpine Taiga, Sunstone Canyon) or purchase Blueprint Scrolls from the Safari Scout."
           : `Unlocked Themes: ${unlocked.join(", ")}\nSelect a conversion (crafts 4 at a time or all available up to 16):`
       );
 
@@ -108,7 +135,16 @@ export function registerArchitectRuntime(deps: {
     const inv = player.getComponent(EntityComponentTypes.Inventory) as
       | EntityInventoryComponent
       | undefined;
-    inv?.container?.addItem(new ItemStack(recipe.targetBlockId, conv.outputCount));
+    const remainder = inv?.container?.addItem(
+      new ItemStack(recipe.targetBlockId, conv.outputCount)
+    );
+    if (remainder) {
+      try {
+        player.dimension.spawnItem(remainder, player.location);
+      } catch {
+        // ignore spawn failure in unloaded chunks
+      }
+    }
     player.sendMessage(`Crafted ${conv.outputCount}x ${recipe.targetBlockId}.`);
   }
 
@@ -136,12 +172,21 @@ export function registerArchitectRuntime(deps: {
         }
         if (!seen.has(biomeId)) {
           seen.add(biomeId);
+          const themeId = BIOME_THEME_UNLOCKS[biomeId];
+          const wasUnlocked = themeId
+            ? architectService.isThemeUnlocked(player.id, themeId)
+            : true;
           bus.emit("BIOME_DISCOVERED", {
             playerId: player.id,
             biomeId
           });
-          if (biomeId === "livingrealms:autumn_maple_grove") {
-            player.sendMessage("Discovered Autumn Maple Grove! Unlocked Tudor architectural blueprints for your team.");
+          const label = BIOME_DISCOVERY_LABELS[biomeId];
+          if (label && themeId && !wasUnlocked) {
+            player.sendMessage(
+              `Discovered ${label.biomeName}! Unlocked ${label.themeName} architectural blueprints for your team.`
+            );
+          } else if (label) {
+            player.sendMessage(`Discovered ${label.biomeName}!`);
           }
         }
       } catch {

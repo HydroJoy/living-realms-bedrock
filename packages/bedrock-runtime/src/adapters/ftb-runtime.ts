@@ -538,6 +538,9 @@ export function registerFtbRuntime(deps: {
 
   // Claim protection guards across Overworld, Nether, and End
   world.beforeEvents.playerBreakBlock.subscribe((ev) => {
+    if (ev.block.typeId === "livingrealms:gravestone") {
+      return;
+    }
     const dim = normalizeDimId(ev.dimension.id);
     if (!claimService.canPlayerModify(ev.player.id, dim, ev.block.location.x, ev.block.location.z)) {
       ev.cancel = true;
@@ -546,6 +549,12 @@ export function registerFtbRuntime(deps: {
   });
 
   world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
+    if (
+      ev.block.typeId === "livingrealms:gravestone" ||
+      ev.block.typeId === "livingrealms:waystone"
+    ) {
+      return;
+    }
     const dim = normalizeDimId(ev.block.dimension.id);
     if (!claimService.canPlayerModify(ev.player.id, dim, ev.block.location.x, ev.block.location.z)) {
       ev.cancel = true;
@@ -556,7 +565,9 @@ export function registerFtbRuntime(deps: {
   world.beforeEvents.explosion.subscribe((ev) => {
     const dim = normalizeDimId(ev.dimension.id);
     const filtered = ev.getImpactedBlocks().filter(
-      (b) => !claimService.getOwnerTeamId(dim, Math.floor(b.location.x / 16), Math.floor(b.location.z / 16))
+      (b) =>
+        b.typeId !== "livingrealms:gravestone" &&
+        !claimService.getOwnerTeamId(dim, Math.floor(b.location.x / 16), Math.floor(b.location.z / 16))
     );
     ev.setImpactedBlocks(filtered);
   });

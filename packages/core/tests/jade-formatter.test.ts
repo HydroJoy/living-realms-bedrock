@@ -56,10 +56,34 @@ describe("jade-formatter", () => {
     expect(compTip).toContain("[Companion]");
   });
 
-  it("formats Nurse Joy, Safari Scout, Living Villager, and vanilla entities", () => {
+  it("formats Nurse Joy, Safari Scout, Living Villager, Trainers, Gym Leaders, and vanilla entities", () => {
     const nurse = formatJadeEntityTooltip({ typeId: "livingrealms:npc_nurse" });
     expect(nurse).toContain("Nurse Joy");
     expect(nurse).toContain("heal party");
+
+    const nurseJoy = formatJadeEntityTooltip({ typeId: "livingrealms:npc_nurse_joy" });
+    expect(nurseJoy).toContain("Nurse Joy");
+    expect(nurseJoy).toContain("heal party");
+
+    const trainer = formatJadeEntityTooltip({
+      typeId: "livingrealms:npc_trainer",
+      nameTag: "Youngster Joey",
+      trainerTitle: "Youngster",
+      trainerSpecialty: "Normal / Flying"
+    });
+    expect(trainer).toContain("Youngster Joey");
+    expect(trainer).toContain("Youngster | Normal / Flying");
+    expect(trainer).toContain("Right-click to battle");
+
+    const leader = formatJadeEntityTooltip({
+      typeId: "livingrealms:npc_gym_leader",
+      nameTag: "Brock",
+      trainerTitle: "Pewter Gym Leader",
+      trainerSpecialty: "Rock"
+    });
+    expect(leader).toContain("Brock");
+    expect(leader).toContain("Pewter Gym Leader | Rock");
+    expect(leader).toContain("Right-click to challenge");
 
     const scout = formatJadeEntityTooltip({ typeId: "livingrealms:npc_traveler" });
     expect(scout).toContain("Safari Scout");
@@ -114,5 +138,43 @@ describe("jade-formatter", () => {
       states: { redstone_signal: 11 }
     });
     expect(dust).toContain("Power: 11");
+
+    const beetrootHalf = formatJadeBlockTooltip({
+      typeId: "minecraft:beetroot",
+      states: { growth: 3 }
+    });
+    expect(beetrootHalf).toContain("Growth: 43%");
+
+    const beetrootMature = formatJadeBlockTooltip({
+      typeId: "minecraft:beetroot",
+      states: { growth: 7 }
+    });
+    expect(beetrootMature).toContain("Mature (100%)");
+
+    const sweetBerryMature = formatJadeBlockTooltip({
+      typeId: "minecraft:sweet_berry_bush",
+      states: { growth: 3 }
+    });
+    expect(sweetBerryMature).toContain("Mature (100%)");
+
+    const graveTip = formatJadeBlockTooltip({
+      typeId: "livingrealms:gravestone",
+      graveOwner: "Steve",
+      graveItemCount: 12,
+      graveXp: 150,
+      claimedByTeam: "Rivals"
+    });
+    expect(graveTip).toContain("Gravestone");
+    expect(graveTip).toContain("Owner: Steve");
+    expect(graveTip).toContain("12 stacks | 150 XP");
+    expect(graveTip).toContain("Right-click or break to claim");
+
+    const waystoneTip = formatJadeBlockTooltip({
+      typeId: "livingrealms:waystone",
+      waystoneName: "Sakura Shrine"
+    });
+    expect(waystoneTip).toContain("Waystone");
+    expect(waystoneTip).toContain("Sakura Shrine");
+    expect(waystoneTip).toContain("Right-click to fast travel");
   });
 });

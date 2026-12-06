@@ -157,6 +157,42 @@
           "costItemId": "minecraft:emerald",
           "costAmount": 6,
           "unlockTheme": "tudor"
+        },
+        {
+          "id": "sakura_zen_blueprint_scroll",
+          "displayName": "Sakura Zen Blueprint Scroll",
+          "itemId": "livingrealms:sakura_zen_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "sakura_zen"
+        },
+        {
+          "id": "lavender_cottage_blueprint_scroll",
+          "displayName": "Lavender Cottage Blueprint Scroll",
+          "itemId": "livingrealms:lavender_cottage_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "lavender_cottage"
+        },
+        {
+          "id": "frost_nordic_blueprint_scroll",
+          "displayName": "Frost Nordic Blueprint Scroll",
+          "itemId": "livingrealms:frost_nordic_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "frost_nordic"
+        },
+        {
+          "id": "canyon_adobe_blueprint_scroll",
+          "displayName": "Canyon Adobe Blueprint Scroll",
+          "itemId": "livingrealms:canyon_adobe_blueprint_scroll",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8,
+          "unlockTheme": "canyon_adobe"
         }
       ]
     }
@@ -179,6 +215,50 @@
       "froakie",
       "dreepy",
       "wooloo"
+    ],
+    "livingrealms:sakura_blossom_meadow": [
+      "chikorita",
+      "clefairy",
+      "jigglypuff",
+      "eevee",
+      "togepi",
+      "ralts",
+      "sylveon"
+    ],
+    "livingrealms:lavender_highlands": [
+      "mareep",
+      "ralts",
+      "wooloo",
+      "eevee",
+      "togepi",
+      "rookidee",
+      "tinkatink"
+    ],
+    "livingrealms:cypress_bayou": [
+      "wooper",
+      "poliwag",
+      "gastly",
+      "misdreavus",
+      "froakie",
+      "litwick",
+      "dreepy"
+    ],
+    "livingrealms:frostpine_taiga": [
+      "swinub",
+      "sneasel",
+      "vulpix",
+      "eevee",
+      "riolu",
+      "snorlax"
+    ],
+    "livingrealms:sunstone_canyon": [
+      "charmander",
+      "growlithe",
+      "trapinch",
+      "larvitar",
+      "gible",
+      "aron",
+      "axew"
     ],
     "default": [
       "bulbasaur",

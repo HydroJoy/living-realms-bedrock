@@ -36,8 +36,8 @@ describe("palette-compiler", () => {
       rpOutDir
     });
 
-    expect(result.biomeCount).toBe(1);
-    expect(result.blockCount).toBeGreaterThanOrEqual(8);
+    expect(result.biomeCount).toBe(6);
+    expect(result.blockCount).toBe(37);
     expect(result.permutationCount).toBeLessThan(500);
     expect(result.permutationCount).toBeGreaterThanOrEqual(result.blockCount);
 
@@ -133,7 +133,27 @@ describe("palette-compiler", () => {
       ])
     );
 
-    // 4. All 10 blocks (including M2 PC Terminal & Healing Machine)
+    // 3b. Additional R4 biomes & optional mapleTreeFeature handling (sunstone_canyon has no trees)
+    for (const slug of [
+      "sakura_blossom_meadow",
+      "lavender_highlands",
+      "cypress_bayou",
+      "frostpine_taiga"
+    ]) {
+      await fs.access(path.join(bpOutDir, `biomes/${slug}.biome.json`));
+      await fs.access(path.join(rpOutDir, `biomes/${slug}.client_biome.json`));
+      await fs.access(path.join(bpOutDir, `features/${slug}_tree_trunk_feature.json`));
+      await fs.access(path.join(bpOutDir, `features/${slug}_tree_canopy_feature.json`));
+      await fs.access(path.join(bpOutDir, `features/${slug}_tree_feature.json`));
+      await fs.access(path.join(bpOutDir, `feature_rules/${slug}_trees_rule.json`));
+    }
+    await fs.access(path.join(bpOutDir, "biomes/sunstone_canyon.biome.json"));
+    await fs.access(path.join(rpOutDir, "biomes/sunstone_canyon.client_biome.json"));
+    await expect(
+      fs.access(path.join(bpOutDir, "features/sunstone_canyon_tree_feature.json"))
+    ).rejects.toThrow();
+
+    // 4. All 41 blocks (M1/M2 + R3 QoL + R4 Biome Nature + 4 new Building Themes)
     const expectedBlocks = [
       "maple_log",
       "maple_leaves",
@@ -144,8 +164,38 @@ describe("palette-compiler", () => {
       "tudor_lantern",
       "architect_workbench",
       "pc_terminal",
-      "healing_machine"
+      "healing_machine",
+      "gravestone",
+      "waystone",
+      "sakura_log",
+      "sakura_leaves",
+      "sakura_planks",
+      "cypress_log",
+      "cypress_leaves",
+      "cypress_planks",
+      "frostpine_log",
+      "frostpine_leaves",
+      "frostpine_planks",
+      "zen_shoji_screen",
+      "zen_dark_timber",
+      "zen_kawara_tile",
+      "zen_paper_lantern",
+      "cottage_limestone",
+      "cottage_slate_shingle",
+      "cottage_lavender_brick",
+      "cottage_wrought_lantern",
+      "nordic_hearth_stone",
+      "nordic_carved_timber",
+      "nordic_ice_glass",
+      "nordic_brazier",
+      "adobe_stucco",
+      "adobe_terracotta_trim",
+      "adobe_sun_brick",
+      "adobe_clay_lantern"
     ];
+    expect(expectedBlocks).toHaveLength(37);
+    const allBlockFiles = await fs.readdir(path.join(bpOutDir, "blocks"));
+    expect(allBlockFiles).toHaveLength(expectedBlocks.length);
     for (const slug of expectedBlocks) {
       const blockJson = JSON.parse(
         await fs.readFile(path.join(bpOutDir, `blocks/${slug}.json`), "utf8")
@@ -248,6 +298,7 @@ describe("palette-compiler", () => {
       "architect_workbench",
       "leather_backpack",
       "coop_guidebook",
+      "party_roster",
       "poke_ball",
       "magnet_chip",
       "great_ball",
@@ -256,6 +307,7 @@ describe("palette-compiler", () => {
       "dusk_ball",
       "pc_terminal",
       "healing_machine",
+      "waystone",
       "fire_stone",
       "water_stone",
       "thunder_stone",
@@ -272,6 +324,41 @@ describe("palette-compiler", () => {
         await fs.readFile(path.join(bpOutDir, `recipes/${recipeSlug}.json`), "utf8")
       );
       expect(recipeJson.format_version).toBeDefined();
+    }
+
+    const partyRosterRecipe = JSON.parse(
+      await fs.readFile(path.join(bpOutDir, "recipes/party_roster.json"), "utf8")
+    );
+    expect(partyRosterRecipe["minecraft:recipe_shapeless"].ingredients).toEqual([
+      { item: "minecraft:book" },
+      { item: "minecraft:red_dye" }
+    ]);
+    expect(partyRosterRecipe["minecraft:recipe_shapeless"].result).toEqual({
+      item: "livingrealms:party_roster",
+      count: 1
+    });
+
+    const waystoneRecipe = JSON.parse(
+      await fs.readFile(path.join(bpOutDir, "recipes/waystone.json"), "utf8")
+    );
+    expect(waystoneRecipe["minecraft:recipe_shaped"].pattern).toEqual([" S ", "SES", "OOO"]);
+    expect(waystoneRecipe["minecraft:recipe_shaped"].result).toEqual({
+      item: "livingrealms:waystone",
+      count: 1
+    });
+
+    // Ensure transparent pixels in alpha_test textures are strictly [0, 0, 0, 0]
+    for (const alphaSlug of ["maple_leaves", "nordic_ice_glass"]) {
+      const buf = await fs.readFile(path.join(rpOutDir, `textures/blocks/${alphaSlug}.png`));
+      const decoded = PNG.sync.read(buf);
+      let sawTransparent = false;
+      for (let i = 0; i < decoded.data.length; i += 4) {
+        if (decoded.data[i + 3] === 0) {
+          sawTransparent = true;
+          expect([decoded.data[i], decoded.data[i + 1], decoded.data[i + 2]]).toEqual([0, 0, 0]);
+        }
+      }
+      expect(sawTransparent).toBe(true);
     }
 
     // Ensure Thunder Stone does not collide with vanilla minecraft:clock recipe ([" G ", "GRG", " G "])

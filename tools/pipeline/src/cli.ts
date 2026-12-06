@@ -2,8 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { importCobblemonRoster } from "./cobblemon-importer.js";
-import { bakeVillagerSkins } from "./villager-skin-baker.js";
+import { bakeTrainerSkins, bakeVillagerSkins } from "./villager-skin-baker.js";
 import { compilePalettes } from "./palette-compiler.js";
+import { compileStructures } from "./structure-compiler.js";
 import { validatePacks } from "./pack-validator.js";
 import { bundleMcaddon } from "./mcaddon-bundler.js";
 
@@ -55,6 +56,18 @@ export async function runBuild(rootDir = process.cwd()): Promise<void> {
     villagerCount: 8
   });
 
+  const trainersConfigPath = path.join(rootDir, "config/trainers.json");
+  const trainerResult = await bakeTrainerSkins({
+    bpOutDir,
+    rpOutDir,
+    trainersConfigPath
+  });
+
+  const structureResult = await compileStructures({
+    bpOutDir,
+    trainersConfigPath
+  });
+
   const cobblemonResult = await importCobblemonRoster({
     jarPath,
     rosterPath: path.join(rootDir, "config/roster.json"),
@@ -70,6 +83,8 @@ export async function runBuild(rootDir = process.cwd()): Promise<void> {
       blocks: paletteResult.blockCount,
       permutations: paletteResult.permutationCount,
       villagerSkins: villagerResult.length,
+      trainerSkins: trainerResult.length,
+      structures: structureResult.structureCount,
       species: cobblemonResult.speciesCount,
       moves: cobblemonResult.moveCount,
       maxBoneCount: cobblemonResult.maxBoneCount,

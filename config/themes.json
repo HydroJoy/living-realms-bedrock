@@ -11,7 +11,35 @@
     },
     "utility": {
       "displayName": "Architect Utility",
-      "description": "Crafting and theme selection stations"
+      "description": "Crafting, storage, travel, and theme selection stations"
+    },
+    "sakura": {
+      "displayName": "Sakura Wood",
+      "description": "Soft spring cherry blossom timber and foliage"
+    },
+    "cypress": {
+      "displayName": "Cypress Wood",
+      "description": "Mossy bayou cypress timber and foliage"
+    },
+    "frostpine": {
+      "displayName": "Frostpine Wood",
+      "description": "Crisp northern conifer timber and frosted needles"
+    },
+    "sakura_zen": {
+      "displayName": "Sakura Zen",
+      "description": "Shoji paper screens, dark stained beams, kawara roof tiles, and paper lanterns"
+    },
+    "lavender_cottage": {
+      "displayName": "Lavender Cottage",
+      "description": "Warm limestone plaster, lavender stonework, slate shingles, and wrought lanterns"
+    },
+    "frost_nordic": {
+      "displayName": "Frost Nordic",
+      "description": "Hearth stonework, carved timber beams, frosted ice glass, and iron braziers"
+    },
+    "canyon_adobe": {
+      "displayName": "Canyon Adobe",
+      "description": "Sun-baked stucco, terracotta trim, canyon bricks, and clay lanterns"
     }
   },
   "blocks": [
@@ -223,6 +251,573 @@
         "primary": "#ECEFF4",
         "secondary": "#B83A52",
         "accent": "#FF80A0"
+      }
+    },
+    {
+      "id": "livingrealms:gravestone",
+      "slug": "gravestone",
+      "displayName": "Gravestone",
+      "theme": "utility",
+      "category": "items",
+      "destructSeconds": 1.5,
+      "explosionResistance": 3600000,
+      "lightEmission": 2,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#5B626B",
+      "rotatable": true,
+      "textureStyle": "gravestone",
+      "palette": {
+        "primary": "#6E757E",
+        "secondary": "#3D4249",
+        "accent": "#A7B0BA"
+      }
+    },
+    {
+      "id": "livingrealms:waystone",
+      "slug": "waystone",
+      "displayName": "Waystone Obelisk",
+      "theme": "utility",
+      "category": "items",
+      "destructSeconds": 2.5,
+      "explosionResistance": 12,
+      "lightEmission": 7,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#528E9E",
+      "rotatable": false,
+      "textureStyle": "waystone",
+      "palette": {
+        "primary": "#4A515E",
+        "secondary": "#282D36",
+        "accent": "#5EE4FF"
+      }
+    },
+    {
+      "id": "livingrealms:sakura_log",
+      "slug": "sakura_log",
+      "displayName": "Sakura Log",
+      "theme": "sakura",
+      "category": "nature",
+      "destructSeconds": 2.0,
+      "explosionResistance": 2.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#7B4E54",
+      "rotatable": false,
+      "textureStyle": "bark",
+      "palette": {
+        "primary": "#7B4E54",
+        "secondary": "#56343A",
+        "accent": "#A57077"
+      }
+    },
+    {
+      "id": "livingrealms:sakura_leaves",
+      "slug": "sakura_leaves",
+      "displayName": "Sakura Leaves",
+      "theme": "sakura",
+      "category": "nature",
+      "destructSeconds": 0.2,
+      "explosionResistance": 0.2,
+      "lightEmission": 0,
+      "lightDampening": 1,
+      "sound": "grass",
+      "renderMethod": "alpha_test",
+      "mapColor": "#F2A2C0",
+      "rotatable": false,
+      "textureStyle": "foliage",
+      "palette": {
+        "primary": "#F2A2C0",
+        "secondary": "#D97B9F",
+        "accent": "#FFD4E5"
+      }
+    },
+    {
+      "id": "livingrealms:sakura_planks",
+      "slug": "sakura_planks",
+      "displayName": "Sakura Planks",
+      "theme": "sakura",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#E3A7B8",
+      "rotatable": false,
+      "textureStyle": "planks",
+      "palette": {
+        "primary": "#E3A7B8",
+        "secondary": "#BC7D90",
+        "accent": "#F5C8D5"
+      }
+    },
+    {
+      "id": "livingrealms:cypress_log",
+      "slug": "cypress_log",
+      "displayName": "Cypress Log",
+      "theme": "cypress",
+      "category": "nature",
+      "destructSeconds": 2.0,
+      "explosionResistance": 2.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#535847",
+      "rotatable": false,
+      "textureStyle": "bark",
+      "palette": {
+        "primary": "#535847",
+        "secondary": "#383C2F",
+        "accent": "#737A62"
+      }
+    },
+    {
+      "id": "livingrealms:cypress_leaves",
+      "slug": "cypress_leaves",
+      "displayName": "Cypress Leaves",
+      "theme": "cypress",
+      "category": "nature",
+      "destructSeconds": 0.2,
+      "explosionResistance": 0.2,
+      "lightEmission": 0,
+      "lightDampening": 1,
+      "sound": "grass",
+      "renderMethod": "alpha_test",
+      "mapColor": "#5A7D4C",
+      "rotatable": false,
+      "textureStyle": "foliage",
+      "palette": {
+        "primary": "#5A7D4C",
+        "secondary": "#3F5935",
+        "accent": "#7EA46B"
+      }
+    },
+    {
+      "id": "livingrealms:cypress_planks",
+      "slug": "cypress_planks",
+      "displayName": "Cypress Planks",
+      "theme": "cypress",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#867D61",
+      "rotatable": false,
+      "textureStyle": "planks",
+      "palette": {
+        "primary": "#867D61",
+        "secondary": "#665E47",
+        "accent": "#A49A7B"
+      }
+    },
+    {
+      "id": "livingrealms:frostpine_log",
+      "slug": "frostpine_log",
+      "displayName": "Frostpine Log",
+      "theme": "frostpine",
+      "category": "nature",
+      "destructSeconds": 2.0,
+      "explosionResistance": 2.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#4B5259",
+      "rotatable": false,
+      "textureStyle": "bark",
+      "palette": {
+        "primary": "#4B5259",
+        "secondary": "#30353B",
+        "accent": "#7E8B96"
+      }
+    },
+    {
+      "id": "livingrealms:frostpine_leaves",
+      "slug": "frostpine_leaves",
+      "displayName": "Frostpine Leaves",
+      "theme": "frostpine",
+      "category": "nature",
+      "destructSeconds": 0.2,
+      "explosionResistance": 0.2,
+      "lightEmission": 0,
+      "lightDampening": 1,
+      "sound": "grass",
+      "renderMethod": "alpha_test",
+      "mapColor": "#679B9B",
+      "rotatable": false,
+      "textureStyle": "foliage",
+      "palette": {
+        "primary": "#679B9B",
+        "secondary": "#436E70",
+        "accent": "#C9E8EA"
+      }
+    },
+    {
+      "id": "livingrealms:frostpine_planks",
+      "slug": "frostpine_planks",
+      "displayName": "Frostpine Planks",
+      "theme": "frostpine",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#9BA8B2",
+      "rotatable": false,
+      "textureStyle": "planks",
+      "palette": {
+        "primary": "#9BA8B2",
+        "secondary": "#73808B",
+        "accent": "#BCC8D1"
+      }
+    },
+    {
+      "id": "livingrealms:zen_shoji_screen",
+      "slug": "zen_shoji_screen",
+      "displayName": "Zen Shoji Screen",
+      "theme": "sakura_zen",
+      "category": "construction",
+      "destructSeconds": 1.2,
+      "explosionResistance": 2.5,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#F2ECE1",
+      "rotatable": false,
+      "textureStyle": "shoji",
+      "palette": {
+        "primary": "#F2ECE1",
+        "secondary": "#3D2B24",
+        "accent": "#FFFBF2"
+      }
+    },
+    {
+      "id": "livingrealms:zen_dark_timber",
+      "slug": "zen_dark_timber",
+      "displayName": "Zen Dark Timber",
+      "theme": "sakura_zen",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.5,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#36251E",
+      "rotatable": false,
+      "textureStyle": "beam",
+      "palette": {
+        "primary": "#36251E",
+        "secondary": "#231611",
+        "accent": "#5A3F33"
+      }
+    },
+    {
+      "id": "livingrealms:zen_kawara_tile",
+      "slug": "zen_kawara_tile",
+      "displayName": "Zen Kawara Roof Tile",
+      "theme": "sakura_zen",
+      "category": "construction",
+      "destructSeconds": 2.2,
+      "explosionResistance": 6.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#3E434D",
+      "rotatable": false,
+      "textureStyle": "shingles",
+      "palette": {
+        "primary": "#3E434D",
+        "secondary": "#292D35",
+        "accent": "#5C6370"
+      }
+    },
+    {
+      "id": "livingrealms:zen_paper_lantern",
+      "slug": "zen_paper_lantern",
+      "displayName": "Zen Paper Lantern",
+      "theme": "sakura_zen",
+      "category": "construction",
+      "destructSeconds": 0.8,
+      "explosionResistance": 2.0,
+      "lightEmission": 15,
+      "lightDampening": 0,
+      "sound": "glass",
+      "renderMethod": "opaque",
+      "mapColor": "#FCE2A6",
+      "rotatable": false,
+      "textureStyle": "lantern",
+      "palette": {
+        "primary": "#36251E",
+        "secondary": "#F2B863",
+        "accent": "#FFF1C4"
+      }
+    },
+    {
+      "id": "livingrealms:cottage_limestone",
+      "slug": "cottage_limestone",
+      "displayName": "Cottage Limestone",
+      "theme": "lavender_cottage",
+      "category": "construction",
+      "destructSeconds": 1.6,
+      "explosionResistance": 4.5,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#E6DFD3",
+      "rotatable": false,
+      "textureStyle": "plaster",
+      "palette": {
+        "primary": "#E6DFD3",
+        "secondary": "#C9BFB0",
+        "accent": "#F6F1E8"
+      }
+    },
+    {
+      "id": "livingrealms:cottage_slate_shingle",
+      "slug": "cottage_slate_shingle",
+      "displayName": "Cottage Slate Shingle",
+      "theme": "lavender_cottage",
+      "category": "construction",
+      "destructSeconds": 2.2,
+      "explosionResistance": 6.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#635E7A",
+      "rotatable": false,
+      "textureStyle": "shingles",
+      "palette": {
+        "primary": "#635E7A",
+        "secondary": "#454159",
+        "accent": "#837DA0"
+      }
+    },
+    {
+      "id": "livingrealms:cottage_lavender_brick",
+      "slug": "cottage_lavender_brick",
+      "displayName": "Cottage Lavender Brick",
+      "theme": "lavender_cottage",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 6.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#9C8EB0",
+      "rotatable": false,
+      "textureStyle": "stone_brick",
+      "palette": {
+        "primary": "#9C8EB0",
+        "secondary": "#6E6182",
+        "accent": "#BFB2D1"
+      }
+    },
+    {
+      "id": "livingrealms:cottage_wrought_lantern",
+      "slug": "cottage_wrought_lantern",
+      "displayName": "Cottage Wrought Lantern",
+      "theme": "lavender_cottage",
+      "category": "construction",
+      "destructSeconds": 1.2,
+      "explosionResistance": 4.0,
+      "lightEmission": 15,
+      "lightDampening": 0,
+      "sound": "glass",
+      "renderMethod": "opaque",
+      "mapColor": "#E3C878",
+      "rotatable": false,
+      "textureStyle": "lantern",
+      "palette": {
+        "primary": "#2D2E38",
+        "secondary": "#D8A64A",
+        "accent": "#FCE6A2"
+      }
+    },
+    {
+      "id": "livingrealms:nordic_hearth_stone",
+      "slug": "nordic_hearth_stone",
+      "displayName": "Nordic Hearth Stone",
+      "theme": "frost_nordic",
+      "category": "construction",
+      "destructSeconds": 2.4,
+      "explosionResistance": 7.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#6E7B85",
+      "rotatable": false,
+      "textureStyle": "stone_brick",
+      "palette": {
+        "primary": "#6E7B85",
+        "secondary": "#4B555E",
+        "accent": "#98A6B0"
+      }
+    },
+    {
+      "id": "livingrealms:nordic_carved_timber",
+      "slug": "nordic_carved_timber",
+      "displayName": "Nordic Carved Timber",
+      "theme": "frost_nordic",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.5,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#5E4B3C",
+      "rotatable": false,
+      "textureStyle": "beam",
+      "palette": {
+        "primary": "#5E4B3C",
+        "secondary": "#3D3026",
+        "accent": "#8A715D"
+      }
+    },
+    {
+      "id": "livingrealms:nordic_ice_glass",
+      "slug": "nordic_ice_glass",
+      "displayName": "Nordic Ice Glass",
+      "theme": "frost_nordic",
+      "category": "construction",
+      "destructSeconds": 0.6,
+      "explosionResistance": 1.5,
+      "lightEmission": 0,
+      "lightDampening": 0,
+      "sound": "glass",
+      "renderMethod": "alpha_test",
+      "mapColor": "#AEE6F7",
+      "rotatable": false,
+      "textureStyle": "glass",
+      "palette": {
+        "primary": "#AEE6F7",
+        "secondary": "#6CB6D1",
+        "accent": "#E8FAFF"
+      }
+    },
+    {
+      "id": "livingrealms:nordic_brazier",
+      "slug": "nordic_brazier",
+      "displayName": "Nordic Brazier",
+      "theme": "frost_nordic",
+      "category": "construction",
+      "destructSeconds": 1.5,
+      "explosionResistance": 4.5,
+      "lightEmission": 15,
+      "lightDampening": 0,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#F29D4B",
+      "rotatable": false,
+      "textureStyle": "lantern",
+      "palette": {
+        "primary": "#2C333B",
+        "secondary": "#E87A35",
+        "accent": "#FFD485"
+      }
+    },
+    {
+      "id": "livingrealms:adobe_stucco",
+      "slug": "adobe_stucco",
+      "displayName": "Adobe Stucco",
+      "theme": "canyon_adobe",
+      "category": "construction",
+      "destructSeconds": 1.5,
+      "explosionResistance": 4.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#E3B891",
+      "rotatable": false,
+      "textureStyle": "plaster",
+      "palette": {
+        "primary": "#E3B891",
+        "secondary": "#C49166",
+        "accent": "#F4D6B8"
+      }
+    },
+    {
+      "id": "livingrealms:adobe_terracotta_trim",
+      "slug": "adobe_terracotta_trim",
+      "displayName": "Adobe Terracotta Trim",
+      "theme": "canyon_adobe",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 5.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#A8563A",
+      "rotatable": false,
+      "textureStyle": "beam",
+      "palette": {
+        "primary": "#A8563A",
+        "secondary": "#7A3A24",
+        "accent": "#CC7658"
+      }
+    },
+    {
+      "id": "livingrealms:adobe_sun_brick",
+      "slug": "adobe_sun_brick",
+      "displayName": "Adobe Sun Brick",
+      "theme": "canyon_adobe",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 5.5,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#C9754D",
+      "rotatable": false,
+      "textureStyle": "stone_brick",
+      "palette": {
+        "primary": "#C9754D",
+        "secondary": "#944F30",
+        "accent": "#E69B73"
+      }
+    },
+    {
+      "id": "livingrealms:adobe_clay_lantern",
+      "slug": "adobe_clay_lantern",
+      "displayName": "Adobe Clay Lantern",
+      "theme": "canyon_adobe",
+      "category": "construction",
+      "destructSeconds": 1.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 15,
+      "lightDampening": 0,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#F5BF5B",
+      "rotatable": false,
+      "textureStyle": "lantern",
+      "palette": {
+        "primary": "#8C4830",
+        "secondary": "#E8A238",
+        "accent": "#FFE399"
       }
     }
   ]

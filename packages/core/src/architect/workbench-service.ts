@@ -16,29 +16,108 @@ interface UnlockedThemesRecord {
   themes: string[];
 }
 
-const DEFAULT_TUDOR_INPUTS = [
-  "minecraft:oak_planks",
-  "minecraft:cobblestone",
-  "livingrealms:maple_planks"
-] as const;
+const DEFAULT_THEME_RECIPES: Array<{
+  themeId: string;
+  inputs: readonly string[];
+  targets: readonly string[];
+}> = [
+  {
+    themeId: "tudor",
+    inputs: ["minecraft:oak_planks", "minecraft:cobblestone", "livingrealms:maple_planks"],
+    targets: [
+      "livingrealms:tudor_plaster",
+      "livingrealms:tudor_beam",
+      "livingrealms:tudor_slate_roof",
+      "livingrealms:tudor_lantern"
+    ]
+  },
+  {
+    themeId: "sakura_zen",
+    inputs: [
+      "minecraft:oak_planks",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "livingrealms:maple_planks",
+      "livingrealms:sakura_planks"
+    ],
+    targets: [
+      "livingrealms:zen_shoji_screen",
+      "livingrealms:zen_dark_timber",
+      "livingrealms:zen_kawara_tile",
+      "livingrealms:zen_paper_lantern"
+    ]
+  },
+  {
+    themeId: "lavender_cottage",
+    inputs: [
+      "minecraft:oak_planks",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "livingrealms:maple_planks",
+      "livingrealms:cypress_planks"
+    ],
+    targets: [
+      "livingrealms:cottage_limestone",
+      "livingrealms:cottage_slate_shingle",
+      "livingrealms:cottage_lavender_brick",
+      "livingrealms:cottage_wrought_lantern"
+    ]
+  },
+  {
+    themeId: "frost_nordic",
+    inputs: [
+      "minecraft:oak_planks",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "livingrealms:maple_planks",
+      "livingrealms:frostpine_planks"
+    ],
+    targets: [
+      "livingrealms:nordic_hearth_stone",
+      "livingrealms:nordic_carved_timber",
+      "livingrealms:nordic_ice_glass",
+      "livingrealms:nordic_brazier"
+    ]
+  },
+  {
+    themeId: "canyon_adobe",
+    inputs: [
+      "minecraft:oak_planks",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "livingrealms:maple_planks",
+      "livingrealms:cypress_planks"
+    ],
+    targets: [
+      "livingrealms:adobe_stucco",
+      "livingrealms:adobe_terracotta_trim",
+      "livingrealms:adobe_sun_brick",
+      "livingrealms:adobe_clay_lantern"
+    ]
+  }
+];
 
-const DEFAULT_TUDOR_TARGETS = [
-  "livingrealms:tudor_plaster",
-  "livingrealms:tudor_beam",
-  "livingrealms:tudor_slate_roof",
-  "livingrealms:tudor_lantern"
-] as const;
+export const BIOME_THEME_UNLOCKS: Record<string, string> = {
+  "livingrealms:autumn_maple_grove": "tudor",
+  "livingrealms:sakura_blossom_meadow": "sakura_zen",
+  "livingrealms:lavender_highlands": "lavender_cottage",
+  "livingrealms:frostpine_taiga": "frost_nordic",
+  "livingrealms:sunstone_canyon": "canyon_adobe",
+  "livingrealms:cypress_bayou": "canyon_adobe"
+};
 
 function buildDefaultRecipes(): ConversionRecipe[] {
   const recipes: ConversionRecipe[] = [];
-  for (const inputBlockId of DEFAULT_TUDOR_INPUTS) {
-    for (const targetBlockId of DEFAULT_TUDOR_TARGETS) {
-      recipes.push({
-        inputBlockId,
-        targetBlockId,
-        themeId: "tudor",
-        ratio: 1
-      });
+  for (const group of DEFAULT_THEME_RECIPES) {
+    for (const inputBlockId of group.inputs) {
+      for (const targetBlockId of group.targets) {
+        recipes.push({
+          inputBlockId,
+          targetBlockId,
+          themeId: group.themeId,
+          ratio: 1
+        });
+      }
     }
   }
   return recipes;
@@ -62,12 +141,13 @@ export class ArchitectWorkbenchService {
     this.recipes = recipes ? recipes.map((r) => ({ ...r })) : buildDefaultRecipes();
 
     this.bus.on("BIOME_DISCOVERED", (payload) => {
+      const unlockedTheme = BIOME_THEME_UNLOCKS[payload.biomeId];
       if (
-        payload.biomeId === "livingrealms:autumn_maple_grove" &&
+        unlockedTheme &&
         typeof payload.playerId === "string" &&
         payload.playerId.trim().length > 0
       ) {
-        this.unlockTheme(payload.playerId, "tudor");
+        this.unlockTheme(payload.playerId, unlockedTheme);
       }
     });
   }

@@ -10,12 +10,18 @@ export interface JadeEntityInput {
   level?: number;
   villagerTier?: string;
   villagerPoints?: number;
+  trainerTitle?: string;
+  trainerSpecialty?: string;
 }
 
 export interface JadeBlockInput {
   typeId: string;
   states?: Record<string, string | number | boolean>;
   claimedByTeam?: string;
+  graveOwner?: string;
+  graveItemCount?: number;
+  graveXp?: number;
+  waystoneName?: string;
 }
 
 function titleCaseWords(slug: string): string {
@@ -103,8 +109,36 @@ export function formatJadeEntityTooltip(input: JadeEntityInput): string {
     }
   }
 
-  if (input.typeId === "livingrealms:npc_nurse") {
+  if (input.typeId === "livingrealms:npc_nurse" || input.typeId === "livingrealms:npc_nurse_joy") {
     return ["§f§lNurse Joy§r", "§aRight-click to heal party§r", "§9§oLiving Realms"].join("\n");
+  }
+  if (input.typeId === "livingrealms:npc_trainer") {
+    const title =
+      input.nameTag && input.nameTag.trim().length > 0
+        ? input.nameTag.trim()
+        : "Pokemon Trainer";
+    const lines = [`§f§l${title}§r`];
+    if (input.trainerTitle || input.trainerSpecialty) {
+      const sub = [input.trainerTitle, input.trainerSpecialty].filter(Boolean).join(" | ");
+      lines.push(`§e${sub}§r`);
+    }
+    lines.push("§aRight-click to battle§r", "§9§oLiving Realms");
+    return lines.join("\n");
+  }
+  if (input.typeId === "livingrealms:npc_gym_leader") {
+    const title =
+      input.nameTag && input.nameTag.trim().length > 0
+        ? input.nameTag.trim()
+        : "Gym Leader";
+    const lines = [`§f§l${title}§r`];
+    if (input.trainerTitle || input.trainerSpecialty) {
+      const sub = [input.trainerTitle, input.trainerSpecialty].filter(Boolean).join(" | ");
+      lines.push(`§6${sub}§r`);
+    } else {
+      lines.push("§6Gym Leader§r");
+    }
+    lines.push("§aRight-click to challenge§r", "§9§oLiving Realms");
+    return lines.join("\n");
   }
   if (input.typeId === "livingrealms:npc_traveler") {
     return [
@@ -145,6 +179,23 @@ function formatCropOrBlockDetail(input: JadeBlockInput): string | undefined {
   if (input.typeId === "livingrealms:architect_workbench") {
     return "§6Architectural Blueprint Converter§r";
   }
+  if (input.typeId === "livingrealms:gravestone") {
+    const lines: string[] = [];
+    if (input.graveOwner) {
+      lines.push(`§eOwner: ${input.graveOwner}§r`);
+    }
+    if (typeof input.graveItemCount === "number" || typeof input.graveXp === "number") {
+      lines.push(`§7${input.graveItemCount ?? 0} stacks | ${input.graveXp ?? 0} XP§r`);
+    }
+    lines.push("§aRight-click or break to claim§r");
+    return lines.join("\n");
+  }
+  if (input.typeId === "livingrealms:waystone") {
+    if (input.waystoneName) {
+      return [`§b${input.waystoneName}§r`, "§aRight-click to fast travel§r"].join("\n");
+    }
+    return "§aRight-click to activate or fast travel§r";
+  }
 
   const states = input.states;
   if (!states) {
@@ -152,8 +203,7 @@ function formatCropOrBlockDetail(input: JadeBlockInput): string | undefined {
   }
 
   if (typeof states.growth === "number") {
-    const maxStage =
-      input.typeId.includes("beetroot") || input.typeId.includes("sweet_berry") ? 3 : 7;
+    const maxStage = input.typeId.includes("sweet_berry") ? 3 : 7;
     const pct = Math.min(100, Math.round((states.growth / maxStage) * 100));
     return pct >= 100 ? "§aMature (100%)§r" : `§aGrowth: ${pct}%§r`;
   }

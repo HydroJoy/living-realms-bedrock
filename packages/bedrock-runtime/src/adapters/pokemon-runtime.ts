@@ -1,9 +1,13 @@
 import {
   EntityComponentTypes,
+  EquipmentSlot,
+  ItemLockMode,
   ItemStack,
   Player,
   system,
   world,
+  type EntityEquippableComponent,
+  type EntityHealthComponent,
   type EntityInventoryComponent,
   type EntityTameableComponent
 } from "@minecraft/server";
@@ -24,9 +28,16 @@ import {
   type PvpAction,
   type TurnResult
 } from "@living-realms/core";
+import {
+  KEPT_ON_DEATH_ITEM_IDS,
+  computeMissingKeptItems,
+  isKeptOnDeathItem
+} from "../../../core/src/qol/kept-items.js";
 
 const STARTER_IDS = ["bulbasaur", "charmander", "squirtle", "pikachu", "eevee"] as const;
 const STARTER_FLAG_PREFIX = "lr:starter_chosen:";
+const GUIDEBOOK_OWNED_FLAG_PREFIX = "lr:guidebook_owned:";
+const PENDING_RESPAWN_PREFIX = "lr:pending_respawn:";
 const COMPANION_TAG_PREFIX = "lr_owner:";
 
 const BALL_DEFS = [
@@ -111,6 +122,20 @@ function ensureAtLeastOneDamagingMove(mon: PokemonInstance): PokemonInstance {
   return { ...mon, moves: nextMoves };
 }
 
+function isPlayerAlive(player: Player): boolean {
+  if (!player.isValid) {
+    return false;
+  }
+  try {
+    const hpComp = player.getComponent(EntityComponentTypes.Health) as
+      | EntityHealthComponent
+      | undefined;
+    return hpComp ? hpComp.currentValue > 0 : true;
+  } catch {
+    return false;
+  }
+}
+
 function getContainer(player: Player) {
   const inv = player.getComponent(EntityComponentTypes.Inventory) as
     | EntityInventoryComponent
@@ -118,13 +143,29 @@ function getContainer(player: Player) {
   return inv?.container;
 }
 
+function createKeptStack(typeId: string, amount = 1): ItemStack {
+  const stack = new ItemStack(typeId, amount);
+  if (isKeptOnDeathItem(typeId)) {
+    stack.keepOnDeath = true;
+    stack.lockMode = ItemLockMode.none;
+  }
+  return stack;
+}
+
 function giveItem(player: Player, typeId: string, amount: number): void {
   const container = getContainer(player);
   if (!container) {
     return;
   }
-  const stack = new ItemStack(typeId, amount);
-  container.addItem(stack);
+  const stack = createKeptStack(typeId, amount);
+  const remainder = container.addItem(stack);
+  if (remainder && remainder.amount > 0) {
+    try {
+      player.dimension.spawnItem(remainder, player.location);
+    } catch {
+      // ignore if player/dimension unavailable
+    }
+  }
 }
 
 function countItem(player: Player, typeId: string): number {
@@ -222,6 +263,85 @@ export function registerPokemonRuntime(deps: {
   const activeUiPlayers = new Set<string>();
   const wildCache = new Map<string, PokemonInstance>();
   const lastHealTick = new Map<string, number>();
+
+  function ensureStarterKitItems(player: Player): void {
+    if (!isPlayerAlive(player)) {
+      return;
+    }
+    const container = getContainer(player);
+    if (!container) {
+      return;
+    }
+
+    const inventoryCounts: Record<string, number> = {};
+    for (const id of KEPT_ON_DEATH_ITEM_IDS) {
+      inventoryCounts[id] = 0;
+    }
+
+    for (let i = 0; i < container.size; i++) {
+      const slot = container.getItem(i);
+      if (!slot || slot.amount <= 0) {
+        continue;
+      }
+      if (isKeptOnDeathItem(slot.typeId)) {
+        inventoryCounts[slot.typeId] = (inventoryCounts[slot.typeId] ?? 0) + slot.amount;
+        if (slot.typeId === "livingrealms:coop_guidebook") {
+          world.setDynamicProperty(`${GUIDEBOOK_OWNED_FLAG_PREFIX}${player.id}`, true);
+        }
+        if (!slot.keepOnDeath || slot.lockMode !== ItemLockMode.none) {
+          slot.keepOnDeath = true;
+          slot.lockMode = ItemLockMode.none;
+          container.setItem(i, slot);
+        }
+      }
+    }
+
+    try {
+      const equippable = player.getComponent(EntityComponentTypes.Equippable) as
+        | EntityEquippableComponent
+        | undefined;
+      const offhand = equippable?.getEquipment(EquipmentSlot.Offhand);
+      if (offhand && offhand.amount > 0 && isKeptOnDeathItem(offhand.typeId)) {
+        inventoryCounts[offhand.typeId] = (inventoryCounts[offhand.typeId] ?? 0) + offhand.amount;
+        if (offhand.typeId === "livingrealms:coop_guidebook") {
+          world.setDynamicProperty(`${GUIDEBOOK_OWNED_FLAG_PREFIX}${player.id}`, true);
+        }
+        if (!offhand.keepOnDeath || offhand.lockMode !== ItemLockMode.none) {
+          offhand.keepOnDeath = true;
+          offhand.lockMode = ItemLockMode.none;
+          equippable?.setEquipment(EquipmentSlot.Offhand, offhand);
+        }
+      }
+    } catch {
+      // ignore if equippable unavailable
+    }
+
+    const starterChosen = world.getDynamicProperty(`${STARTER_FLAG_PREFIX}${player.id}`) === true;
+    const guidebookOwned = world.getDynamicProperty(`${GUIDEBOOK_OWNED_FLAG_PREFIX}${player.id}`) === true;
+    const partyCount = partyStore.getParty(player.id).length;
+
+    const missing = computeMissingKeptItems({
+      starterChosen,
+      guidebookOwned,
+      partyCount,
+      inventoryCounts
+    });
+
+    for (const itemId of missing) {
+      const stack = createKeptStack(itemId, 1);
+      const remainder = container.addItem(stack);
+      if (remainder && remainder.amount > 0) {
+        try {
+          player.dimension.spawnItem(remainder, player.location);
+        } catch {
+          world.setDynamicProperty(`${PENDING_RESPAWN_PREFIX}${player.id}`, system.currentTick);
+        }
+      }
+      if (itemId === "livingrealms:coop_guidebook") {
+        world.setDynamicProperty(`${GUIDEBOOK_OWNED_FLAG_PREFIX}${player.id}`, true);
+      }
+    }
+  }
 
   function syncPartyMon(playerId: string, updatedMon: PokemonInstance): void {
     const party = partyStore.getParty(playerId);
@@ -682,9 +802,9 @@ export function registerPokemonRuntime(deps: {
       const starter = ensureAtLeastOneDamagingMove(createPokemonInstance(chosenId, 5));
       partyStore.setParty(player.id, [starter]);
       world.setDynamicProperty(`${STARTER_FLAG_PREFIX}${player.id}`, true);
+      world.setDynamicProperty(`${GUIDEBOOK_OWNED_FLAG_PREFIX}${player.id}`, true);
       giveItem(player, "livingrealms:poke_ball", 5);
-      giveItem(player, "livingrealms:party_roster", 1);
-      giveItem(player, "livingrealms:coop_guidebook", 1);
+      ensureStarterKitItems(player);
       player.sendMessage(`You chose ${SPECIES_BY_ID[chosenId].name}! Throw Poke Balls or interact with wild Pokemon to battle.`);
       try {
         player.playSound(`livingrealms.cry.${chosenId}`);
@@ -775,14 +895,19 @@ export function registerPokemonRuntime(deps: {
   }
 
   async function runBattleUiLoop(player: Player, wildEntityId: string): Promise<void> {
-    if (activeUiPlayers.has(player.id)) {
+    if (activeUiPlayers.has(player.id) || !isPlayerAlive(player)) {
       return;
     }
     activeUiPlayers.add(player.id);
+    const maxBusyRetries = 10;
+    let busyRetries = 0;
     try {
       player.addEffect("resistance", 1200, { amplifier: 255, showParticles: false });
 
       while (true) {
+        if (!isPlayerAlive(player)) {
+          break;
+        }
         const session = battleEngine.getActiveBattle(player.id);
         if (!session || session.status !== "active") {
           break;
@@ -811,14 +936,23 @@ export function registerPokemonRuntime(deps: {
         form.button("Run");
 
         const res = await form.show(player);
+        if (!isPlayerAlive(player)) {
+          break;
+        }
         if (res.canceled) {
-          if (res.cancelationReason === FormCancelationReason.UserClosed || res.cancelationReason === FormCancelationReason.UserBusy) {
-            await new Promise<void>((resolve) => system.runTimeout(resolve, 5));
+          if (res.cancelationReason === FormCancelationReason.UserBusy) {
+            busyRetries += 1;
+            if (busyRetries > maxBusyRetries) {
+              battleEngine.executeTurn(player.id, { type: "flee" }, undefined, { isNight: isNightTime() });
+              break;
+            }
+            await new Promise<void>((resolve) => system.runTimeout(resolve, 10));
             continue;
           }
           battleEngine.executeTurn(player.id, { type: "flee" }, undefined, { isNight: isNightTime() });
           break;
         }
+        busyRetries = 0;
         const idx = res.selection ?? 0;
         const moveCount = session.playerMon.moves.length;
         let result: TurnResult;
@@ -926,19 +1060,22 @@ export function registerPokemonRuntime(deps: {
         }
       }
     } finally {
-      try {
-        player.removeEffect("resistance");
-      } catch {
-        // ignore if player left
+      if (player.isValid) {
+        try {
+          player.removeEffect("resistance");
+        } catch {
+          // ignore if player left
+        }
       }
       battleEngine.endBattle(player.id);
       activeUiPlayers.delete(player.id);
     }
   }
 
-  // If singleplayer host already spawned before worldLoad fired, still offer Starter Picker
+  // If singleplayer host already spawned before worldLoad fired, restore kept items and offer Starter Picker
   system.runTimeout(() => {
     for (const player of world.getAllPlayers()) {
+      ensureStarterKitItems(player);
       if (
         !world.getDynamicProperty(`${STARTER_FLAG_PREFIX}${player.id}`) &&
         partyStore.getParty(player.id).length === 0
@@ -949,19 +1086,40 @@ export function registerPokemonRuntime(deps: {
   }, 20);
 
   world.afterEvents.playerSpawn.subscribe((ev) => {
+    const player = ev.player;
     if (!ev.initialSpawn) {
+      system.runTimeout(() => {
+        world.setDynamicProperty(`${PENDING_RESPAWN_PREFIX}${player.id}`, undefined);
+        ensureStarterKitItems(player);
+      }, 2);
       return;
     }
-    const player = ev.player;
-    if (!world.getDynamicProperty(`${STARTER_FLAG_PREFIX}${player.id}`) && partyStore.getParty(player.id).length === 0) {
-      system.runTimeout(() => {
+    system.runTimeout(() => {
+      ensureStarterKitItems(player);
+      if (
+        !world.getDynamicProperty(`${STARTER_FLAG_PREFIX}${player.id}`) &&
+        partyStore.getParty(player.id).length === 0
+      ) {
         void openStarterPicker(player);
-      }, 20);
+      }
+    }, 20);
+  });
+
+  world.afterEvents.entityDie.subscribe((ev) => {
+    if (ev.deadEntity instanceof Player) {
+      recallPlayerCompanions(ev.deadEntity);
+      world.setDynamicProperty(`${PENDING_RESPAWN_PREFIX}${ev.deadEntity.id}`, system.currentTick);
     }
   });
 
   world.afterEvents.itemUse.subscribe((ev) => {
+    if (ev.itemStack.typeId === "livingrealms:coop_guidebook") {
+      world.setDynamicProperty(`${GUIDEBOOK_OWNED_FLAG_PREFIX}${ev.source.id}`, true);
+      ensureStarterKitItems(ev.source);
+      return;
+    }
     if (ev.itemStack.typeId === "livingrealms:party_roster") {
+      ensureStarterKitItems(ev.source);
       void openPartyRoster(ev.source);
     }
   });

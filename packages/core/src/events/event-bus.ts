@@ -5,6 +5,21 @@ export interface LivingRealmsEventMap {
   BLOCK_ARCHITECTED: { playerId: string; themeId: string; blockId: string };
   VILLAGER_INTERACTED: { playerId: string; npcId: string; role: string };
   CHUNK_CLAIMED: { playerId: string; teamId: string; chunkKey: string };
+  TRAINER_DEFEATED: {
+    playerId: string;
+    trainerId: string;
+    role: "trainer" | "gym_leader";
+    badgeId?: string;
+  };
+  WAYSTONE_UNLOCKED: {
+    playerId: string;
+    waystoneId: string;
+    dimensionId: string;
+  };
+  GRAVE_CLAIMED: {
+    playerId: string;
+    graveId: string;
+  };
 }
 
 export class EventBus {

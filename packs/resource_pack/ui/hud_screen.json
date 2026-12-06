@@ -8,7 +8,10 @@
     "anchor_to": "top_middle",
     "offset": [0, 14],
     "size": ["100%c + 14px", "100%c + 8px"],
-    "layer": 20,
+    "layer": 1,
+    "focus_enabled": false,
+    "absorbs_input": false,
+    "always_accepts_input": false,
     "controls": [
       {
         "jade_label": {
@@ -19,9 +22,11 @@
           "text_alignment": "center",
           "anchor_from": "center",
           "anchor_to": "center",
+          "focus_enabled": false,
           "color": [1.0, 1.0, 1.0],
           "bindings": [
             {
+              "binding_type": "global",
               "binding_name": "#hud_title_text_string"
             },
             {
@@ -35,6 +40,7 @@
     ],
     "bindings": [
       {
+        "binding_type": "global",
         "binding_name": "#hud_title_text_string"
       },
       {
@@ -52,7 +58,10 @@
     "anchor_to": "top_right",
     "offset": [-8, 14],
     "size": ["100%c + 12px", "100%c + 8px"],
-    "layer": 20,
+    "layer": 1,
+    "focus_enabled": false,
+    "absorbs_input": false,
+    "always_accepts_input": false,
     "controls": [
       {
         "jm_label": {
@@ -63,9 +72,11 @@
           "text_alignment": "right",
           "anchor_from": "center",
           "anchor_to": "center",
+          "focus_enabled": false,
           "color": [1.0, 1.0, 1.0],
           "bindings": [
             {
+              "binding_type": "global",
               "binding_name": "#hud_subtitle_text_string"
             },
             {
@@ -79,6 +90,7 @@
     ],
     "bindings": [
       {
+        "binding_type": "global",
         "binding_name": "#hud_subtitle_text_string"
       },
       {
@@ -95,6 +107,7 @@
         "operation": "insert_back",
         "value": [
           {
+            "binding_type": "global",
             "binding_name": "#hud_title_text_string"
           },
           {
@@ -113,6 +126,7 @@
         "operation": "insert_back",
         "value": [
           {
+            "binding_type": "global",
             "binding_name": "#hud_subtitle_text_string"
           },
           {
@@ -128,7 +142,7 @@
     "modifications": [
       {
         "array_name": "controls",
-        "operation": "insert_front",
+        "operation": "insert_back",
         "value": [
           {
             "lr_jade_panel@hud.lr_jade_panel": {}

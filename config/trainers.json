@@ -1,0 +1,422 @@
+{
+  "trainers": [
+    {
+      "id": "youngster",
+      "displayName": "Youngster Joey",
+      "title": "Youngster",
+      "specialty": "Normal / Flying",
+      "variant": 0,
+      "slimArms": false,
+      "party": [
+        { "speciesId": "rattata", "level": 5 },
+        { "speciesId": "pidgey", "level": 7 }
+      ],
+      "biomes": [
+        "minecraft:plains",
+        "livingrealms:autumn_maple_grove",
+        "livingrealms:lavender_highlands"
+      ],
+      "emeraldReward": { "min": 2, "max": 4 },
+      "rareItems": [
+        { "itemId": "livingrealms:poke_ball", "count": 3, "chance": 0.65 },
+        { "itemId": "livingrealms:great_ball", "count": 1, "chance": 0.2 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "My Rattata is in the top percentage! Let us battle!",
+      "defeatLine": "Whoa, your team is seriously tough!"
+    },
+    {
+      "id": "lass",
+      "displayName": "Lass Clara",
+      "title": "Lass",
+      "specialty": "Fairy / Normal",
+      "variant": 1,
+      "slimArms": true,
+      "party": [
+        { "speciesId": "clefairy", "level": 7 },
+        { "speciesId": "jigglypuff", "level": 8 },
+        { "speciesId": "eevee", "level": 9 }
+      ],
+      "biomes": [
+        "minecraft:flower_forest",
+        "livingrealms:sakura_blossom_meadow",
+        "livingrealms:lavender_highlands"
+      ],
+      "emeraldReward": { "min": 3, "max": 5 },
+      "rareItems": [
+        { "itemId": "livingrealms:great_ball", "count": 2, "chance": 0.45 },
+        { "itemId": "livingrealms:moon_stone", "count": 1, "chance": 0.12 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Our eyes met, so a Pokemon battle is a must!",
+      "defeatLine": "What a charming battle! Take these supplies."
+    },
+    {
+      "id": "bug_catcher",
+      "displayName": "Bug Catcher Sammy",
+      "title": "Bug Catcher",
+      "specialty": "Bug",
+      "variant": 2,
+      "slimArms": false,
+      "party": [
+        { "speciesId": "caterpie", "level": 6 },
+        { "speciesId": "weedle", "level": 6 },
+        { "speciesId": "butterfree", "level": 10 }
+      ],
+      "biomes": [
+        "minecraft:forest",
+        "livingrealms:autumn_maple_grove",
+        "livingrealms:cypress_bayou"
+      ],
+      "emeraldReward": { "min": 2, "max": 5 },
+      "rareItems": [
+        { "itemId": "livingrealms:nest_ball", "count": 2, "chance": 0.55 },
+        { "itemId": "livingrealms:leaf_stone", "count": 1, "chance": 0.1 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Check out the Bug Pokemon I caught in the woods!",
+      "defeatLine": "Aw, my bugs got squashed! Good match!"
+    },
+    {
+      "id": "hiker",
+      "displayName": "Hiker Nob",
+      "title": "Hiker",
+      "specialty": "Rock / Ground",
+      "variant": 3,
+      "slimArms": false,
+      "party": [
+        { "speciesId": "geodude", "level": 12 },
+        { "speciesId": "onix", "level": 14 },
+        { "speciesId": "rhyhorn", "level": 15 }
+      ],
+      "biomes": [
+        "minecraft:windswept_hills",
+        "livingrealms:lavender_highlands",
+        "livingrealms:sunstone_canyon"
+      ],
+      "emeraldReward": { "min": 4, "max": 7 },
+      "rareItems": [
+        { "itemId": "livingrealms:great_ball", "count": 2, "chance": 0.5 },
+        { "itemId": "livingrealms:sun_stone", "count": 1, "chance": 0.15 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Nothing beats a hearty battle up on the high trails!",
+      "defeatLine": "Hahaha! You rocketed right through my defense!"
+    },
+    {
+      "id": "swimmer",
+      "displayName": "Swimmer Maya",
+      "title": "Swimmer",
+      "specialty": "Water",
+      "variant": 4,
+      "slimArms": true,
+      "party": [
+        { "speciesId": "psyduck", "level": 13 },
+        { "speciesId": "staryu", "level": 15 },
+        { "speciesId": "marill", "level": 16 }
+      ],
+      "biomes": [
+        "minecraft:beach",
+        "minecraft:river",
+        "livingrealms:cypress_bayou"
+      ],
+      "emeraldReward": { "min": 4, "max": 7 },
+      "rareItems": [
+        { "itemId": "livingrealms:nest_ball", "count": 2, "chance": 0.45 },
+        { "itemId": "livingrealms:water_stone", "count": 1, "chance": 0.15 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "The water is crisp today. Ready to make a splash?",
+      "defeatLine": "Splashed out! Your team really knows how to swim upstream."
+    },
+    {
+      "id": "ace_trainer",
+      "displayName": "Ace Trainer Vance",
+      "title": "Ace Trainer",
+      "specialty": "Balanced",
+      "variant": 5,
+      "slimArms": false,
+      "party": [
+        { "speciesId": "arcanine", "level": 26 },
+        { "speciesId": "gardevoir", "level": 28 },
+        { "speciesId": "lucario", "level": 29 },
+        { "speciesId": "absol", "level": 30 }
+      ],
+      "biomes": [
+        "livingrealms:sakura_blossom_meadow",
+        "livingrealms:frostpine_taiga",
+        "livingrealms:sunstone_canyon"
+      ],
+      "emeraldReward": { "min": 7, "max": 12 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 2, "chance": 0.6 },
+        { "itemId": "livingrealms:dawn_stone", "count": 1, "chance": 0.2 },
+        { "itemId": "livingrealms:link_cable", "count": 1, "chance": 0.12 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Only well-trained partners survive out here. Show me your strategy!",
+      "defeatLine": "Impressive tactical command. You have true League potential."
+    },
+    {
+      "id": "hex_maniac",
+      "displayName": "Hex Maniac Valerie",
+      "title": "Hex Maniac",
+      "specialty": "Ghost",
+      "variant": 6,
+      "slimArms": true,
+      "party": [
+        { "speciesId": "gastly", "level": 22 },
+        { "speciesId": "misdreavus", "level": 24 },
+        { "speciesId": "litwick", "level": 25 },
+        { "speciesId": "mimikyu", "level": 26 }
+      ],
+      "biomes": [
+        "livingrealms:cypress_bayou",
+        "livingrealms:frostpine_taiga",
+        "minecraft:swamp"
+      ],
+      "emeraldReward": { "min": 6, "max": 10 },
+      "rareItems": [
+        { "itemId": "livingrealms:dusk_ball", "count": 3, "chance": 0.6 },
+        { "itemId": "livingrealms:dusk_stone", "count": 1, "chance": 0.2 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "The shadows whispered that a challenger was near...",
+      "defeatLine": "Fufufu... your aura shines brighter than the spirits."
+    },
+    {
+      "id": "dragon_tamer",
+      "displayName": "Dragon Tamer Lance",
+      "title": "Dragon Tamer",
+      "specialty": "Dragon",
+      "variant": 7,
+      "slimArms": false,
+      "party": [
+        { "speciesId": "dratini", "level": 28 },
+        { "speciesId": "gible", "level": 29 },
+        { "speciesId": "axew", "level": 30 },
+        { "speciesId": "dreepy", "level": 32 }
+      ],
+      "biomes": [
+        "livingrealms:sunstone_canyon",
+        "livingrealms:frostpine_taiga",
+        "livingrealms:lavender_highlands"
+      ],
+      "emeraldReward": { "min": 8, "max": 14 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 3, "chance": 0.65 },
+        { "itemId": "livingrealms:shiny_stone", "count": 1, "chance": 0.2 },
+        { "itemId": "livingrealms:mystery_egg", "count": 1, "chance": 0.1 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Dragons bow only to strength and bond. Step forward!",
+      "defeatLine": "Magnificent! Even my dragons acknowledge your skill."
+    }
+  ],
+  "gymLeaders": [
+    {
+      "id": "brock_boulder",
+      "displayName": "Brock",
+      "title": "Pewter Gym Leader",
+      "specialty": "Rock",
+      "variant": 0,
+      "slimArms": false,
+      "badgeId": "boulder_badge",
+      "badgeName": "Boulder Badge",
+      "party": [
+        { "speciesId": "geodude", "level": 12 },
+        { "speciesId": "rhyhorn", "level": 13 },
+        { "speciesId": "aron", "level": 14 },
+        { "speciesId": "onix", "level": 15 }
+      ],
+      "emeraldReward": { "min": 10, "max": 16 },
+      "rareItems": [
+        { "itemId": "livingrealms:great_ball", "count": 4, "chance": 1.0 },
+        { "itemId": "livingrealms:sun_stone", "count": 1, "chance": 0.35 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "My rock-hard willpower never cracks! Show me what you have got!",
+      "defeatLine": "I underestimated your bond. Take the Boulder Badge as proof of your victory."
+    },
+    {
+      "id": "misty_cascade",
+      "displayName": "Misty",
+      "title": "Cerulean Gym Leader",
+      "specialty": "Water",
+      "variant": 1,
+      "slimArms": true,
+      "badgeId": "cascade_badge",
+      "badgeName": "Cascade Badge",
+      "party": [
+        { "speciesId": "psyduck", "level": 18 },
+        { "speciesId": "staryu", "level": 19 },
+        { "speciesId": "seaking", "level": 20 },
+        { "speciesId": "starmie", "level": 22 }
+      ],
+      "emeraldReward": { "min": 12, "max": 18 },
+      "rareItems": [
+        { "itemId": "livingrealms:great_ball", "count": 4, "chance": 1.0 },
+        { "itemId": "livingrealms:water_stone", "count": 1, "chance": 0.5 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "My policy is an all-out offensive with Water-type Pokemon!",
+      "defeatLine": "Wow, you really beat me! The Cascade Badge is yours."
+    },
+    {
+      "id": "surge_thunder",
+      "displayName": "Lt. Surge",
+      "title": "Vermilion Gym Leader",
+      "specialty": "Electric",
+      "variant": 2,
+      "slimArms": false,
+      "badgeId": "thunder_badge",
+      "badgeName": "Thunder Badge",
+      "party": [
+        { "speciesId": "voltorb", "level": 22 },
+        { "speciesId": "pikachu", "level": 23 },
+        { "speciesId": "magneton", "level": 25 },
+        { "speciesId": "raichu", "level": 26 }
+      ],
+      "emeraldReward": { "min": 14, "max": 20 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 3, "chance": 1.0 },
+        { "itemId": "livingrealms:thunder_stone", "count": 1, "chance": 0.5 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Hey kid! Ready to feel the shock of real Electric power?",
+      "defeatLine": "Now that is high voltage! You earned the Thunder Badge!"
+    },
+    {
+      "id": "erika_rainbow",
+      "displayName": "Erika",
+      "title": "Celadon Gym Leader",
+      "specialty": "Grass",
+      "variant": 3,
+      "slimArms": true,
+      "badgeId": "rainbow_badge",
+      "badgeName": "Rainbow Badge",
+      "party": [
+        { "speciesId": "oddish", "level": 26 },
+        { "speciesId": "bellsprout", "level": 27 },
+        { "speciesId": "tangela", "level": 28 },
+        { "speciesId": "vileplume", "level": 29 },
+        { "speciesId": "roserade", "level": 31 }
+      ],
+      "emeraldReward": { "min": 16, "max": 22 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 3, "chance": 1.0 },
+        { "itemId": "livingrealms:leaf_stone", "count": 1, "chance": 0.5 },
+        { "itemId": "livingrealms:shiny_stone", "count": 1, "chance": 0.25 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Let us enjoy a serene yet spirited battle among the blossoms.",
+      "defeatLine": "You are remarkably strong. Please accept the Rainbow Badge."
+    },
+    {
+      "id": "koga_soul",
+      "displayName": "Koga",
+      "title": "Fuchsia Gym Leader",
+      "specialty": "Poison",
+      "variant": 4,
+      "slimArms": false,
+      "badgeId": "soul_badge",
+      "badgeName": "Soul Badge",
+      "party": [
+        { "speciesId": "koffing", "level": 32 },
+        { "speciesId": "grimer", "level": 33 },
+        { "speciesId": "golbat", "level": 34 },
+        { "speciesId": "weezing", "level": 35 },
+        { "speciesId": "muk", "level": 36 }
+      ],
+      "emeraldReward": { "min": 18, "max": 25 },
+      "rareItems": [
+        { "itemId": "livingrealms:dusk_ball", "count": 4, "chance": 1.0 },
+        { "itemId": "livingrealms:dusk_stone", "count": 1, "chance": 0.45 },
+        { "itemId": "livingrealms:link_cable", "count": 1, "chance": 0.25 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Fwahahaha! Can you endure my ninja Poison techniques?",
+      "defeatLine": "Humph! You saw right through my traps. The Soul Badge belongs to you."
+    },
+    {
+      "id": "sabrina_marsh",
+      "displayName": "Sabrina",
+      "title": "Saffron Gym Leader",
+      "specialty": "Psychic",
+      "variant": 5,
+      "slimArms": true,
+      "badgeId": "marsh_badge",
+      "badgeName": "Marsh Badge",
+      "party": [
+        { "speciesId": "kadabra", "level": 36 },
+        { "speciesId": "mrmime", "level": 37 },
+        { "speciesId": "espeon", "level": 38 },
+        { "speciesId": "gardevoir", "level": 39 },
+        { "speciesId": "alakazam", "level": 41 }
+      ],
+      "emeraldReward": { "min": 20, "max": 28 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 4, "chance": 1.0 },
+        { "itemId": "livingrealms:dawn_stone", "count": 1, "chance": 0.5 },
+        { "itemId": "livingrealms:link_cable", "count": 1, "chance": 0.35 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "I foresaw your arrival. Your heart and strategy will now be tested.",
+      "defeatLine": "Your power surpassed my vision. Take the Marsh Badge."
+    },
+    {
+      "id": "blaine_volcano",
+      "displayName": "Blaine",
+      "title": "Cinnabar Gym Leader",
+      "specialty": "Fire",
+      "variant": 6,
+      "slimArms": false,
+      "badgeId": "volcano_badge",
+      "badgeName": "Volcano Badge",
+      "party": [
+        { "speciesId": "growlithe", "level": 40 },
+        { "speciesId": "ponyta", "level": 41 },
+        { "speciesId": "magmar", "level": 42 },
+        { "speciesId": "rapidash", "level": 43 },
+        { "speciesId": "arcanine", "level": 44 },
+        { "speciesId": "chandelure", "level": 46 }
+      ],
+      "emeraldReward": { "min": 24, "max": 32 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 5, "chance": 1.0 },
+        { "itemId": "livingrealms:fire_stone", "count": 1, "chance": 0.6 },
+        { "itemId": "livingrealms:ice_stone", "count": 1, "chance": 0.3 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "Hah! Better bring Burn Heal, because my Fire team burns white hot!",
+      "defeatLine": "I have burned out! You have truly earned the Volcano Badge!"
+    },
+    {
+      "id": "giovanni_earth",
+      "displayName": "Giovanni",
+      "title": "Viridian Gym Leader",
+      "specialty": "Ground",
+      "variant": 7,
+      "slimArms": false,
+      "badgeId": "earth_badge",
+      "badgeName": "Earth Badge",
+      "party": [
+        { "speciesId": "dugtrio", "level": 45 },
+        { "speciesId": "nidoqueen", "level": 46 },
+        { "speciesId": "nidoking", "level": 46 },
+        { "speciesId": "rhydon", "level": 48 },
+        { "speciesId": "garchomp", "level": 49 },
+        { "speciesId": "tyranitar", "level": 50 }
+      ],
+      "emeraldReward": { "min": 30, "max": 40 },
+      "rareItems": [
+        { "itemId": "livingrealms:ultra_ball", "count": 6, "chance": 1.0 },
+        { "itemId": "livingrealms:mystery_egg", "count": 1, "chance": 0.5 },
+        { "itemId": "livingrealms:moon_stone", "count": 1, "chance": 0.5 }
+      ],
+      "cooldownMinutes": 10,
+      "introLine": "So you have come this far. Face the full might of the Earth!",
+      "defeatLine": "An astounding victory. You are worthy of the Earth Badge."
+    }
+  ]
+}

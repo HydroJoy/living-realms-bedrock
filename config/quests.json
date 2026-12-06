@@ -131,6 +131,90 @@
           "displayName": "Town Emerald"
         }
       ]
+    },
+    {
+      "id": "defeat_first_trainer",
+      "chapterId": "trainers_journey",
+      "chapterTitle": "Trainer's Journey",
+      "title": "Rival on the Road",
+      "description": "Defeat any roaming Trainer or Gym Leader in a Pokemon battle.",
+      "trigger": {
+        "event": "TRAINER_DEFEATED"
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:great_ball",
+          "count": 4,
+          "displayName": "Great Ball"
+        },
+        {
+          "itemId": "minecraft:emerald",
+          "count": 4,
+          "displayName": "Battle Emerald"
+        }
+      ]
+    },
+    {
+      "id": "earn_first_badge",
+      "chapterId": "trainers_journey",
+      "chapterTitle": "Trainer's Journey",
+      "title": "Gym Challenger",
+      "description": "Defeat a Gym Leader to earn your first Gym Badge.",
+      "trigger": {
+        "event": "TRAINER_DEFEATED",
+        "match": {
+          "role": "gym_leader"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:ultra_ball",
+          "count": 4,
+          "displayName": "Ultra Ball"
+        },
+        {
+          "itemId": "minecraft:emerald",
+          "count": 8,
+          "displayName": "League Emerald"
+        }
+      ]
+    },
+    {
+      "id": "discover_sakura_meadow",
+      "chapterId": "frontier_biomes",
+      "chapterTitle": "Frontier Biomes",
+      "title": "Blossom Trail",
+      "description": "Explore and discover the Sakura Blossom Meadow biome.",
+      "trigger": {
+        "event": "BIOME_DISCOVERED",
+        "match": {
+          "biomeId": "livingrealms:sakura_blossom_meadow"
+        }
+      },
+      "rewards": [
+        {
+          "itemId": "livingrealms:sakura_log",
+          "count": 8,
+          "displayName": "Sakura Log"
+        }
+      ]
+    },
+    {
+      "id": "unlock_waystone",
+      "chapterId": "first_steps",
+      "chapterTitle": "First Steps",
+      "title": "Fast Travel Network",
+      "description": "Place or activate a Waystone Obelisk to unlock fast travel for your team.",
+      "trigger": {
+        "event": "WAYSTONE_UNLOCKED"
+      },
+      "rewards": [
+        {
+          "itemId": "minecraft:ender_pearl",
+          "count": 2,
+          "displayName": "Ender Pearl"
+        }
+      ]
     }
   ]
 }
