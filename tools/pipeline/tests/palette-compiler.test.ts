@@ -133,7 +133,7 @@ describe("palette-compiler", () => {
       ])
     );
 
-    // 4. All 8 blocks
+    // 4. All 10 blocks (including M2 PC Terminal & Healing Machine)
     const expectedBlocks = [
       "maple_log",
       "maple_leaves",
@@ -142,7 +142,9 @@ describe("palette-compiler", () => {
       "tudor_beam",
       "tudor_slate_roof",
       "tudor_lantern",
-      "architect_workbench"
+      "architect_workbench",
+      "pc_terminal",
+      "healing_machine"
     ];
     for (const slug of expectedBlocks) {
       const blockJson = JSON.parse(
@@ -177,14 +179,24 @@ describe("palette-compiler", () => {
       [0, 270, 0]
     ]);
 
-    // 5. Core M1 items
+    // 5. Core M1 + M2 items
     const expectedItems: Array<{ slug: string; maxStack: number }> = [
       { slug: "poke_ball", maxStack: 16 },
+      { slug: "great_ball", maxStack: 16 },
+      { slug: "ultra_ball", maxStack: 16 },
+      { slug: "nest_ball", maxStack: 16 },
+      { slug: "dusk_ball", maxStack: 16 },
       { slug: "party_roster", maxStack: 1 },
       { slug: "coop_guidebook", maxStack: 1 },
       { slug: "leather_backpack", maxStack: 1 },
       { slug: "magnet_chip", maxStack: 16 },
-      { slug: "mystery_egg", maxStack: 1 }
+      { slug: "mystery_egg", maxStack: 1 },
+      { slug: "fire_stone", maxStack: 16 },
+      { slug: "water_stone", maxStack: 16 },
+      { slug: "thunder_stone", maxStack: 16 },
+      { slug: "leaf_stone", maxStack: 16 },
+      { slug: "moon_stone", maxStack: 16 },
+      { slug: "link_cable", maxStack: 16 }
     ];
     for (const item of expectedItems) {
       const itemJson = JSON.parse(
@@ -216,13 +228,15 @@ describe("palette-compiler", () => {
       inventory_size: 18,
       container_type: "container"
     });
-    const pokeBallProj = JSON.parse(
-      await fs.readFile(path.join(bpOutDir, "entities/poke_ball_projectile.json"), "utf8")
-    );
-    expect(pokeBallProj["minecraft:entity"].description.identifier).toBe(
-      "livingrealms:poke_ball_projectile"
-    );
-    expect(pokeBallProj["minecraft:entity"].components["minecraft:projectile"]).toBeDefined();
+    for (const ballSlug of ["poke_ball", "great_ball", "ultra_ball", "nest_ball", "dusk_ball"]) {
+      const ballProj = JSON.parse(
+        await fs.readFile(path.join(bpOutDir, `entities/${ballSlug}_projectile.json`), "utf8")
+      );
+      expect(ballProj["minecraft:entity"].description.identifier).toBe(
+        `livingrealms:${ballSlug}_projectile`
+      );
+      expect(ballProj["minecraft:entity"].components["minecraft:projectile"]).toBeDefined();
+    }
 
     // 7. Recipes
     for (const recipeSlug of [
@@ -230,7 +244,19 @@ describe("palette-compiler", () => {
       "leather_backpack",
       "coop_guidebook",
       "poke_ball",
-      "magnet_chip"
+      "magnet_chip",
+      "great_ball",
+      "ultra_ball",
+      "nest_ball",
+      "dusk_ball",
+      "pc_terminal",
+      "healing_machine",
+      "fire_stone",
+      "water_stone",
+      "thunder_stone",
+      "leaf_stone",
+      "moon_stone",
+      "link_cable"
     ]) {
       const recipeJson = JSON.parse(
         await fs.readFile(path.join(bpOutDir, `recipes/${recipeSlug}.json`), "utf8")

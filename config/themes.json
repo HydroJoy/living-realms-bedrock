@@ -182,6 +182,48 @@
         "secondary": "#593720",
         "accent": "#E8D7B4"
       }
+    },
+    {
+      "id": "livingrealms:pc_terminal",
+      "slug": "pc_terminal",
+      "displayName": "PC Terminal",
+      "theme": "utility",
+      "category": "items",
+      "destructSeconds": 2.5,
+      "explosionResistance": 5.0,
+      "lightEmission": 4,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#3C6E9C",
+      "rotatable": true,
+      "textureStyle": "pc_terminal",
+      "palette": {
+        "primary": "#CBD4DF",
+        "secondary": "#28364A",
+        "accent": "#4EE0FF"
+      }
+    },
+    {
+      "id": "livingrealms:healing_machine",
+      "slug": "healing_machine",
+      "displayName": "Healing Machine",
+      "theme": "utility",
+      "category": "items",
+      "destructSeconds": 2.5,
+      "explosionResistance": 5.0,
+      "lightEmission": 7,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#E25C76",
+      "rotatable": true,
+      "textureStyle": "healing_machine",
+      "palette": {
+        "primary": "#ECEFF4",
+        "secondary": "#B83A52",
+        "accent": "#FF80A0"
+      }
     }
   ]
 }

@@ -68,7 +68,9 @@ export interface BlockConfig {
     | "beam"
     | "shingles"
     | "lantern"
-    | "workbench";
+    | "workbench"
+    | "pc_terminal"
+    | "healing_machine";
   palette: {
     primary: string;
     secondary: string;
@@ -102,18 +104,85 @@ const MAX_PERMUTATIONS = 500;
 const SLUG_PATTERN = /^[a-z0-9_]+$/;
 const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
 
-const M1_ITEMS: ItemDefinition[] = [
+interface BallTierPalette {
+  slug: string;
+  displayName: string;
+  top: [number, number, number];
+  highlight: [number, number, number];
+  band: [number, number, number];
+  bottom: [number, number, number];
+}
+
+const BALL_TIERS: BallTierPalette[] = [
   {
-    id: `${NAMESPACE}:poke_ball`,
     slug: "poke_ball",
     displayName: "Poke Ball",
-    category: "equipment",
+    top: [206, 42, 42],
+    highlight: [242, 92, 92],
+    band: [28, 28, 34],
+    bottom: [242, 242, 245]
+  },
+  {
+    slug: "great_ball",
+    displayName: "Great Ball",
+    top: [44, 102, 208],
+    highlight: [218, 56, 56],
+    band: [28, 28, 34],
+    bottom: [242, 242, 245]
+  },
+  {
+    slug: "ultra_ball",
+    displayName: "Ultra Ball",
+    top: [34, 36, 42],
+    highlight: [232, 188, 52],
+    band: [28, 28, 34],
+    bottom: [242, 242, 245]
+  },
+  {
+    slug: "nest_ball",
+    displayName: "Nest Ball",
+    top: [66, 152, 74],
+    highlight: [212, 186, 112],
+    band: [42, 64, 40],
+    bottom: [232, 224, 194]
+  },
+  {
+    slug: "dusk_ball",
+    displayName: "Dusk Ball",
+    top: [34, 96, 54],
+    highlight: [198, 48, 62],
+    band: [22, 24, 28],
+    bottom: [48, 52, 58]
+  }
+];
+
+const BALL_PALETTES_BY_SLUG: Record<string, BallTierPalette> = Object.fromEntries(
+  BALL_TIERS.map((b) => [b.slug, b])
+);
+
+const EVO_STONE_PALETTES: Record<
+  string,
+  { core: [number, number, number]; rim: [number, number, number]; glow: [number, number, number] }
+> = {
+  fire_stone: { core: [232, 92, 42], rim: [148, 42, 18], glow: [252, 198, 76] },
+  water_stone: { core: [56, 146, 228], rim: [26, 74, 142], glow: [162, 224, 252] },
+  thunder_stone: { core: [240, 206, 48], rim: [146, 114, 18], glow: [255, 248, 168] },
+  leaf_stone: { core: [72, 178, 78], rim: [34, 102, 44], glow: [168, 232, 134] },
+  moon_stone: { core: [142, 156, 212], rim: [68, 74, 122], glow: [226, 234, 255] }
+};
+
+const M1_ITEMS: ItemDefinition[] = [
+  ...BALL_TIERS.map((b) => ({
+    id: `${NAMESPACE}:${b.slug}`,
+    slug: b.slug,
+    displayName: b.displayName,
+    category: "equipment" as const,
     maxStackSize: 16,
     handEquipped: false,
     throwable: {
-      projectileEntity: `${NAMESPACE}:poke_ball_projectile`
+      projectileEntity: `${NAMESPACE}:${b.slug}_projectile`
     }
-  },
+  })),
   {
     id: `${NAMESPACE}:party_roster`,
     slug: "party_roster",
@@ -152,6 +221,54 @@ const M1_ITEMS: ItemDefinition[] = [
     displayName: "Mystery Egg",
     category: "items",
     maxStackSize: 1,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:fire_stone`,
+    slug: "fire_stone",
+    displayName: "Fire Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:water_stone`,
+    slug: "water_stone",
+    displayName: "Water Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:thunder_stone`,
+    slug: "thunder_stone",
+    displayName: "Thunder Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:leaf_stone`,
+    slug: "leaf_stone",
+    displayName: "Leaf Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:moon_stone`,
+    slug: "moon_stone",
+    displayName: "Moon Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:link_cable`,
+    slug: "link_cable",
+    displayName: "Link Cable",
+    category: "items",
+    maxStackSize: 16,
     handEquipped: false
   }
 ];
@@ -321,6 +438,29 @@ function buildBlockPng(block: BlockConfig, seed: number): Buffer {
                 : primary;
           break;
         }
+        case "pc_terminal": {
+          const border = x === 0 || x === 15 || y === 0 || y === 15;
+          const screen = x >= 3 && x <= 12 && y >= 2 && y <= 9;
+          const cursor = (x === 5 && y === 4) || (x >= 7 && x <= 10 && y === 5);
+          rgb = border
+            ? secondary
+            : cursor
+              ? primary
+              : screen
+                ? accent
+                : y >= 11
+                  ? secondary
+                  : primary;
+          break;
+        }
+        case "healing_machine": {
+          const border = x === 0 || x === 15 || y === 0 || y === 15;
+          const cross =
+            (x >= 6 && x <= 9 && y >= 3 && y <= 12) ||
+            (y >= 6 && y <= 9 && x >= 3 && x <= 12);
+          rgb = border ? secondary : cross ? accent : primary;
+          break;
+        }
         default: {
           const exhaustive: never = block.textureStyle;
           throw new Error(`Unsupported textureStyle '${String(exhaustive)}' for block '${block.id}'.`);
@@ -342,20 +482,48 @@ function buildItemPng(slug: string): Buffer {
     for (let x = 0; x < 16; x++) {
       let rgba: [number, number, number, number] = [0, 0, 0, 0];
 
-      if (slug === "poke_ball") {
+      const ballPal = BALL_PALETTES_BY_SLUG[slug];
+      if (ballPal) {
         const dx = x - 7.5;
         const dy = y - 7.5;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist <= 6.2) {
           if (dist >= 5.1) {
-            rgba = [28, 28, 34, 255];
+            rgba = [ballPal.band[0], ballPal.band[1], ballPal.band[2], 255];
           } else if (Math.abs(dy) <= 1.2) {
-            rgba = Math.abs(dx) <= 1.8 ? [242, 244, 248, 255] : [28, 28, 34, 255];
+            rgba =
+              Math.abs(dx) <= 1.8
+                ? [242, 244, 248, 255]
+                : [ballPal.band[0], ballPal.band[1], ballPal.band[2], 255];
           } else if (dy < 0) {
-            rgba = dx < -1 && dy < -1 ? [242, 92, 92, 255] : [206, 42, 42, 255];
+            const c = dx < -1 && dy < -1 ? ballPal.highlight : ballPal.top;
+            rgba = [c[0], c[1], c[2], 255];
           } else {
-            rgba = dy > 2 ? [216, 220, 226, 255] : [245, 246, 248, 255];
+            const c = ballPal.bottom;
+            rgba = dy > 2
+              ? [Math.max(0, c[0] - 24), Math.max(0, c[1] - 24), Math.max(0, c[2] - 24), 255]
+              : [c[0], c[1], c[2], 255];
           }
+        }
+      } else if (EVO_STONE_PALETTES[slug]) {
+        const pal = EVO_STONE_PALETTES[slug]!;
+        const dx = Math.abs(x - 7.5);
+        const dy = Math.abs(y - 7.5);
+        const diamond = dx * 0.9 + dy * 0.75;
+        if (diamond <= 5.4) {
+          const isRim = diamond >= 4.2;
+          const isGlow = dx <= 1.8 && dy <= 2.2;
+          const c = isRim ? pal.rim : isGlow ? pal.glow : pal.core;
+          rgba = [c[0], c[1], c[2], 255];
+        }
+      } else if (slug === "link_cable") {
+        const isPlugLeft = x >= 2 && x <= 4 && y >= 5 && y <= 10;
+        const isPlugRight = x >= 11 && x <= 13 && y >= 5 && y <= 10;
+        const isCord = x >= 5 && x <= 10 && (y === 7 || y === 8);
+        if (isPlugLeft || isPlugRight) {
+          rgba = x === 2 || x === 13 ? [216, 178, 66, 255] : [62, 68, 78, 255];
+        } else if (isCord) {
+          rgba = [88, 178, 226, 255];
         }
       } else if (slug === "party_roster") {
         if (x >= 3 && x <= 12 && y >= 2 && y <= 13) {
@@ -478,24 +646,23 @@ function buildBackpackEntityPng(): Buffer {
   return PNG.sync.write(png);
 }
 
-function buildPokeBallEntityPng(): Buffer {
-  // Exact 16x16 box-UV layout for [4,4,4] cube at uv [0,0]:
-  // - Top (+Y): x=[4..7], y=[0..3] -> red
-  // - Bottom (-Y): x=[8..11], y=[0..3] -> white
-  // - Sides (R=[0..3], F=[4..7], L=[8..11], B=[12..15]), y=[4..7]:
-  //   y=4 -> red, y=5 -> black band (front x=[5..6] white button), y=6..7 -> white
+function buildBallEntityPng(ballPal: BallTierPalette): Buffer {
+  // Exact 16x16 box-UV layout for [4,4,4] cube at uv [0,0]
   const png = new PNG({ width: 16, height: 16 });
   for (let y = 0; y < 16; y++) {
     for (let x = 0; x < 16; x++) {
-      let rgb: [number, number, number] = [242, 242, 245];
+      let rgb: [number, number, number] = ballPal.bottom;
       if (y <= 3) {
-        rgb = x >= 4 && x <= 7 ? [208, 44, 44] : [242, 242, 245];
+        rgb = x >= 4 && x <= 7 ? ballPal.top : ballPal.bottom;
       } else if (y === 4) {
-        rgb = [208, 44, 44];
+        rgb = ballPal.top;
       } else if (y === 5) {
-        rgb = x >= 5 && x <= 6 ? [246, 248, 250] : [30, 30, 36];
+        rgb = x >= 5 && x <= 6 ? [246, 248, 250] : ballPal.band;
       } else if (y <= 7) {
-        rgb = x >= 5 && x <= 6 && y === 6 ? [220, 224, 230] : [242, 242, 245];
+        rgb =
+          x >= 5 && x <= 6 && y === 6
+            ? [220, 224, 230]
+            : ballPal.bottom;
       }
       setPixel(png, x, y, [rgb[0], rgb[1], rgb[2], 255]);
     }
@@ -979,45 +1146,80 @@ export async function compilePalettes(opts: {
   });
 
   // 4. Compile Entities (BP + RP Models, Client Entities, Textures, Render Controllers)
-  await writeJson(path.join(opts.bpOutDir, "entities/poke_ball_projectile.json"), {
-    format_version: FORMAT_VERSION,
-    "minecraft:entity": {
-      description: {
-        identifier: `${NAMESPACE}:poke_ball_projectile`,
-        is_spawnable: false,
-        is_summonable: true,
-        is_experimental: false
-      },
-      components: {
-        "minecraft:collision_box": {
-          width: 0.25,
-          height: 0.25
+  const ballEntitySlugs: string[] = [];
+  for (const ballPal of BALL_TIERS) {
+    const projSlug = `${ballPal.slug}_projectile`;
+    ballEntitySlugs.push(projSlug);
+
+    await writeJson(path.join(opts.bpOutDir, `entities/${projSlug}.json`), {
+      format_version: FORMAT_VERSION,
+      "minecraft:entity": {
+        description: {
+          identifier: `${NAMESPACE}:${projSlug}`,
+          is_spawnable: false,
+          is_summonable: true,
+          is_experimental: false
         },
-        "minecraft:projectile": {
-          on_hit: {
-            impact_damage: {
-              damage: 0,
-              knockback: false
-            },
-            remove_on_hit: {}
+        components: {
+          "minecraft:collision_box": {
+            width: 0.25,
+            height: 0.25
           },
-          power: 1.5,
-          gravity: 0.05,
-          inertia: 0.99,
-          uncertainty_base: 1.0,
-          uncertainty_multiplier: 0.0
-        },
-        "minecraft:physics": {
-          has_gravity: true,
-          has_collision: true
-        },
-        "minecraft:pushable": {
-          is_pushable: false,
-          is_pushable_by_piston: true
+          "minecraft:projectile": {
+            on_hit: {
+              impact_damage: {
+                damage: 0,
+                knockback: false
+              },
+              remove_on_hit: {}
+            },
+            power: 1.5,
+            gravity: 0.05,
+            inertia: 0.99,
+            uncertainty_base: 1.0,
+            uncertainty_multiplier: 0.0
+          },
+          "minecraft:physics": {
+            has_gravity: true,
+            has_collision: true
+          },
+          "minecraft:pushable": {
+            is_pushable: false,
+            is_pushable_by_piston: true
+          }
         }
       }
-    }
-  });
+    });
+
+    langLines.push(`entity.${NAMESPACE}:${projSlug}.name=${ballPal.displayName}`);
+
+    const projTexAbs = path.join(opts.rpOutDir, `textures/entity/${projSlug}.png`);
+    await fs.mkdir(path.dirname(projTexAbs), { recursive: true });
+    await fs.writeFile(projTexAbs, buildBallEntityPng(ballPal));
+
+    await writeJson(path.join(opts.rpOutDir, `models/entity/${projSlug}.geo.json`), {
+      format_version: "1.12.0",
+      "minecraft:geometry": [
+        {
+          description: {
+            identifier: `geometry.${NAMESPACE}.${projSlug}`,
+            texture_width: 16,
+            texture_height: 16,
+            visible_bounds_width: 1.0,
+            visible_bounds_height: 1.0,
+            visible_bounds_offset: [0, 0.25, 0]
+          },
+          bones: [
+            {
+              name: "ball",
+              pivot: [0, 2, 0],
+              cubes: [{ origin: [-2, 0, -2], size: [4, 4, 4], uv: [0, 0] }]
+            }
+          ]
+        }
+      ]
+    });
+  }
 
   await writeJson(path.join(opts.bpOutDir, "entities/leather_backpack_prop.json"), {
     format_version: FORMAT_VERSION,
@@ -1063,9 +1265,8 @@ export async function compilePalettes(opts: {
   });
 
   langLines.push(`entity.${NAMESPACE}:leather_backpack_prop.name=Leather Backpack`);
-  langLines.push(`entity.${NAMESPACE}:poke_ball_projectile.name=Poke Ball`);
 
-  // Entity textures
+  // Backpack entity texture & geometry
   const bpPropTexAbs = path.join(
     opts.rpOutDir,
     "textures/entity/leather_backpack_prop.png"
@@ -1073,14 +1274,6 @@ export async function compilePalettes(opts: {
   await fs.mkdir(path.dirname(bpPropTexAbs), { recursive: true });
   await fs.writeFile(bpPropTexAbs, buildBackpackEntityPng());
 
-  const pbProjTexAbs = path.join(
-    opts.rpOutDir,
-    "textures/entity/poke_ball_projectile.png"
-  );
-  await fs.mkdir(path.dirname(pbProjTexAbs), { recursive: true });
-  await fs.writeFile(pbProjTexAbs, buildPokeBallEntityPng());
-
-  // Entity geometries
   await writeJson(
     path.join(opts.rpOutDir, "models/entity/leather_backpack_prop.geo.json"),
     {
@@ -1112,34 +1305,8 @@ export async function compilePalettes(opts: {
     }
   );
 
-  await writeJson(
-    path.join(opts.rpOutDir, "models/entity/poke_ball_projectile.geo.json"),
-    {
-      format_version: "1.12.0",
-      "minecraft:geometry": [
-        {
-          description: {
-            identifier: `geometry.${NAMESPACE}.poke_ball_projectile`,
-            texture_width: 16,
-            texture_height: 16,
-            visible_bounds_width: 1.0,
-            visible_bounds_height: 1.0,
-            visible_bounds_offset: [0, 0.25, 0]
-          },
-          bones: [
-            {
-              name: "ball",
-              pivot: [0, 2, 0],
-              cubes: [{ origin: [-2, 0, -2], size: [4, 4, 4], uv: [0, 0] }]
-            }
-          ]
-        }
-      ]
-    }
-  );
-
   // Client entities & render controllers
-  for (const entitySlug of ["leather_backpack_prop", "poke_ball_projectile"]) {
+  for (const entitySlug of ["leather_backpack_prop", ...ballEntitySlugs]) {
     await writeJson(path.join(opts.rpOutDir, `entity/${entitySlug}.entity.json`), {
       format_version: "1.10.0",
       "minecraft:client_entity": {
@@ -1278,6 +1445,178 @@ export async function compilePalettes(opts: {
       }
     }
   });
+
+  const m2Recipes: Array<{
+    file: string;
+    pattern: string[];
+    key: Record<string, { item: string }>;
+    unlock: string;
+    result: string;
+    count: number;
+  }> = [
+    {
+      file: "great_ball",
+      pattern: [" L ", "IBI", " C "],
+      key: {
+        L: { item: "minecraft:lapis_lazuli" },
+        I: { item: "minecraft:iron_ingot" },
+        B: { item: `${NAMESPACE}:poke_ball` },
+        C: { item: "minecraft:copper_ingot" }
+      },
+      unlock: `${NAMESPACE}:poke_ball`,
+      result: `${NAMESPACE}:great_ball`,
+      count: 4
+    },
+    {
+      file: "ultra_ball",
+      pattern: [" G ", "DBD", " I "],
+      key: {
+        G: { item: "minecraft:gold_ingot" },
+        D: { item: "minecraft:diamond" },
+        B: { item: `${NAMESPACE}:great_ball` },
+        I: { item: "minecraft:iron_ingot" }
+      },
+      unlock: `${NAMESPACE}:great_ball`,
+      result: `${NAMESPACE}:ultra_ball`,
+      count: 2
+    },
+    {
+      file: "nest_ball",
+      pattern: [" M ", "IBI", " S "],
+      key: {
+        M: { item: "minecraft:green_dye" },
+        I: { item: "minecraft:iron_ingot" },
+        B: { item: `${NAMESPACE}:poke_ball` },
+        S: { item: "minecraft:wheat_seeds" }
+      },
+      unlock: `${NAMESPACE}:poke_ball`,
+      result: `${NAMESPACE}:nest_ball`,
+      count: 4
+    },
+    {
+      file: "dusk_ball",
+      pattern: [" C ", "EBE", " O "],
+      key: {
+        C: { item: "minecraft:coal" },
+        E: { item: "minecraft:ender_pearl" },
+        B: { item: `${NAMESPACE}:poke_ball` },
+        O: { item: "minecraft:obsidian" }
+      },
+      unlock: `${NAMESPACE}:poke_ball`,
+      result: `${NAMESPACE}:dusk_ball`,
+      count: 4
+    },
+    {
+      file: "pc_terminal",
+      pattern: ["III", "IGI", "IRI"],
+      key: {
+        I: { item: "minecraft:iron_ingot" },
+        G: { item: "minecraft:glass_pane" },
+        R: { item: "minecraft:redstone" }
+      },
+      unlock: "minecraft:redstone",
+      result: `${NAMESPACE}:pc_terminal`,
+      count: 1
+    },
+    {
+      file: "healing_machine",
+      pattern: ["IRI", "RGR", "III"],
+      key: {
+        I: { item: "minecraft:iron_ingot" },
+        R: { item: "minecraft:redstone" },
+        G: { item: "minecraft:golden_apple" }
+      },
+      unlock: "minecraft:golden_apple",
+      result: `${NAMESPACE}:healing_machine`,
+      count: 1
+    },
+    {
+      file: "fire_stone",
+      pattern: [" B ", "BQB", " B "],
+      key: {
+        B: { item: "minecraft:blaze_powder" },
+        Q: { item: "minecraft:quartz" }
+      },
+      unlock: "minecraft:blaze_powder",
+      result: `${NAMESPACE}:fire_stone`,
+      count: 1
+    },
+    {
+      file: "water_stone",
+      pattern: [" L ", "LQL", " L "],
+      key: {
+        L: { item: "minecraft:lapis_lazuli" },
+        Q: { item: "minecraft:prismarine_shard" }
+      },
+      unlock: "minecraft:lapis_lazuli",
+      result: `${NAMESPACE}:water_stone`,
+      count: 1
+    },
+    {
+      file: "thunder_stone",
+      pattern: [" G ", "GRG", " G "],
+      key: {
+        G: { item: "minecraft:gold_ingot" },
+        R: { item: "minecraft:redstone" }
+      },
+      unlock: "minecraft:gold_ingot",
+      result: `${NAMESPACE}:thunder_stone`,
+      count: 1
+    },
+    {
+      file: "leaf_stone",
+      pattern: [" V ", "VEV", " V "],
+      key: {
+        V: { item: "minecraft:vine" },
+        E: { item: "minecraft:emerald" }
+      },
+      unlock: "minecraft:emerald",
+      result: `${NAMESPACE}:leaf_stone`,
+      count: 1
+    },
+    {
+      file: "moon_stone",
+      pattern: [" A ", "ADA", " A "],
+      key: {
+        A: { item: "minecraft:amethyst_shard" },
+        D: { item: "minecraft:glowstone_dust" }
+      },
+      unlock: "minecraft:amethyst_shard",
+      result: `${NAMESPACE}:moon_stone`,
+      count: 1
+    },
+    {
+      file: "link_cable",
+      pattern: ["CRC", "I I", "CRC"],
+      key: {
+        C: { item: "minecraft:copper_ingot" },
+        R: { item: "minecraft:redstone" },
+        I: { item: "minecraft:iron_ingot" }
+      },
+      unlock: "minecraft:redstone",
+      result: `${NAMESPACE}:link_cable`,
+      count: 1
+    }
+  ];
+
+  for (const r of m2Recipes) {
+    await writeJson(path.join(opts.bpOutDir, `recipes/${r.file}.json`), {
+      format_version: "1.20.10",
+      "minecraft:recipe_shaped": {
+        description: {
+          identifier: `${NAMESPACE}:recipe_${r.file}`
+        },
+        tags: ["crafting_table"],
+        pattern: r.pattern,
+        key: r.key,
+        unlock: [{ item: r.unlock }],
+        result: {
+          item: r.result,
+          count: r.count
+        }
+      }
+    });
+  }
 
   // 6. Write en_US.lang
   await writeText(
