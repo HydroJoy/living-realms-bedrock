@@ -1,0 +1,6 @@
+node_modules/
+dist/
+packs/behavior_pack/generated/
+packs/resource_pack/generated/
+.DS_Store
+*.tsbuildinfo

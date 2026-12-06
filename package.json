@@ -1,0 +1,29 @@
+{
+  "name": "living-realms-bedrock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p tools/pipeline/tsconfig.json --noEmit && tsc -p packages/bedrock-runtime/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build": "tsx tools/pipeline/src/cli.ts build && esbuild packages/bedrock-runtime/src/main.ts --bundle --format=esm --target=es2022 --external:@minecraft/server --external:@minecraft/server-ui --outfile=dist/living_realms_bp/scripts/main.js",
+    "validate": "tsx tools/pipeline/src/cli.ts validate",
+    "package": "tsx tools/pipeline/src/cli.ts package"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.10.0",
+    "@minecraft/server-ui": "2.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pngjs": "^6.0.5",
+    "esbuild": "^0.24.0",
+    "jszip": "^3.10.1",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
