@@ -1,0 +1,7 @@
+{
+  "name": "@living-realms/pipeline",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/cli.ts",
+  "types": "./src/cli.ts"
+}

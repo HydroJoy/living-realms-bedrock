@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bulbasaur",
+    "dex": 1,
+    "generation": 1,
+    "biomes": ["forest", "livingrealms:autumn_maple_grove"],
+    "starter": true,
+    "weight": 8
+  },
+  {
+    "id": "charmander",
+    "dex": 4,
+    "generation": 1,
+    "biomes": ["hills", "savanna", "livingrealms:autumn_maple_grove"],
+    "starter": true,
+    "weight": 8
+  },
+  {
+    "id": "squirtle",
+    "dex": 7,
+    "generation": 1,
+    "biomes": ["river", "beach"],
+    "starter": true,
+    "weight": 8
+  },
+  {
+    "id": "pikachu",
+    "dex": 25,
+    "generation": 1,
+    "biomes": ["forest", "livingrealms:autumn_maple_grove"],
+    "starter": true,
+    "weight": 10
+  },
+  {
+    "id": "eevee",
+    "dex": 133,
+    "generation": 1,
+    "biomes": ["plains", "livingrealms:autumn_maple_grove"],
+    "starter": true,
+    "weight": 10
+  },
+  {
+    "id": "wooloo",
+    "dex": 831,
+    "generation": 8,
+    "biomes": ["plains", "livingrealms:autumn_maple_grove"],
+    "starter": false,
+    "weight": 18
+  }
+]

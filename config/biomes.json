@@ -1,0 +1,47 @@
+{
+  "biomes": [
+    {
+      "id": "livingrealms:autumn_maple_grove",
+      "slug": "autumn_maple_grove",
+      "displayName": "Autumn Maple Grove",
+      "dimension": "minecraft:overworld",
+      "replaces": ["forest", "plains"],
+      "replaceAmount": 0.35,
+      "noiseFrequencyScale": 0.05,
+      "climate": {
+        "temperature": 0.65,
+        "downfall": 0.55,
+        "snowAccumulation": [0.0, 0.0]
+      },
+      "surface": {
+        "seaFloorDepth": 7,
+        "seaFloorMaterial": "minecraft:gravel",
+        "foundationMaterial": "minecraft:stone",
+        "midMaterial": "minecraft:dirt",
+        "topMaterial": "minecraft:grass_block",
+        "seaMaterial": "minecraft:water"
+      },
+      "tags": [
+        "livingrealms:autumn_maple_grove",
+        "overworld",
+        "overworld_generation"
+      ],
+      "colors": {
+        "fog": "#E09B5A",
+        "sky": "#E8B074",
+        "water": "#3F7A7A",
+        "waterOpacity": 0.65,
+        "grassTint": "#C87D32",
+        "foliageTint": "#D96426"
+      },
+      "mapleTreeFeature": {
+        "trunkBlock": "livingrealms:maple_log",
+        "canopyBlock": "livingrealms:maple_leaves",
+        "trunkBaseHeight": 4,
+        "trunkIntervals": [1, 2],
+        "canopyHeight": 3,
+        "scatterIterations": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "namespace": "livingrealms",
+  "themes": {
+    "maple": {
+      "displayName": "Maple Wood",
+      "description": "Warm autumn maple timber and foliage"
+    },
+    "tudor": {
+      "displayName": "Tudor Starter",
+      "description": "Half-timbered plaster, oak-stained beams, slate roofing, and warm lanterns"
+    },
+    "utility": {
+      "displayName": "Architect Utility",
+      "description": "Crafting and theme selection stations"
+    }
+  },
+  "blocks": [
+    {
+      "id": "livingrealms:maple_log",
+      "slug": "maple_log",
+      "displayName": "Maple Log",
+      "theme": "maple",
+      "category": "nature",
+      "destructSeconds": 2.0,
+      "explosionResistance": 2.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#6B4226",
+      "rotatable": false,
+      "textureStyle": "bark",
+      "palette": {
+        "primary": "#6B4226",
+        "secondary": "#4E2E1A",
+        "accent": "#8C5A37"
+      }
+    },
+    {
+      "id": "livingrealms:maple_leaves",
+      "slug": "maple_leaves",
+      "displayName": "Maple Leaves",
+      "theme": "maple",
+      "category": "nature",
+      "destructSeconds": 0.2,
+      "explosionResistance": 0.2,
+      "lightEmission": 0,
+      "lightDampening": 1,
+      "sound": "grass",
+      "renderMethod": "alpha_test",
+      "mapColor": "#D96426",
+      "rotatable": false,
+      "textureStyle": "foliage",
+      "palette": {
+        "primary": "#D96426",
+        "secondary": "#B34315",
+        "accent": "#F29433"
+      }
+    },
+    {
+      "id": "livingrealms:maple_planks",
+      "slug": "maple_planks",
+      "displayName": "Maple Planks",
+      "theme": "maple",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#B86D3B",
+      "rotatable": false,
+      "textureStyle": "planks",
+      "palette": {
+        "primary": "#B86D3B",
+        "secondary": "#945227",
+        "accent": "#D48853"
+      }
+    },
+    {
+      "id": "livingrealms:tudor_plaster",
+      "slug": "tudor_plaster",
+      "displayName": "Tudor Plaster",
+      "theme": "tudor",
+      "category": "construction",
+      "destructSeconds": 1.5,
+      "explosionResistance": 4.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#EAE0CC",
+      "rotatable": false,
+      "textureStyle": "plaster",
+      "palette": {
+        "primary": "#EAE0CC",
+        "secondary": "#D4C6AE",
+        "accent": "#F7F0E2"
+      }
+    },
+    {
+      "id": "livingrealms:tudor_beam",
+      "slug": "tudor_beam",
+      "displayName": "Tudor Timber Beam",
+      "theme": "tudor",
+      "category": "construction",
+      "destructSeconds": 2.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#4A3222",
+      "rotatable": false,
+      "textureStyle": "beam",
+      "palette": {
+        "primary": "#4A3222",
+        "secondary": "#332116",
+        "accent": "#EAE0CC"
+      }
+    },
+    {
+      "id": "livingrealms:tudor_slate_roof",
+      "slug": "tudor_slate_roof",
+      "displayName": "Tudor Slate Roof",
+      "theme": "tudor",
+      "category": "construction",
+      "destructSeconds": 2.2,
+      "explosionResistance": 6.0,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "stone",
+      "renderMethod": "opaque",
+      "mapColor": "#46505C",
+      "rotatable": false,
+      "textureStyle": "shingles",
+      "palette": {
+        "primary": "#46505C",
+        "secondary": "#313842",
+        "accent": "#616D7D"
+      }
+    },
+    {
+      "id": "livingrealms:tudor_lantern",
+      "slug": "tudor_lantern",
+      "displayName": "Tudor Lantern",
+      "theme": "tudor",
+      "category": "construction",
+      "destructSeconds": 1.0,
+      "explosionResistance": 3.0,
+      "lightEmission": 15,
+      "lightDampening": 0,
+      "sound": "glass",
+      "renderMethod": "opaque",
+      "mapColor": "#F5B841",
+      "rotatable": false,
+      "textureStyle": "lantern",
+      "palette": {
+        "primary": "#2C3036",
+        "secondary": "#F5B841",
+        "accent": "#FFE599"
+      }
+    },
+    {
+      "id": "livingrealms:architect_workbench",
+      "slug": "architect_workbench",
+      "displayName": "Architect Workbench",
+      "theme": "utility",
+      "category": "items",
+      "destructSeconds": 2.5,
+      "explosionResistance": 3.5,
+      "lightEmission": 0,
+      "lightDampening": 15,
+      "sound": "wood",
+      "renderMethod": "opaque",
+      "mapColor": "#8C5835",
+      "rotatable": true,
+      "textureStyle": "workbench",
+      "palette": {
+        "primary": "#8C5835",
+        "secondary": "#593720",
+        "accent": "#E8D7B4"
+      }
+    }
+  ]
+}
