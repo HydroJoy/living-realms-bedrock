@@ -205,6 +205,19 @@ describe("bakeVillagerSkins", () => {
     expect(bpTraveler["minecraft:entity"].description.is_experimental).toBe(false);
     expect(bpTraveler["minecraft:entity"].components["minecraft:mark_variant"].value).toBe(0);
 
+    const geoRaw = await fs.readFile(
+      path.join(rpOutDir, "models/entity/npc_humanoid.geo.json"),
+      "utf8"
+    );
+    expect(geoRaw).not.toContain("lead_hold");
+    const geoJson = JSON.parse(geoRaw) as {
+      "minecraft:geometry": Array<{ description: { identifier: string } }>;
+    };
+    expect(geoJson["minecraft:geometry"].map((g) => g.description.identifier)).toEqual([
+      "geometry.livingrealms.humanoid_wide",
+      "geometry.livingrealms.humanoid_slim"
+    ]);
+
     // Verify RP client entities & render controllers cross-references
     const entitySpecs = [
       {
@@ -212,21 +225,27 @@ describe("bakeVillagerSkins", () => {
         rcFile: "render_controllers/npc_villager.render_controllers.json",
         identifier: "livingrealms:npc_villager",
         expectedTextureCount: 8,
-        expectedGeometries: ["geometry.humanoid.custom", "geometry.humanoid.customSlim"]
+        expectedGeometries: [
+          "geometry.livingrealms.humanoid_wide",
+          "geometry.livingrealms.humanoid_slim"
+        ]
       },
       {
         entityFile: "entity/npc_nurse_joy.entity.json",
         rcFile: "render_controllers/npc_nurse_joy.render_controllers.json",
         identifier: "livingrealms:npc_nurse_joy",
         expectedTextureCount: 1,
-        expectedGeometries: ["geometry.humanoid.customSlim"]
+        expectedGeometries: ["geometry.livingrealms.humanoid_slim"]
       },
       {
         entityFile: "entity/npc_traveler.entity.json",
         rcFile: "render_controllers/npc_traveler.render_controllers.json",
         identifier: "livingrealms:npc_traveler",
         expectedTextureCount: 1,
-        expectedGeometries: ["geometry.humanoid.custom", "geometry.humanoid.customSlim"]
+        expectedGeometries: [
+          "geometry.livingrealms.humanoid_wide",
+          "geometry.livingrealms.humanoid_slim"
+        ]
       }
     ];
 

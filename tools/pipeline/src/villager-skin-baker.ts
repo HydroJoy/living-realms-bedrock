@@ -876,6 +876,86 @@ function buildBpSingleNpcEntity(opts: {
   };
 }
 
+function buildHumanoidGeometryModel(identifier: string, slimArms: boolean): Record<string, unknown> {
+  const armWidth = slimArms ? 3 : 4;
+  const rightArmOriginX = slimArms ? -7 : -8;
+  return {
+    description: {
+      identifier,
+      texture_width: 64,
+      texture_height: 64,
+      visible_bounds_width: 2,
+      visible_bounds_height: 2.5,
+      visible_bounds_offset: [0, 1, 0]
+    },
+    bones: [
+      { name: "root", pivot: [0, 0, 0] },
+      { name: "waist", parent: "root", pivot: [0, 12, 0] },
+      {
+        name: "body",
+        parent: "waist",
+        pivot: [0, 24, 0],
+        cubes: [
+          { origin: [-4, 12, -2], size: [8, 12, 4], uv: [16, 16] },
+          { origin: [-4, 12, -2], size: [8, 12, 4], uv: [16, 32], inflate: 0.25 }
+        ]
+      },
+      {
+        name: "head",
+        parent: "body",
+        pivot: [0, 24, 0],
+        cubes: [
+          { origin: [-4, 24, -4], size: [8, 8, 8], uv: [0, 0] }
+        ]
+      },
+      {
+        name: "hat",
+        parent: "head",
+        pivot: [0, 24, 0],
+        cubes: [
+          { origin: [-4, 24, -4], size: [8, 8, 8], uv: [32, 0], inflate: 0.5 }
+        ]
+      },
+      {
+        name: "rightArm",
+        parent: "body",
+        pivot: [-5, 22, 0],
+        cubes: [
+          { origin: [rightArmOriginX, 12, -2], size: [armWidth, 12, 4], uv: [40, 16] },
+          { origin: [rightArmOriginX, 12, -2], size: [armWidth, 12, 4], uv: [40, 32], inflate: 0.25 }
+        ]
+      },
+      {
+        name: "leftArm",
+        parent: "body",
+        pivot: [5, 22, 0],
+        cubes: [
+          { origin: [4, 12, -2], size: [armWidth, 12, 4], uv: [32, 48] },
+          { origin: [4, 12, -2], size: [armWidth, 12, 4], uv: [48, 48], inflate: 0.25 }
+        ]
+      },
+      {
+        name: "rightLeg",
+        parent: "root",
+        pivot: [-1.9, 12, 0],
+        cubes: [
+          { origin: [-3.9, 0, -2], size: [4, 12, 4], uv: [0, 16] },
+          { origin: [-3.9, 0, -2], size: [4, 12, 4], uv: [0, 32], inflate: 0.25 }
+        ]
+      },
+      {
+        name: "leftLeg",
+        parent: "root",
+        pivot: [1.9, 12, 0],
+        cubes: [
+          { origin: [-0.1, 0, -2], size: [4, 12, 4], uv: [16, 48] },
+          { origin: [-0.1, 0, -2], size: [4, 12, 4], uv: [0, 48], inflate: 0.25 }
+        ]
+      }
+    ]
+  };
+}
+
 function buildRpClientEntity(opts: {
   identifier: string;
   textures: Record<string, string>;
@@ -980,6 +1060,15 @@ export async function bakeVillagerSkins(opts: {
     villagerEntries.push(entry);
   }
 
+  // Emit custom dual-arm humanoid geometry without conflicting vanilla lead_hold locators
+  await writeJson(path.join(opts.rpOutDir, "models", "entity", "npc_humanoid.geo.json"), {
+    format_version: "1.12.0",
+    "minecraft:geometry": [
+      buildHumanoidGeometryModel("geometry.livingrealms.humanoid_wide", false),
+      buildHumanoidGeometryModel("geometry.livingrealms.humanoid_slim", true)
+    ]
+  });
+
   // Emit BP & RP files for Nurse Joy
   await writeJson(
     path.join(opts.bpOutDir, "entities", "npc_nurse_joy.json"),
@@ -995,7 +1084,7 @@ export async function bakeVillagerSkins(opts: {
     buildRpClientEntity({
       identifier: "livingrealms:npc_nurse_joy",
       textures: { default: nurseEntry.texturePath },
-      geometry: { slim: "geometry.humanoid.customSlim" },
+      geometry: { slim: "geometry.livingrealms.humanoid_slim" },
       renderControllerId: "controller.render.livingrealms.npc_nurse_joy",
       alphaBlend: nurseEntry.alphaBlend,
       spawnEgg: { base_color: "#F7F9FC", overlay_color: "#E94E89" }
@@ -1035,8 +1124,8 @@ export async function bakeVillagerSkins(opts: {
       identifier: "livingrealms:npc_traveler",
       textures: { safari_scout: safariScoutEntry.texturePath },
       geometry: {
-        wide: "geometry.humanoid.custom",
-        slim: "geometry.humanoid.customSlim"
+        wide: "geometry.livingrealms.humanoid_wide",
+        slim: "geometry.livingrealms.humanoid_slim"
       },
       renderControllerId: "controller.render.livingrealms.npc_traveler",
       alphaBlend: safariScoutEntry.alphaBlend,
@@ -1089,8 +1178,8 @@ export async function bakeVillagerSkins(opts: {
         identifier: "livingrealms:npc_villager",
         textures: villagerTextures,
         geometry: {
-          wide: "geometry.humanoid.custom",
-          slim: "geometry.humanoid.customSlim"
+          wide: "geometry.livingrealms.humanoid_wide",
+          slim: "geometry.livingrealms.humanoid_slim"
         },
         renderControllerId: "controller.render.livingrealms.npc_villager",
         alphaBlend: villagerEntries.some((v) => v.alphaBlend),

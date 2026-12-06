@@ -1,3 +1,4 @@
+import { world } from "@minecraft/server";
 import {
   ArchitectWorkbenchService,
   BackpackStore,
@@ -21,27 +22,36 @@ import { registerFtbRuntime } from "./adapters/ftb-runtime.js";
 import { registerArchitectRuntime } from "./adapters/architect-runtime.js";
 import { registerVillagerRuntime } from "./adapters/villager-runtime.js";
 
-const bus = new EventBus();
-const store = new ChunkedPropertyStore(createWorldPropertyBackend());
+let initialized = false;
 
-const teamStore = new TeamStore(store);
-const claimService = new ChunkClaimService(store, bus, teamStore);
-const questEngine = new QuestEngine(
-  store,
-  bus,
-  teamStore,
-  questsConfig.quests as QuestDef[]
-);
-const teleportService = new TeleportService(store);
+world.afterEvents.worldLoad.subscribe(() => {
+  if (initialized) {
+    return;
+  }
+  initialized = true;
 
-const partyStore = new PartyStore(store, bus);
-const battleEngine = new PokemonBattleEngine(bus);
-const backpackStore = new BackpackStore(store, bus);
-const architectService = new ArchitectWorkbenchService(store, bus, teamStore);
-const villagerService = new VillagerService(store, bus, travelersConfig.mysteryEggPools);
+  const bus = new EventBus();
+  const store = new ChunkedPropertyStore(createWorldPropertyBackend());
 
-registerPokemonRuntime({ partyStore, battleEngine });
-registerBackpackRuntime({ backpackStore });
-registerFtbRuntime({ teamStore, claimService, questEngine, teleportService });
-registerArchitectRuntime({ architectService, bus });
-registerVillagerRuntime({ villagerService, partyStore, architectService });
+  const teamStore = new TeamStore(store);
+  const claimService = new ChunkClaimService(store, bus, teamStore);
+  const questEngine = new QuestEngine(
+    store,
+    bus,
+    teamStore,
+    questsConfig.quests as QuestDef[]
+  );
+  const teleportService = new TeleportService(store);
+
+  const partyStore = new PartyStore(store, bus);
+  const battleEngine = new PokemonBattleEngine(bus);
+  const backpackStore = new BackpackStore(store, bus);
+  const architectService = new ArchitectWorkbenchService(store, bus, teamStore);
+  const villagerService = new VillagerService(store, bus, travelersConfig.mysteryEggPools);
+
+  registerPokemonRuntime({ partyStore, battleEngine });
+  registerBackpackRuntime({ backpackStore });
+  registerFtbRuntime({ teamStore, claimService, questEngine, teleportService });
+  registerArchitectRuntime({ architectService, bus });
+  registerVillagerRuntime({ villagerService, partyStore, architectService });
+});

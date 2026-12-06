@@ -336,6 +336,18 @@ export function registerPokemonRuntime(deps: {
     }
   }
 
+  // If singleplayer host already spawned before worldLoad fired, still offer Starter Picker
+  system.runTimeout(() => {
+    for (const player of world.getAllPlayers()) {
+      if (
+        !world.getDynamicProperty(`${STARTER_FLAG_PREFIX}${player.id}`) &&
+        partyStore.getParty(player.id).length === 0
+      ) {
+        void openStarterPicker(player);
+      }
+    }
+  }, 20);
+
   world.afterEvents.playerSpawn.subscribe((ev) => {
     if (!ev.initialSpawn) {
       return;
