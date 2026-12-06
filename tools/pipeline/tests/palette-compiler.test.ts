@@ -541,6 +541,15 @@ describe("palette-compiler", () => {
       expect(furnGeo["minecraft:geometry"][0].description.identifier).toBe(
         `geometry.livingrealms.${furnitureSlug}`
       );
+      for (const cube of furnGeo["minecraft:geometry"][0].bones[0].cubes as Array<{
+        uv: Record<string, { uv: [number, number]; uv_size: [number, number] }>;
+      }>) {
+        for (const face of ["north", "south", "east", "west", "up", "down"]) {
+          expect(cube.uv[face]).toBeDefined();
+          expect(cube.uv[face]!.uv[0] + cube.uv[face]!.uv_size[0]).toBeLessThanOrEqual(16);
+          expect(cube.uv[face]!.uv[1] + cube.uv[face]!.uv_size[1]).toBeLessThanOrEqual(16);
+        }
+      }
     }
 
     const fogJson = JSON.parse(

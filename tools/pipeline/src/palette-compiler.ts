@@ -1366,36 +1366,42 @@ export async function compilePalettes(opts: {
     };
 
     if (isFurniture) {
+      const perFaceUv = {
+        north: { uv: [0, 0], uv_size: [16, 16] },
+        south: { uv: [0, 0], uv_size: [16, 16] },
+        east: { uv: [0, 0], uv_size: [16, 16] },
+        west: { uv: [0, 0], uv_size: [16, 16] },
+        up: { uv: [0, 0], uv_size: [16, 16] },
+        down: { uv: [0, 0], uv_size: [16, 16] }
+      };
+      const makeCube = (
+        origin: [number, number, number],
+        size: [number, number, number]
+      ) => ({ origin, size, uv: perFaceUv });
       const furnitureGeoCubes =
         block.slug === "pokeball_display_case"
-          ? [
-              { origin: [-7, 0, -7], size: [14, 4, 14], uv: [0, 0] },
-              { origin: [-6, 4, -6], size: [12, 10, 12], uv: [0, 0] }
-            ]
+          ? [makeCube([-7, 0, -7], [14, 4, 14]), makeCube([-6, 4, -6], [12, 10, 12])]
           : block.slug === "trainer_plush_shelf"
             ? [
-                { origin: [-8, 0, -4], size: [16, 14, 12], uv: [0, 0] },
-                { origin: [-5, 14, -2], size: [4, 2, 4], uv: [0, 0] },
-                { origin: [1, 14, -2], size: [4, 2, 4], uv: [0, 0] }
+                makeCube([-8, 0, -4], [16, 14, 12]),
+                makeCube([-5, 14, -2], [4, 2, 4]),
+                makeCube([1, 14, -2], [4, 2, 4])
               ]
             : block.slug === "cozy_lantern_table"
               ? [
-                  { origin: [-7, 9, -7], size: [14, 3, 14], uv: [0, 0] },
-                  { origin: [-6, 0, -6], size: [2, 9, 2], uv: [0, 0] },
-                  { origin: [4, 0, -6], size: [2, 9, 2], uv: [0, 0] },
-                  { origin: [-6, 0, 4], size: [2, 9, 2], uv: [0, 0] },
-                  { origin: [4, 0, 4], size: [2, 9, 2], uv: [0, 0] },
-                  { origin: [-2, 12, -2], size: [4, 4, 4], uv: [0, 0] }
+                  makeCube([-7, 9, -7], [14, 3, 14]),
+                  makeCube([-6, 0, -6], [2, 9, 2]),
+                  makeCube([4, 0, -6], [2, 9, 2]),
+                  makeCube([-6, 0, 4], [2, 9, 2]),
+                  makeCube([4, 0, 4], [2, 9, 2]),
+                  makeCube([-2, 12, -2], [4, 4, 4])
                 ]
               : block.slug === "camp_hearth"
-                ? [
-                    { origin: [-7, 0, -7], size: [14, 3, 14], uv: [0, 0] },
-                    { origin: [-4, 3, -4], size: [8, 7, 8], uv: [0, 0] }
-                  ]
+                ? [makeCube([-7, 0, -7], [14, 3, 14]), makeCube([-4, 3, -4], [8, 7, 8])]
                 : [
-                    { origin: [-6, 0, -6], size: [12, 4, 12], uv: [0, 0] },
-                    { origin: [-3, 4, -3], size: [6, 8, 6], uv: [0, 0] },
-                    { origin: [-5, 12, -5], size: [10, 3, 10], uv: [0, 0] }
+                    makeCube([-6, 0, -6], [12, 4, 12]),
+                    makeCube([-3, 4, -3], [6, 8, 6]),
+                    makeCube([-5, 12, -5], [10, 3, 10])
                   ];
       await writeJson(path.join(opts.rpOutDir, `models/blocks/${block.slug}.geo.json`), {
         format_version: "1.12.0",

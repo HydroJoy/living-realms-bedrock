@@ -4,27 +4,27 @@
     "name": "Living Realms Behavior Pack",
     "description": "Living Realms unified Bedrock survival suite (Pokemon, Biomes, Backpacks, FTB Co-op, Architecture, Living Villagers).",
     "uuid": "7b4c2d10-8e9a-4f12-9b34-102030405001",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 21, 110]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "7b4c2d10-8e9a-4f12-9b34-102030405002",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "7b4c2d10-8e9a-4f12-9b34-102030405003",
-      "version": [1, 0, 0],
+      "version": [1, 0, 1],
       "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
     {
       "uuid": "7b4c2d10-8e9a-4f12-9b34-102030405101",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     },
     {
       "module_name": "@minecraft/server",

@@ -4,14 +4,14 @@
     "name": "Living Realms Resource Pack",
     "description": "Living Realms models, textures, cries, biomes, and humanoid skins.",
     "uuid": "7b4c2d10-8e9a-4f12-9b34-102030405101",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 21, 110]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "7b4c2d10-8e9a-4f12-9b34-102030405102",
-      "version": [1, 0, 0]
+      "version": [1, 0, 1]
     }
   ]
 }
