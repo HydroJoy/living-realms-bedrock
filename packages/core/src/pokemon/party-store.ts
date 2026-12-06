@@ -20,7 +20,15 @@ export interface PokemonInstance {
   spe: number;
   status?: StatusCondition;
   shiny: boolean;
+  friendship?: number;
   moves: Array<{ moveId: string; pp: number; maxPp: number }>;
+}
+
+export function addFriendship(mon: PokemonInstance, delta: number): number {
+  const cur = typeof mon.friendship === "number" && Number.isFinite(mon.friendship) ? mon.friendship : 50;
+  const next = Math.max(0, Math.min(255, Math.round(cur + delta)));
+  mon.friendship = next;
+  return next;
 }
 
 const MAX_PARTY_SIZE = 6;
@@ -107,6 +115,7 @@ export function createPokemonInstance(
     spd: stats.spd,
     spe: stats.spe,
     shiny: opts?.shiny ?? false,
+    friendship: 50,
     moves: selectedMoves
   };
 }
@@ -233,5 +242,97 @@ export class PartyStore {
         this.store.writeJson(pcBoxKey(playerId, boxIndex), stored);
       }
     }
+  }
+
+  depositToPc(
+    playerId: string,
+    partyIndex: number,
+    boxIndex: number
+  ): { ok: boolean; slotIndex?: number; error?: string } {
+    const party = this.getParty(playerId);
+    if (party.length <= 1) {
+      return { ok: false, error: "Cannot deposit your last party Pokemon." };
+    }
+    if (!Number.isInteger(partyIndex) || partyIndex < 0 || partyIndex >= party.length) {
+      return { ok: false, error: "Invalid party slot." };
+    }
+    const box = this.getPcBox(playerId, boxIndex);
+    const slotIndex = box.findIndex((s) => s === null);
+    if (slotIndex === -1) {
+      return { ok: false, error: `PC Box ${boxIndex + 1} is full.` };
+    }
+    const [mon] = party.splice(partyIndex, 1);
+    box[slotIndex] = mon;
+    this.setParty(playerId, party);
+    this.store.writeJson(pcBoxKey(playerId, boxIndex), box);
+    return { ok: true, slotIndex };
+  }
+
+  withdrawFromPc(
+    playerId: string,
+    boxIndex: number,
+    slotIndex: number
+  ): { ok: boolean; error?: string } {
+    const party = this.getParty(playerId);
+    if (party.length >= MAX_PARTY_SIZE) {
+      return { ok: false, error: "Your party is already full (6/6)." };
+    }
+    const box = this.getPcBox(playerId, boxIndex);
+    if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= box.length) {
+      return { ok: false, error: "Invalid PC slot." };
+    }
+    const mon = box[slotIndex];
+    if (!mon) {
+      return { ok: false, error: "Selected PC slot is empty." };
+    }
+    box[slotIndex] = null;
+    party.push(mon);
+    this.store.writeJson(pcBoxKey(playerId, boxIndex), box);
+    this.setParty(playerId, party);
+    return { ok: true };
+  }
+
+  swapPartyAndPc(
+    playerId: string,
+    partyIndex: number,
+    boxIndex: number,
+    slotIndex: number
+  ): { ok: boolean; error?: string } {
+    const party = this.getParty(playerId);
+    if (!Number.isInteger(partyIndex) || partyIndex < 0 || partyIndex >= party.length) {
+      return { ok: false, error: "Invalid party slot." };
+    }
+    const box = this.getPcBox(playerId, boxIndex);
+    if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= box.length) {
+      return { ok: false, error: "Invalid PC slot." };
+    }
+    const pcMon = box[slotIndex];
+    if (!pcMon) {
+      return { ok: false, error: "Selected PC slot is empty." };
+    }
+    const partyMon = party[partyIndex];
+    party[partyIndex] = pcMon;
+    box[slotIndex] = partyMon;
+    this.setParty(playerId, party);
+    this.store.writeJson(pcBoxKey(playerId, boxIndex), box);
+    return { ok: true };
+  }
+
+  releaseFromPc(
+    playerId: string,
+    boxIndex: number,
+    slotIndex: number
+  ): { ok: boolean; released?: PokemonInstance; error?: string } {
+    const box = this.getPcBox(playerId, boxIndex);
+    if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= box.length) {
+      return { ok: false, error: "Invalid PC slot." };
+    }
+    const mon = box[slotIndex];
+    if (!mon) {
+      return { ok: false, error: "Selected PC slot is empty." };
+    }
+    box[slotIndex] = null;
+    this.store.writeJson(pcBoxKey(playerId, boxIndex), box);
+    return { ok: true, released: mon };
   }
 }

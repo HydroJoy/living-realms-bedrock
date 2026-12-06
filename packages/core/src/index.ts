@@ -12,8 +12,15 @@ export { MOVES, type MoveDef } from "./pokemon/moves.generated.js";
 export { SPECIES, SPECIES_BY_ID, type SpeciesDef } from "./pokemon/species.generated.js";
 export { POKEMON_TYPES, getTypeMultiplier } from "./pokemon/type-chart.js";
 export { calculateCatchChance, rollCatch } from "./pokemon/catch-calculator.js";
+export { getBallCatchMultiplier, type BallCatchContext } from "./pokemon/ball-multipliers.js";
+export {
+  evolvePokemon,
+  findItemEvolution,
+  findLevelEvolution
+} from "./pokemon/evolution-service.js";
 export {
   PartyStore,
+  addFriendship,
   computeStatsForLevel,
   createPokemonInstance,
   type PokemonInstance,
@@ -25,6 +32,12 @@ export {
   type BattleSession,
   type TurnResult
 } from "./pokemon/battle-engine.js";
+export {
+  PvpBattleEngine,
+  type PvpAction,
+  type PvpChallenge,
+  type PvpMatch
+} from "./pokemon/pvp-battle-engine.js";
 
 export { isBlockedNbtItem } from "./backpack/nbt-blocklist.js";
 export {
