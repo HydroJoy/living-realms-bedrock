@@ -277,6 +277,40 @@ function replaceBalancedCall(input: string, callStartPattern: RegExp, replacemen
   return out;
 }
 
+function balanceParentheses(expr: string): string {
+  let out = "";
+  let depth = 0;
+  let inSingleQuote = false;
+  for (let i = 0; i < expr.length; i++) {
+    const ch = expr[i];
+    if (ch === "'" && expr[i - 1] !== "\\") {
+      inSingleQuote = !inSingleQuote;
+      out += ch;
+      continue;
+    }
+    if (!inSingleQuote) {
+      if (ch === "(") {
+        depth += 1;
+        out += ch;
+        continue;
+      }
+      if (ch === ")") {
+        if (depth === 0) {
+          continue;
+        }
+        depth -= 1;
+        out += ch;
+        continue;
+      }
+    }
+    out += ch;
+  }
+  if (depth > 0) {
+    out += ")".repeat(depth);
+  }
+  return out;
+}
+
 export function sanitizeCobblemonMolang(expr: string): string {
   let s = expr;
 
@@ -313,6 +347,9 @@ export function sanitizeCobblemonMolang(expr: string): string {
   // Replace non-finite JS/Cobblemon artifacts (NaN / Infinity) with 0
   s = s.replace(/\b(?:NaN|Infinity)\b/gi, "0");
 
+  // Fix double-decimal typos (e.g. -0.0.5 -> -0.05)
+  s = s.replace(/\b(\d+\.\d+)\.(\d+)\b/g, "$1$2");
+
   // Strip unary '+' operators unsupported in Bedrock Molang (leading or after operators/delimiters)
   for (let pass = 0; pass < 4; pass++) {
     const next = s
@@ -328,7 +365,7 @@ export function sanitizeCobblemonMolang(expr: string): string {
   if (s === "" || s === ";") {
     return "0";
   }
-  return s;
+  return balanceParentheses(s);
 }
 
 function normalizeSoundEffectEntry(effectObj: unknown, speciesId: string): unknown {
@@ -362,6 +399,9 @@ function sanitizeJsonStrings(node: unknown, speciesId: string): unknown {
       if (k === "sound_effects" && v !== null && typeof v === "object" && !Array.isArray(v)) {
         const normalizedEffects: Record<string, unknown> = {};
         for (const [ts, effectVal] of Object.entries(v as Record<string, unknown>)) {
+          if (!/^\d+(?:\.\d+)?$/.test(ts)) {
+            continue;
+          }
           if (Array.isArray(effectVal)) {
             normalizedEffects[ts] = effectVal.map((entry) =>
               normalizeSoundEffectEntry(entry, speciesId)
@@ -1679,6 +1719,22 @@ export async function importCobblemonRoster(opts: {
       throw new Error(`Invalid geometry format in ${geoJarPath}`);
     }
     geomArr[0].description.identifier = `geometry.livingrealms.${id}`;
+    for (const geo of geomArr) {
+      const seenLocators = new Set<string>();
+      for (const bone of (geo.bones ?? []) as Array<{ locators?: Record<string, unknown> }>) {
+        if (!bone?.locators || typeof bone.locators !== "object") continue;
+        for (const locName of Object.keys(bone.locators)) {
+          if (seenLocators.has(locName)) {
+            delete bone.locators[locName];
+          } else {
+            seenLocators.add(locName);
+          }
+        }
+        if (Object.keys(bone.locators).length === 0) {
+          delete bone.locators;
+        }
+      }
+    }
     const boneCount = Array.isArray(geomArr[0].bones) ? geomArr[0].bones.length : 0;
     if (boneCount > maxBoneCount) {
       maxBoneCount = boneCount;

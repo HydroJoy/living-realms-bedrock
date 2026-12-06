@@ -82,6 +82,27 @@ function collectStrings(value: unknown, out: string[]): void {
   }
 }
 
+function hasBalancedParentheses(expr: string): boolean {
+  let depth = 0;
+  let inSingleQuote = false;
+  for (let i = 0; i < expr.length; i++) {
+    const ch = expr[i];
+    if (ch === "'" && expr[i - 1] !== "\\") {
+      inSingleQuote = !inSingleQuote;
+      continue;
+    }
+    if (!inSingleQuote) {
+      if (ch === "(") {
+        depth += 1;
+      } else if (ch === ")") {
+        depth -= 1;
+        if (depth < 0) return false;
+      }
+    }
+  }
+  return depth === 0;
+}
+
 function computeBlockPermutations(blockJson: Record<string, unknown>): number {
   const blockDef = blockJson["minecraft:block"] as Record<string, unknown> | undefined;
   if (!blockDef) {
@@ -267,7 +288,9 @@ export async function validatePacks(opts: {
       }
     }
     if (rel.startsWith("models/") && rel.endsWith(".geo.json")) {
-      const geos = json["minecraft:geometry"] as Array<{ bones?: unknown[] }> | undefined;
+      const geos = json["minecraft:geometry"] as
+        | Array<{ bones?: Array<{ locators?: Record<string, unknown> }> }>
+        | undefined;
       if (Array.isArray(geos)) {
         for (const geo of geos) {
           const boneCount = Array.isArray(geo.bones) ? geo.bones.length : 0;
@@ -276,6 +299,17 @@ export async function validatePacks(opts: {
           }
           if (boneCount > 128) {
             warnings.push(`High bone count (${boneCount}) in ${rel}; monitor console GPU budget`);
+          }
+          const seenLocators = new Set<string>();
+          for (const bone of geo.bones ?? []) {
+            if (!bone?.locators || typeof bone.locators !== "object") continue;
+            for (const locName of Object.keys(bone.locators)) {
+              if (seenLocators.has(locName)) {
+                errors.push(`Duplicate locator '${locName}' in ${rel}`);
+              } else {
+                seenLocators.add(locName);
+              }
+            }
           }
         }
       }
@@ -291,12 +325,27 @@ export async function validatePacks(opts: {
             errors.push(`Invalid animation key '${animKey}' (must start with 'animation.') in ${rel}`);
           }
           if (animBody && typeof animBody === "object" && !Array.isArray(animBody)) {
-            const bones = (animBody as Record<string, unknown>)["bones"];
+            const animRecord = animBody as Record<string, unknown>;
+            const soundEffects = animRecord["sound_effects"];
+            if (soundEffects && typeof soundEffects === "object" && !Array.isArray(soundEffects)) {
+              for (const ts of Object.keys(soundEffects)) {
+                if (!/^\d+(?:\.\d+)?$/.test(ts)) {
+                  errors.push(`Invalid non-numeric sound_effects key '${ts}' in ${rel} (${animKey})`);
+                }
+              }
+            }
+            const bones = animRecord["bones"];
             const molangVals: string[] = [];
             collectStrings(bones, molangVals);
             for (const expr of molangVals) {
               if (/\b(?:NaN|Infinity)\b/i.test(expr)) {
                 errors.push(`Non-finite Molang literal in ${rel} (${animKey}): ${expr}`);
+              }
+              if (/\b\d+\.\d+\.\d+\b/.test(expr)) {
+                errors.push(`Double-decimal numeric typo in Molang in ${rel} (${animKey}): ${expr}`);
+              }
+              if (!hasBalancedParentheses(expr)) {
+                errors.push(`Unbalanced parentheses in Molang in ${rel} (${animKey}): ${expr}`);
               }
               if (/^\s*\+/.test(expr) || /[(*\/,?:=+\-]\s*\+/.test(expr)) {
                 errors.push(`Illegal unary '+' in Molang in ${rel} (${animKey}): ${expr}`);

@@ -94,6 +94,17 @@ describe("sanitizeCobblemonMolang", () => {
       "q.anim_time > 0 ? 5 : -2"
     );
   });
+
+  it("repairs unbalanced parentheses and double-decimal typos in Molang", () => {
+    expect(
+      sanitizeCobblemonMolang(
+        "0.3933+math.sin(q.anim_time*90*3-150)*1-1)+6*(math.sin(q.anim_time*90*3/2-90)*10"
+      )
+    ).toBe("0.3933+math.sin(q.anim_time*90*3-150)*1-1+6*(math.sin(q.anim_time*90*3/2-90)*10)");
+    expect(sanitizeCobblemonMolang("Math.cos(query.anim_time*90*4)*-0.0.5")).toBe(
+      "math.cos(query.anim_time*90*4)*-0.05"
+    );
+  });
 });
 
 describe("importCobblemonRoster", () => {
