@@ -7,6 +7,7 @@ import {
   EventBus,
   PartyStore,
   PokemonBattleEngine,
+  PvpBattleEngine,
   QuestEngine,
   TeamStore,
   TeleportService,
@@ -45,11 +46,12 @@ world.afterEvents.worldLoad.subscribe(() => {
 
   const partyStore = new PartyStore(store, bus);
   const battleEngine = new PokemonBattleEngine(bus);
+  const pvpEngine = new PvpBattleEngine();
   const backpackStore = new BackpackStore(store, bus);
   const architectService = new ArchitectWorkbenchService(store, bus, teamStore);
   const villagerService = new VillagerService(store, bus, travelersConfig.mysteryEggPools);
 
-  registerPokemonRuntime({ partyStore, battleEngine });
+  registerPokemonRuntime({ partyStore, battleEngine, pvpEngine });
   registerBackpackRuntime({ backpackStore });
   registerFtbRuntime({ teamStore, claimService, questEngine, teleportService });
   registerArchitectRuntime({ architectService, bus });
