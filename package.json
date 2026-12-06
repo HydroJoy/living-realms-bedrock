@@ -15,7 +15,7 @@
     "package": "tsx tools/pipeline/src/cli.ts package"
   },
   "devDependencies": {
-    "@minecraft/server": "2.3.0",
+    "@minecraft/server": "2.2.0",
     "@minecraft/server-ui": "2.0.0",
     "@types/node": "^22.0.0",
     "@types/pngjs": "^6.0.5",

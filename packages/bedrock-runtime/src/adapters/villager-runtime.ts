@@ -16,6 +16,7 @@ import {
   type MysteryEggData
 } from "@living-realms/core";
 import travelersConfig from "../../../../config/travelers.json" with { type: "json" };
+import { detectBiomeId } from "./biome-detect.js";
 
 const EGG_UID_PROP = "lr_mystery_egg_uid";
 const EGG_DATA_PREFIX = "lr:egg:";
@@ -142,7 +143,7 @@ export function registerVillagerRuntime(deps: {
     }
 
     if (trade.itemId === "livingrealms:mystery_egg") {
-      const biomeId = player.dimension.getBiome(player.location)?.id ?? "default";
+      const biomeId = detectBiomeId(player) ?? "default";
       const egg = villagerService.rollMysteryEgg(biomeId);
       const stack = new ItemStack("livingrealms:mystery_egg", 1);
       stack.setDynamicProperty(EGG_UID_PROP, egg.eggUid);

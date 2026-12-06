@@ -8,6 +8,7 @@ import {
 } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { ArchitectWorkbenchService, EventBus } from "@living-realms/core";
+import { detectBiomeId } from "./biome-detect.js";
 
 function countItemInInventory(player: Player, itemId: string): number {
   const inv = player.getComponent(EntityComponentTypes.Inventory) as
@@ -124,8 +125,8 @@ export function registerArchitectRuntime(deps: {
   system.runInterval(() => {
     for (const player of world.getAllPlayers()) {
       try {
-        const biome = player.dimension.getBiome(player.location);
-        if (!biome) {
+        const biomeId = detectBiomeId(player);
+        if (!biomeId) {
           continue;
         }
         let seen = discoveredByPlayer.get(player.id);
@@ -133,13 +134,13 @@ export function registerArchitectRuntime(deps: {
           seen = new Set<string>();
           discoveredByPlayer.set(player.id, seen);
         }
-        if (!seen.has(biome.id)) {
-          seen.add(biome.id);
+        if (!seen.has(biomeId)) {
+          seen.add(biomeId);
           bus.emit("BIOME_DISCOVERED", {
             playerId: player.id,
-            biomeId: biome.id
+            biomeId
           });
-          if (biome.id === "livingrealms:autumn_maple_grove") {
+          if (biomeId === "livingrealms:autumn_maple_grove") {
             player.sendMessage("Discovered Autumn Maple Grove! Unlocked Tudor architectural blueprints for your team.");
           }
         }

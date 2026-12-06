@@ -50,11 +50,11 @@ describe("palette-compiler", () => {
     );
     expect(biomeComp["minecraft:replace_biomes"]).toBeDefined();
     expect(biomeComp["minecraft:replace_biomes"].replacements[0].targets).toEqual([
-      "forest",
-      "plains"
+      "minecraft:forest",
+      "minecraft:plains"
     ]);
     for (const target of biomeComp["minecraft:replace_biomes"].replacements[0].targets) {
-      expect(target.startsWith("minecraft:")).toBe(false);
+      expect(target.startsWith("minecraft:")).toBe(true);
     }
     expect(biomeComp["minecraft:tags"].tags).toContain("livingrealms:autumn_maple_grove");
     expect(biomeComp["minecraft:climate"]).toBeDefined();
@@ -108,6 +108,10 @@ describe("palette-compiler", () => {
     );
     expect(treeFeature.format_version).toBe("1.20.30");
     expect(treeFeature["minecraft:tree_feature"].trunk).toBeDefined();
+    expect(treeFeature["minecraft:tree_feature"].trunk.trunk_height.range_min).toBeGreaterThanOrEqual(1);
+    expect(treeFeature["minecraft:tree_feature"].trunk.trunk_height.range_max).toBeGreaterThanOrEqual(
+      treeFeature["minecraft:tree_feature"].trunk.trunk_height.range_min
+    );
     expect(treeFeature["minecraft:tree_feature"].canopy).toBeDefined();
     expect(treeFeature["minecraft:tree_feature"].oak_trunk).toBeUndefined();
     expect(treeFeature["minecraft:tree_feature"].oak_canopy).toBeUndefined();
@@ -377,13 +381,33 @@ describe("palette-compiler", () => {
     expect(/\p{Extended_Pictographic}/u.test(langText)).toBe(false);
   });
 
-  it("rejects replace_biomes targets that include minecraft: prefix", async () => {
+  it("normalizes bare replace_biomes targets to minecraft: and rejects invalid biome ids", async () => {
     const outRoot = await makeTempDir();
+    const bareBiomesPath = path.join(outRoot, "bare-biomes.json");
+    const bareBiomes = JSON.parse(
+      await fs.readFile(path.join(REPO_ROOT, "config/biomes.json"), "utf8")
+    );
+    bareBiomes.biomes[0].replaces = ["forest"];
+    await fs.writeFile(bareBiomesPath, JSON.stringify(bareBiomes, null, 2), "utf8");
+    const bpNorm = path.join(outRoot, "bp-norm");
+    await compilePalettes({
+      biomesPath: bareBiomesPath,
+      themesPath: path.join(REPO_ROOT, "config/themes.json"),
+      bpOutDir: bpNorm,
+      rpOutDir: path.join(outRoot, "rp-norm")
+    });
+    const normBiome = JSON.parse(
+      await fs.readFile(path.join(bpNorm, "biomes/autumn_maple_grove.biome.json"), "utf8")
+    );
+    expect(normBiome["minecraft:biome"].components["minecraft:replace_biomes"].replacements[0].targets).toEqual([
+      "minecraft:forest"
+    ]);
+
     const badBiomesPath = path.join(outRoot, "bad-biomes.json");
     const validBiomes = JSON.parse(
       await fs.readFile(path.join(REPO_ROOT, "config/biomes.json"), "utf8")
     );
-    validBiomes.biomes[0].replaces = ["minecraft:forest"];
+    validBiomes.biomes[0].replaces = ["Invalid Biome!"];
     await fs.writeFile(badBiomesPath, JSON.stringify(validBiomes, null, 2), "utf8");
 
     await expect(
@@ -393,7 +417,7 @@ describe("palette-compiler", () => {
         bpOutDir: path.join(outRoot, "bp"),
         rpOutDir: path.join(outRoot, "rp")
       })
-    ).rejects.toThrow(/un-namespaced/i);
+    ).rejects.toThrow(/valid biome identifier/i);
   });
 
   it("rejects non-livingrealms block namespaces and Unicode emojis in config", async () => {

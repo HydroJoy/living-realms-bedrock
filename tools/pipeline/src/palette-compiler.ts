@@ -545,9 +545,9 @@ export async function compilePalettes(opts: {
       throw new Error(`Biome '${biome.id}' must specify at least one replace_biomes target.`);
     }
     for (const target of biome.replaces) {
-      if (target.includes(":")) {
+      if (!/^(?:[a-z0-9_]+:)?[a-z0-9_]+$/.test(target)) {
         throw new Error(
-          `replace_biomes target '${target}' must be un-namespaced (do not include 'minecraft:' prefix).`
+          `replace_biomes target '${target}' must be a valid biome identifier.`
         );
       }
     }
@@ -625,7 +625,7 @@ export async function compilePalettes(opts: {
             replacements: [
               {
                 dimension: biome.dimension,
-                targets: biome.replaces,
+                targets: biome.replaces.map((t) => (t.includes(":") ? t : `minecraft:${t}`)),
                 amount: biome.replaceAmount,
                 noise_frequency_scale: biome.noiseFrequencyScale
               }
@@ -733,8 +733,12 @@ export async function compilePalettes(opts: {
         },
         trunk: {
           trunk_height: {
-            base: biome.mapleTreeFeature.trunkBaseHeight,
-            intervals: biome.mapleTreeFeature.trunkIntervals
+            range_min: Math.max(1, biome.mapleTreeFeature.trunkBaseHeight),
+            range_max: Math.max(
+              Math.max(1, biome.mapleTreeFeature.trunkBaseHeight),
+              biome.mapleTreeFeature.trunkBaseHeight +
+                biome.mapleTreeFeature.trunkIntervals.reduce((a, b) => a + b, 0)
+            )
           },
           trunk_block: {
             name: biome.mapleTreeFeature.trunkBlock

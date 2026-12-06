@@ -355,6 +355,73 @@ function sanitizeJsonStrings(node: unknown, speciesId: string): unknown {
   return node;
 }
 
+function containsStringValue(node: unknown): boolean {
+  if (typeof node === "string") {
+    return true;
+  }
+  if (Array.isArray(node)) {
+    return node.some((item) => containsStringValue(item));
+  }
+  if (node !== null && typeof node === "object") {
+    return Object.values(node as Record<string, unknown>).some((v) => containsStringValue(v));
+  }
+  return false;
+}
+
+function fixCatmullromMolangChannels(animJson: {
+  format_version?: string;
+  animations?: Record<string, unknown>;
+}): void {
+  const animations = animJson.animations;
+  if (!animations || typeof animations !== "object") {
+    return;
+  }
+  for (const anim of Object.values(animations)) {
+    if (!anim || typeof anim !== "object") {
+      continue;
+    }
+    const bones = (anim as { bones?: Record<string, Record<string, unknown>> }).bones;
+    if (!bones || typeof bones !== "object") {
+      continue;
+    }
+    for (const boneVal of Object.values(bones)) {
+      if (!boneVal || typeof boneVal !== "object") {
+        continue;
+      }
+      for (const channel of ["rotation", "position", "scale"]) {
+        const kfMap = boneVal[channel];
+        if (!kfMap || typeof kfMap !== "object" || Array.isArray(kfMap)) {
+          continue;
+        }
+        const entries = Object.values(kfMap as Record<string, unknown>);
+        const hasCatmullrom = entries.some(
+          (entry) =>
+            entry !== null &&
+            typeof entry === "object" &&
+            !Array.isArray(entry) &&
+            (entry as Record<string, unknown>).lerp_mode === "catmullrom"
+        );
+        if (!hasCatmullrom) {
+          continue;
+        }
+        // Bedrock requires precomputed cubic (catmullrom) keyframes to hold constant numeric data
+        if (containsStringValue(kfMap)) {
+          for (const entry of entries) {
+            if (
+              entry !== null &&
+              typeof entry === "object" &&
+              !Array.isArray(entry) &&
+              (entry as Record<string, unknown>).lerp_mode === "catmullrom"
+            ) {
+              (entry as Record<string, unknown>).lerp_mode = "linear";
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 function padDex4(dex: number): string {
   return String(dex).padStart(4, "0");
 }
@@ -654,7 +721,7 @@ function buildBpEntity(entry: RosterEntry, species: SpeciesDef): Record<string, 
                     ]
                   }
                 },
-                deals_damage: false
+                deals_damage: "no"
               }
             ]
           },
@@ -685,7 +752,7 @@ function buildBpEntity(entry: RosterEntry, species: SpeciesDef): Record<string, 
                     value: "player"
                   }
                 },
-                deals_damage: false
+                deals_damage: "no"
               }
             ]
           },
@@ -1227,6 +1294,7 @@ export async function importCobblemonRoster(opts: {
       format_version?: string;
       animations?: Record<string, unknown>;
     };
+    fixCatmullromMolangChannels(sanitizedAnimJson);
     writeJsonFile(
       path.join(opts.rpOutDir, `animations/mon_${id}.animation.json`),
       sanitizedAnimJson

@@ -5,7 +5,7 @@
       "slug": "autumn_maple_grove",
       "displayName": "Autumn Maple Grove",
       "dimension": "minecraft:overworld",
-      "replaces": ["forest", "plains"],
+      "replaces": ["minecraft:forest", "minecraft:plains"],
       "replaceAmount": 0.35,
       "noiseFrequencyScale": 0.05,
       "climate": {

@@ -244,10 +244,31 @@ describe("importCobblemonRoster", () => {
       expect(bpEntity["minecraft:entity"].description.identifier).toBe(`livingrealms:mon_${id}`);
       expect(bpEntity["minecraft:entity"].description.is_experimental).toBe(false);
       expect(bpEntity["minecraft:entity"].component_groups["livingrealms:wild"]).toBeDefined();
-      expect(
-        bpEntity["minecraft:entity"].component_groups["livingrealms:wild"]["minecraft:damage_sensor"]
-      ).toBeDefined();
+      const wildSensor = bpEntity["minecraft:entity"].component_groups["livingrealms:wild"][
+        "minecraft:damage_sensor"
+      ] as { triggers: Array<{ deals_damage: unknown }> };
+      expect(wildSensor).toBeDefined();
+      expect(wildSensor.triggers[0].deals_damage).toBe("no");
       expect(bpEntity["minecraft:entity"].component_groups["livingrealms:companion"]).toBeDefined();
+      const compSensor = bpEntity["minecraft:entity"].component_groups["livingrealms:companion"][
+        "minecraft:damage_sensor"
+      ] as { triggers: Array<{ deals_damage: unknown }> };
+      expect(compSensor.triggers[0].deals_damage).toBe("no");
+
+      for (const animVal of Object.values(animJson.animations)) {
+        const bones = (animVal as { bones?: Record<string, Record<string, unknown>> }).bones ?? {};
+        for (const bone of Object.values(bones)) {
+          for (const ch of ["rotation", "position", "scale"]) {
+            const kfMap = bone?.[ch];
+            if (kfMap && typeof kfMap === "object" && !Array.isArray(kfMap)) {
+              const jsonStr = JSON.stringify(kfMap);
+              if (jsonStr.includes('"lerp_mode":"catmullrom"')) {
+                expect(jsonStr).not.toMatch(/q\.|math\.|v\.|variable\./);
+              }
+            }
+          }
+        }
+      }
       expect(
         bpEntity["minecraft:entity"].component_groups["livingrealms:companion"]["minecraft:tameable"]
       ).toBeDefined();
