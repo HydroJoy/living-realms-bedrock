@@ -1,0 +1,9 @@
+{
+  "name": "@living-realms/bedrock-runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@living-realms/core": "*"
+  }
+}
