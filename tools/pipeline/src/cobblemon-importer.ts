@@ -7,9 +7,9 @@ export interface RosterEntry {
   id: string;
   dex: number;
   generation: number;
-  biomes: string[];
+  biomes?: string[];
   starter?: boolean;
-  weight: number;
+  weight?: number;
 }
 
 export interface MoveDef {
@@ -44,6 +44,8 @@ export interface SpeciesDef {
   baseExp: number;
   baseScale: number;
   hitbox: { width: number; height: number };
+  spawnLevelMin?: number;
+  spawnLevelMax?: number;
   learnset: Array<{ level: number; moveId: string }>;
   evolutions: Array<{
     targetId: string;
@@ -122,7 +124,7 @@ interface ResolverVariation {
   aspects?: string[];
   model?: string;
   poser?: string;
-  texture?: string;
+  texture?: string | { frames?: string[] };
   layers?: ResolverLayer[];
 }
 
@@ -307,6 +309,20 @@ export function sanitizeCobblemonMolang(expr: string): string {
 
   // Normalize uppercase Math.<Fn> to Bedrock lowercase math.<fn>
   s = s.replace(/\bMath\.([A-Za-z_][A-Za-z0-9_]*)/g, (_m, fn: string) => `math.${fn.toLowerCase()}`);
+
+  // Replace non-finite JS/Cobblemon artifacts (NaN / Infinity) with 0
+  s = s.replace(/\b(?:NaN|Infinity)\b/gi, "0");
+
+  // Strip unary '+' operators unsupported in Bedrock Molang (leading or after operators/delimiters)
+  for (let pass = 0; pass < 4; pass++) {
+    const next = s
+      .replace(/^\s*\+/, "")
+      .replace(/([(*\/,?:=+\-]\s*)\+/g, "$1");
+    if (next === s) {
+      break;
+    }
+    s = next;
+  }
 
   s = s.replace(/^\s*;\s*/, "").trim();
   if (s === "" || s === ";") {
@@ -795,6 +811,12 @@ function buildBpEntity(entry: RosterEntry, species: SpeciesDef): Record<string, 
         "minecraft:movement": {
           value: 0.25
         },
+        "minecraft:breathable": {
+          total_supply: 15,
+          suffocate_time: 0,
+          breathes_air: true,
+          breathes_water: true
+        },
         "minecraft:navigation.walk": {
           can_path_over_water: true,
           avoid_damage_blocks: true
@@ -873,39 +895,252 @@ function buildBpEntity(entry: RosterEntry, species: SpeciesDef): Record<string, 
   };
 }
 
-function buildSpawnRule(entry: RosterEntry): Record<string, unknown> {
-  const biomeFilters = entry.biomes.map((biome) => ({
+interface SpawnProfile {
+  biomes: string[];
+  weight: number;
+  spawnPosition: "surface" | "underwater" | "underground";
+  spawnLevelMin: number;
+  spawnLevelMax: number;
+}
+
+const COBBLEMON_BIOME_TAG_MAP: Record<string, string[]> = {
+  is_forest: ["forest", "livingrealms:autumn_maple_grove"],
+  is_floral: ["forest", "livingrealms:autumn_maple_grove"],
+  is_temperate: ["forest", "plains"],
+  is_magical: ["forest", "livingrealms:autumn_maple_grove"],
+  is_jungle: ["jungle"],
+  is_lush: ["jungle"],
+  is_plains: ["plains"],
+  is_grassland: ["plains"],
+  is_savanna: ["savanna"],
+  is_desert: ["desert"],
+  is_arid: ["desert"],
+  is_badlands: ["mesa"],
+  is_swamp: ["swamp"],
+  is_taiga: ["taiga"],
+  is_snowy: ["cold"],
+  is_snowy_forest: ["cold"],
+  is_freezing: ["cold"],
+  is_glacial: ["cold"],
+  is_mountain: ["mountains"],
+  is_highlands: ["mountains"],
+  is_peak: ["mountains"],
+  is_hills: ["hills"],
+  is_coast: ["beach"],
+  is_beach: ["beach"],
+  is_tropical_island: ["beach"],
+  is_freshwater: ["river"],
+  is_river: ["river"],
+  is_ocean: ["ocean"],
+  is_deep_ocean: ["ocean"],
+  is_warm_ocean: ["ocean"],
+  is_lukewarm_ocean: ["ocean"],
+  is_frozen_ocean: ["frozen_ocean"],
+  is_mushroom: ["mushroom_island"],
+  is_spooky: ["swamp", "monster"],
+  is_nether: ["nether"],
+  is_nether_wastes: ["nether"],
+  is_crimson: ["nether"],
+  is_warped: ["nether"],
+  is_basalt: ["nether"],
+  is_soul_sand: ["nether"],
+  is_end: ["the_end"],
+  is_overworld: ["plains", "forest"],
+  is_sky: ["plains", "forest"]
+};
+
+const BUCKET_WEIGHT_MAP: Record<string, number> = {
+  common: 10,
+  uncommon: 5,
+  rare: 2,
+  "ultra-rare": 1
+};
+
+function defaultBiomesForType(primaryType: string): string[] {
+  switch (primaryType.toLowerCase()) {
+    case "water":
+      return ["river", "ocean"];
+    case "fire":
+      return ["savanna", "hills"];
+    case "grass":
+    case "bug":
+      return ["forest", "plains"];
+    case "ice":
+      return ["cold", "taiga"];
+    case "rock":
+    case "ground":
+    case "steel":
+      return ["mountains", "hills"];
+    case "ghost":
+    case "dark":
+      return ["swamp", "monster"];
+    default:
+      return ["plains", "forest"];
+  }
+}
+
+interface RawCobblemonSpawnPool {
+  enabled?: boolean;
+  spawns?: Array<{
+    type?: string;
+    bucket?: string;
+    pokemon?: string;
+    weight?: number;
+    level?: string;
+    presets?: string[];
+    spawnablePositionType?: string;
+    condition?: {
+      biomes?: string[];
+      maxSkyLight?: number;
+      isPokeSnack?: boolean;
+    };
+  }>;
+}
+
+function clampInt(n: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+
+async function extractSpawnProfile(
+  jarZip: JSZip,
+  spawnPoolPaths: string[],
+  speciesId: string,
+  primaryType: string
+): Promise<SpawnProfile> {
+  const mappedBiomes = new Set<string>();
+  const positions: Array<"surface" | "underwater" | "underground"> = [];
+  let maxBucketWeight = 0;
+  let minLvl = Number.POSITIVE_INFINITY;
+  let maxLvl = 0;
+
+  for (const poolPath of spawnPoolPaths) {
+    const file = jarZip.file(poolPath);
+    if (!file) continue;
+    let pool: RawCobblemonSpawnPool;
+    try {
+      pool = JSON.parse(await file.async("string")) as RawCobblemonSpawnPool;
+    } catch {
+      continue;
+    }
+    if (pool.enabled === false) continue;
+    for (const sp of pool.spawns ?? []) {
+      if (sp.type !== "pokemon" || sp.bucket === "boss") continue;
+      const monName = (sp.pokemon ?? "").trim().toLowerCase().split(/\s+/)[0];
+      if (monName && monName !== speciesId) continue;
+
+      const bWeight = BUCKET_WEIGHT_MAP[sp.bucket ?? ""] ?? 4;
+      if (bWeight > maxBucketWeight) maxBucketWeight = bWeight;
+
+      for (const rawBiome of sp.condition?.biomes ?? []) {
+        const stripped = rawBiome.replace(/^#/, "");
+        const colonIdx = stripped.indexOf(":");
+        const tagName = colonIdx >= 0 ? stripped.slice(colonIdx + 1) : stripped;
+        const targets = COBBLEMON_BIOME_TAG_MAP[tagName];
+        if (targets) {
+          for (const t of targets) {
+            mappedBiomes.add(t);
+          }
+        }
+      }
+
+      if (sp.spawnablePositionType !== "fishing") {
+        if (
+          sp.spawnablePositionType === "water" ||
+          sp.spawnablePositionType === "submerged" ||
+          sp.presets?.includes("water")
+        ) {
+          positions.push("underwater");
+        } else if (
+          sp.spawnablePositionType === "underground" ||
+          sp.condition?.maxSkyLight === 0
+        ) {
+          positions.push("underground");
+        } else {
+          positions.push("surface");
+        }
+      }
+
+      if (typeof sp.level === "string") {
+        const rangeMatch = /^(\d+)\s*-\s*(\d+)$/.exec(sp.level.trim());
+        if (rangeMatch) {
+          const lo = Number.parseInt(rangeMatch[1], 10);
+          const hi = Number.parseInt(rangeMatch[2], 10);
+          if (lo < minLvl) minLvl = lo;
+          if (hi > maxLvl) maxLvl = hi;
+        }
+      }
+    }
+  }
+
+  let spawnPosition: SpawnProfile["spawnPosition"] = "surface";
+  if (positions.length > 0 && positions.every((p) => p === "underwater")) {
+    spawnPosition = "underwater";
+  } else if (positions.length > 0 && positions.every((p) => p === "underground")) {
+    spawnPosition = "underground";
+  }
+
+  const biomes =
+    mappedBiomes.size > 0 ? [...mappedBiomes] : defaultBiomesForType(primaryType);
+
+  const spawnLevelMin = Number.isFinite(minLvl) ? clampInt(minLvl, 2, 50) : 5;
+  const spawnLevelMax = maxLvl > 0 ? clampInt(Math.max(spawnLevelMin, maxLvl), 2, 50) : 18;
+
+  return {
+    biomes,
+    weight: maxBucketWeight > 0 ? maxBucketWeight : 4,
+    spawnPosition,
+    spawnLevelMin,
+    spawnLevelMax
+  };
+}
+
+function buildSpawnRule(entry: RosterEntry, profile: SpawnProfile): Record<string, unknown> {
+  const effectiveBiomes =
+    entry.biomes && entry.biomes.length > 0 ? entry.biomes : profile.biomes;
+  const effectiveWeight =
+    typeof entry.weight === "number" && entry.weight > 0 ? entry.weight : profile.weight;
+
+  const biomeFilters = effectiveBiomes.map((biome) => ({
     test: "has_biome_tag",
     operator: "==",
     value: biome
   }));
+
+  const condition: Record<string, unknown> = {};
+  let populationControl = "animal";
+
+  if (profile.spawnPosition === "underwater") {
+    populationControl = "water_animal";
+    condition["minecraft:spawns_underwater"] = {};
+  } else if (profile.spawnPosition === "underground") {
+    condition["minecraft:spawns_underground"] = {};
+  } else {
+    condition["minecraft:spawns_on_surface"] = {};
+    const skipDaylightFilter = effectiveBiomes.some(
+      (b) => b === "nether" || b === "the_end" || b === "monster"
+    );
+    if (!skipDaylightFilter) {
+      condition["minecraft:brightness_filter"] = {
+        min: 7,
+        max: 15,
+        adjust_for_weather: true
+      };
+    }
+  }
+
+  condition["minecraft:weight"] = { default: effectiveWeight };
+  condition["minecraft:herd"] = { min_size: 1, max_size: 3 };
+  condition["minecraft:biome_filter"] =
+    biomeFilters.length === 1 ? biomeFilters[0] : { any_of: biomeFilters };
 
   return {
     format_version: "1.8.0",
     "minecraft:spawn_rules": {
       description: {
         identifier: `livingrealms:mon_${entry.id}`,
-        population_control: "animal"
+        population_control: populationControl
       },
-      conditions: [
-        {
-          "minecraft:spawns_on_surface": {},
-          "minecraft:brightness_filter": {
-            min: 7,
-            max: 15,
-            adjust_for_weather: true
-          },
-          "minecraft:weight": {
-            default: entry.weight
-          },
-          "minecraft:herd": {
-            min_size: 1,
-            max_size: 3
-          },
-          "minecraft:biome_filter":
-            biomeFilters.length === 1 ? biomeFilters[0] : { any_of: biomeFilters }
-        }
-      ]
+      conditions: [condition]
     }
   };
 }
@@ -1026,44 +1261,118 @@ function writeJsonFile(filePath: string, data: unknown): void {
   fs.writeFileSync(filePath, serialized, "utf8");
 }
 
+function writeMinifiedJsonFile(filePath: string, data: unknown): void {
+  const serialized = JSON.stringify(data);
+  assertNoEmoji(serialized, filePath);
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, serialized, "utf8");
+}
+
 function writeBufferFile(filePath: string, buf: Buffer): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, buf);
+}
+
+function resolveTextureRef(tex: string | { frames?: string[] } | undefined): string | undefined {
+  if (!tex) return undefined;
+  if (typeof tex === "string") return cobblemonRefToJarPath(tex);
+  if (Array.isArray(tex.frames) && tex.frames.length > 0 && typeof tex.frames[0] === "string") {
+    return cobblemonRefToJarPath(tex.frames[0]);
+  }
+  return undefined;
 }
 
 function resolveEmissiveFromVariation(variation: ResolverVariation | undefined): string | undefined {
   if (!variation?.layers) return undefined;
   for (const layer of variation.layers) {
     if (!layer.emissive) continue;
-    if (typeof layer.texture === "string") {
-      return cobblemonRefToJarPath(layer.texture);
-    }
-    if (layer.texture && Array.isArray(layer.texture.frames) && layer.texture.frames.length > 0) {
-      return cobblemonRefToJarPath(layer.texture.frames[0]);
-    }
+    const resolved = resolveTextureRef(layer.texture);
+    if (resolved) return resolved;
   }
   return undefined;
 }
+
+const KNOWN_EVO_STONES = new Set([
+  "fire_stone",
+  "water_stone",
+  "thunder_stone",
+  "leaf_stone",
+  "moon_stone",
+  "sun_stone",
+  "dusk_stone",
+  "shiny_stone",
+  "dawn_stone",
+  "ice_stone",
+  "link_cable"
+]);
+
+const LINK_CABLE_ITEM_ALIASES = new Set([
+  "metal_coat",
+  "kings_rock",
+  "dragon_scale",
+  "up_grade",
+  "dubious_disc",
+  "protector",
+  "electirizer",
+  "magmarizer",
+  "reaper_cloth",
+  "prism_scale",
+  "sachet",
+  "whipped_dream",
+  "oval_stone",
+  "razor_claw",
+  "razor_fang",
+  "deep_sea_scale",
+  "deep_sea_tooth",
+  "black_augurite",
+  "peat_block",
+  "auspicious_armor",
+  "malicious_armor",
+  "sweet_apple",
+  "tart_apple",
+  "syrupy_apple",
+  "cracked_pot",
+  "chipped_pot",
+  "unremarkable_teacup",
+  "masterpiece_teacup",
+  "galarica_cuff",
+  "galarica_wreath",
+  "scroll_of_darkness",
+  "scroll_of_waters"
+]);
 
 function normalizeEvoItem(rawItem: string | undefined, evoVariant?: string): string | undefined {
   if (!rawItem) {
     return evoVariant === "trade" ? "livingrealms:link_cable" : undefined;
   }
   const slug = rawItem.replace(/^cobblemon:/, "").replace(/^livingrealms:/, "").trim().toLowerCase();
-  if (slug === "metal_coat") {
-    return "livingrealms:link_cable";
-  }
-  if (
-    slug === "fire_stone" ||
-    slug === "water_stone" ||
-    slug === "thunder_stone" ||
-    slug === "leaf_stone" ||
-    slug === "moon_stone" ||
-    slug === "link_cable"
-  ) {
+  if (KNOWN_EVO_STONES.has(slug)) {
     return `livingrealms:${slug}`;
   }
-  return evoVariant === "trade" ? "livingrealms:link_cable" : `livingrealms:${slug}`;
+  if (LINK_CABLE_ITEM_ALIASES.has(slug) || evoVariant === "trade") {
+    return "livingrealms:link_cable";
+  }
+  return undefined;
+}
+
+function indexByDex4(paths: string[], dirPrefix: string): Map<string, string[]> {
+  const map = new Map<string, string[]>();
+  for (const p of paths) {
+    if (!p.startsWith(dirPrefix)) continue;
+    const rel = p.slice(dirPrefix.length);
+    const slash = rel.indexOf("/");
+    const folder = slash >= 0 ? rel.slice(0, slash) : rel;
+    const dexMatch = /^(\d{4})/.exec(folder);
+    if (!dexMatch) continue;
+    const dex4 = dexMatch[1];
+    let arr = map.get(dex4);
+    if (!arr) {
+      arr = [];
+      map.set(dex4, arr);
+    }
+    arr.push(p);
+  }
+  return map;
 }
 
 export async function importCobblemonRoster(opts: {
@@ -1089,14 +1398,79 @@ export async function importCobblemonRoster(opts: {
   assertNoEmoji(rosterText, opts.rosterPath);
   const rosterRaw = JSON.parse(rosterText) as
     | RosterEntry[]
-    | { species: RosterEntry[] };
-  const roster: RosterEntry[] = Array.isArray(rosterRaw) ? rosterRaw : rosterRaw.species;
+    | { mode?: string; species?: RosterEntry[] };
+
+  const jarBuf = fs.readFileSync(opts.jarPath);
+  const jarZip = await JSZip.loadAsync(jarBuf);
+  const allJarPaths = Object.keys(jarZip.files).sort();
+
+  const speciesPathById = new Map<string, string>();
+  for (const p of allJarPaths) {
+    if (p.startsWith("data/cobblemon/species/") && p.endsWith(".json")) {
+      const sid = path.basename(p, ".json").toLowerCase();
+      speciesPathById.set(sid, p);
+    }
+  }
+
+  let roster: RosterEntry[];
+  if (!Array.isArray(rosterRaw) && rosterRaw.mode === "all_implemented") {
+    const discovered: RosterEntry[] = [];
+    for (const [sid, p] of speciesPathById.entries()) {
+      const f = jarZip.file(p);
+      if (!f) continue;
+      const raw = JSON.parse(await f.async("string")) as RawCobblemonSpecies & { implemented?: boolean };
+      if (!raw.implemented) continue;
+      const genMatch = /generation(\d+)/.exec(p);
+      const generation = genMatch ? Number.parseInt(genMatch[1], 10) : 1;
+      discovered.push({
+        id: sid,
+        dex: raw.nationalPokedexNumber ?? 0,
+        generation,
+        starter: ["bulbasaur", "charmander", "squirtle", "pikachu", "eevee"].includes(sid)
+      });
+    }
+    discovered.sort((a, b) => a.dex - b.dex || a.id.localeCompare(b.id));
+    roster = discovered;
+  } else {
+    roster = Array.isArray(rosterRaw) ? rosterRaw : rosterRaw.species ?? [];
+  }
+
   if (!Array.isArray(roster) || roster.length === 0) {
     throw new Error(`Roster file is empty or invalid: ${opts.rosterPath}`);
   }
 
-  const jarBuf = fs.readFileSync(opts.jarPath);
-  const jarZip = await JSZip.loadAsync(jarBuf);
+  const resolversByDex4 = indexByDex4(
+    allJarPaths.filter((p) => p.endsWith(".json")),
+    "assets/cobblemon/bedrock/pokemon/resolvers/"
+  );
+  const modelsByDex4 = indexByDex4(
+    allJarPaths.filter((p) => p.endsWith(".geo.json")),
+    "assets/cobblemon/bedrock/pokemon/models/"
+  );
+  const animsByDex4 = indexByDex4(
+    allJarPaths.filter((p) => p.endsWith(".animation.json")),
+    "assets/cobblemon/bedrock/pokemon/animations/"
+  );
+  const posersByDex4 = indexByDex4(
+    allJarPaths.filter((p) => p.endsWith(".json")),
+    "assets/cobblemon/bedrock/pokemon/posers/"
+  );
+  const spawnPoolsByDex4 = indexByDex4(
+    allJarPaths.filter((p) => p.endsWith(".json")),
+    "data/cobblemon/spawn_pool_world/"
+  );
+  const cryPathsByFolder = new Map<string, string[]>();
+  for (const p of allJarPaths) {
+    if (!p.startsWith("assets/cobblemon/sounds/pokemon/") || !p.endsWith(".ogg")) continue;
+    const rel = p.slice("assets/cobblemon/sounds/pokemon/".length);
+    const folder = rel.split("/")[0] ?? "";
+    let arr = cryPathsByFolder.get(folder);
+    if (!arr) {
+      arr = [];
+      cryPathsByFolder.set(folder, arr);
+    }
+    arr.push(p);
+  }
 
   // Load Showdown moves
   const showdownZipEntry = jarZip.file("data/cobblemon/showdown.zip");
@@ -1146,7 +1520,10 @@ export async function importCobblemonRoster(opts: {
   for (const entry of roster) {
     const id = entry.id;
     const dex4 = padDex4(entry.dex);
-    const speciesJsonPath = `data/cobblemon/species/generation${entry.generation}/${id}.json`;
+    const defaultSpeciesPath = `data/cobblemon/species/generation${entry.generation}/${id}.json`;
+    const speciesJsonPath = jarZip.file(defaultSpeciesPath)
+      ? defaultSpeciesPath
+      : speciesPathById.get(id) ?? defaultSpeciesPath;
     const speciesEntry = jarZip.file(speciesJsonPath);
     if (!speciesEntry) {
       throw new Error(`Missing species JSON in Cobblemon JAR: ${speciesJsonPath}`);
@@ -1171,23 +1548,19 @@ export async function importCobblemonRoster(opts: {
       const targetId = evo.result.trim().toLowerCase().replace(/\s+/g, "_");
       if (!rosterIds.has(targetId)) continue;
       const evoDef: SpeciesDef["evolutions"][number] = { targetId };
-      let hasMoveReq = false;
+      let hasSpecialReq = false;
       for (const req of evo.requirements ?? []) {
         if (req.variant === "level" && typeof req.minLevel === "number") {
           evoDef.level = req.minLevel;
-        }
-        if (req.variant === "friendship" && typeof req.amount === "number") {
+        } else if (req.variant === "friendship" && typeof req.amount === "number") {
           evoDef.friendship = req.amount;
-        }
-        if (req.variant === "time_range" && (req.range === "day" || req.range === "night")) {
+        } else if (req.variant === "time_range" && (req.range === "day" || req.range === "night")) {
           evoDef.timeOfDay = req.range;
-        }
-        if (req.variant === "item" || req.variant === "held_item") {
+        } else if (req.variant === "item" || req.variant === "held_item") {
           const norm = normalizeEvoItem(req.itemCondition, evo.variant);
           if (norm) evoDef.item = norm;
-        }
-        if (req.variant === "has_move") {
-          hasMoveReq = true;
+        } else {
+          hasSpecialReq = true;
         }
       }
       if (evo.requiredContext) {
@@ -1197,12 +1570,12 @@ export async function importCobblemonRoster(opts: {
         evoDef.item = "livingrealms:link_cable";
       }
       if (
-        hasMoveReq &&
+        hasSpecialReq &&
         evoDef.level === undefined &&
         evoDef.item === undefined &&
         evoDef.friendship === undefined
       ) {
-        evoDef.level = 42;
+        evoDef.level = 36;
       }
       if (
         evoDef.level !== undefined ||
@@ -1213,11 +1586,19 @@ export async function importCobblemonRoster(opts: {
       }
     }
 
+    const primaryTypeCap = capitalizeType(rawSpecies.primaryType);
+    const spawnProfile = await extractSpawnProfile(
+      jarZip,
+      spawnPoolsByDex4.get(dex4) ?? [],
+      id,
+      primaryTypeCap
+    );
+
     const speciesDef: SpeciesDef = {
       id,
       dex: rawSpecies.nationalPokedexNumber ?? entry.dex,
       name: rawSpecies.name ?? id,
-      primaryType: capitalizeType(rawSpecies.primaryType),
+      primaryType: primaryTypeCap,
       ...(rawSpecies.secondaryType
         ? { secondaryType: capitalizeType(rawSpecies.secondaryType) }
         : {}),
@@ -1236,43 +1617,56 @@ export async function importCobblemonRoster(opts: {
         width: rawSpecies.hitbox?.width ?? 0.8,
         height: rawSpecies.hitbox?.height ?? 1.0
       },
+      spawnLevelMin: spawnProfile.spawnLevelMin,
+      spawnLevelMax: spawnProfile.spawnLevelMax,
       learnset,
       evolutions
     };
     speciesList.push(speciesDef);
 
-    // Resolver
-    const resolverPrefix = `assets/cobblemon/bedrock/pokemon/resolvers/${dex4}_${id}/`;
-    const baseResolverPath = `${resolverPrefix}0_${id}_base.json`;
-    let resolverEntry = jarZip.file(baseResolverPath);
+    // Resolver (dex4 index fallback handles slug/folder diffs like mr_mime / ho_oh)
+    const resolverCandidates = resolversByDex4.get(dex4) ?? [];
+    const preferredResolverPath = `assets/cobblemon/bedrock/pokemon/resolvers/${dex4}_${id}/0_${id}_base.json`;
+    const resolverPath = jarZip.file(preferredResolverPath)
+      ? preferredResolverPath
+      : resolverCandidates.find((k) => k.endsWith("_base.json")) ?? resolverCandidates[0];
+    const resolverEntry = resolverPath ? jarZip.file(resolverPath) : null;
     if (!resolverEntry) {
-      const candidate = Object.keys(jarZip.files).find(
-        (k) => k.startsWith(resolverPrefix) && k.endsWith(".json")
-      );
-      if (candidate) resolverEntry = jarZip.file(candidate);
-    }
-    if (!resolverEntry) {
-      throw new Error(`Missing resolver JSON for ${id} under ${resolverPrefix}`);
+      throw new Error(`Missing resolver JSON for ${id} (dex ${dex4})`);
     }
     const rawResolver = JSON.parse(await resolverEntry.async("string")) as RawResolver;
     const variations = rawResolver.variations ?? [];
     const baseVariation =
-      variations.find((v) => Array.isArray(v.aspects) && v.aspects.length === 0) ?? variations[0];
+      variations.find(
+        (v) =>
+          Array.isArray(v.aspects) &&
+          v.aspects.length === 0 &&
+          Boolean(v.model) &&
+          Boolean(resolveTextureRef(v.texture))
+      ) ?? variations.find((v) => Boolean(v.model) && Boolean(resolveTextureRef(v.texture)));
     const shinyVariation = variations.find(
-      (v) => Array.isArray(v.aspects) && v.aspects.includes("shiny") && v.aspects.length === 1
+      (v) =>
+        Array.isArray(v.aspects) &&
+        v.aspects.includes("shiny") &&
+        v.aspects.length === 1 &&
+        Boolean(resolveTextureRef(v.texture))
     );
 
-    if (!baseVariation?.model || !baseVariation?.texture) {
+    if (!baseVariation?.model || !resolveTextureRef(baseVariation.texture)) {
       throw new Error(`Incomplete base variation in resolver for ${id}`);
     }
 
-    // Geometry
+    // Geometry (minified)
     const modelName = baseVariation.model.replace(/^cobblemon:/, "");
     const geoFileName = modelName.endsWith(".geo") ? `${modelName}.json` : `${modelName}.geo.json`;
-    const geoJarPath = `assets/cobblemon/bedrock/pokemon/models/${dex4}_${id}/${geoFileName}`;
-    const geoZipEntry = jarZip.file(geoJarPath);
+    const geoCandidates = modelsByDex4.get(dex4) ?? [];
+    const exactGeoPath = `assets/cobblemon/bedrock/pokemon/models/${dex4}_${id}/${geoFileName}`;
+    const geoJarPath = jarZip.file(exactGeoPath)
+      ? exactGeoPath
+      : geoCandidates.find((k) => k.endsWith(`/${geoFileName}`)) ?? geoCandidates[0];
+    const geoZipEntry = geoJarPath ? jarZip.file(geoJarPath) : null;
     if (!geoZipEntry) {
-      throw new Error(`Missing geometry JSON in JAR: ${geoJarPath}`);
+      throw new Error(`Missing geometry JSON in JAR for ${id} (${exactGeoPath})`);
     }
     const geoJson = JSON.parse(await geoZipEntry.async("string")) as {
       "minecraft:geometry"?: Array<{
@@ -1289,26 +1683,21 @@ export async function importCobblemonRoster(opts: {
     if (boneCount > maxBoneCount) {
       maxBoneCount = boneCount;
     }
-    writeJsonFile(path.join(opts.rpOutDir, `models/entity/mon_${id}.geo.json`), geoJson);
+    writeMinifiedJsonFile(path.join(opts.rpOutDir, `models/entity/mon_${id}.geo.json`), geoJson);
 
     // Textures (normal, shiny, optional emissive)
-    const normalTexPath = cobblemonRefToJarPath(baseVariation.texture);
-    const normalTexEntry = jarZip.file(normalTexPath);
-    if (!normalTexEntry) {
-      throw new Error(`Missing normal texture in JAR: ${normalTexPath}`);
+    const normalTexPath = resolveTextureRef(baseVariation.texture);
+    const normalTexEntry = normalTexPath ? jarZip.file(normalTexPath) : null;
+    if (!normalTexEntry || !normalTexPath) {
+      throw new Error(`Missing normal texture in JAR: ${normalTexPath ?? "undefined"}`);
     }
     writeBufferFile(
       path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}.png`),
       await normalTexEntry.async("nodebuffer")
     );
 
-    const shinyTexPath = shinyVariation?.texture
-      ? cobblemonRefToJarPath(shinyVariation.texture)
-      : normalTexPath;
-    const shinyTexEntry = jarZip.file(shinyTexPath);
-    if (!shinyTexEntry) {
-      throw new Error(`Missing shiny texture in JAR: ${shinyTexPath}`);
-    }
+    const shinyTexPath = resolveTextureRef(shinyVariation?.texture) ?? normalTexPath;
+    const shinyTexEntry = jarZip.file(shinyTexPath) ?? normalTexEntry;
     writeBufferFile(
       path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_shiny.png`),
       await shinyTexEntry.async("nodebuffer")
@@ -1320,14 +1709,13 @@ export async function importCobblemonRoster(opts: {
     let hasEmissiveShiny = false;
     if (emissiveJarPath) {
       const emissiveEntry = jarZip.file(emissiveJarPath);
-      if (!emissiveEntry) {
-        throw new Error(`Missing emissive texture in JAR: ${emissiveJarPath}`);
+      if (emissiveEntry) {
+        writeBufferFile(
+          path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_emissive.png`),
+          await emissiveEntry.async("nodebuffer")
+        );
+        hasEmissive = true;
       }
-      writeBufferFile(
-        path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_emissive.png`),
-        await emissiveEntry.async("nodebuffer")
-      );
-      hasEmissive = true;
     }
     if (emissiveShinyJarPath) {
       const emissiveShinyEntry = jarZip.file(emissiveShinyJarPath);
@@ -1340,30 +1728,59 @@ export async function importCobblemonRoster(opts: {
       }
     }
 
-    // Animations
-    const animJarPath = `assets/cobblemon/bedrock/pokemon/animations/${dex4}_${id}/${id}.animation.json`;
-    const animZipEntry = jarZip.file(animJarPath);
-    if (!animZipEntry) {
-      throw new Error(`Missing animation JSON in JAR: ${animJarPath}`);
+    // Animations (filter valid animation.* keys, strip geckolib/timeline/particles, sanitize Molang, resolve poser, prune unused clips, minify)
+    const animCandidates = animsByDex4.get(dex4) ?? [];
+    const exactAnimPath = `assets/cobblemon/bedrock/pokemon/animations/${dex4}_${id}/${id}.animation.json`;
+    const animJarPath = jarZip.file(exactAnimPath)
+      ? exactAnimPath
+      : animCandidates.find((k) => k.endsWith(`/${id}.animation.json`)) ??
+        animCandidates.find((k) => k.endsWith("_male.animation.json")) ??
+        animCandidates.find(
+          (k) => !/(galarian|alolan|hisuian|paldean|mega|gmax)/i.test(k)
+        ) ??
+        animCandidates[0];
+    const animZipEntry = animJarPath ? jarZip.file(animJarPath) : null;
+    const filteredRawAnimations: Record<string, Record<string, unknown>> = {};
+    if (animZipEntry) {
+      const rawAnimJson = JSON.parse(await animZipEntry.async("string")) as {
+        animations?: Record<string, unknown>;
+      };
+      for (const [animKey, animBody] of Object.entries(rawAnimJson.animations ?? {})) {
+        if (!animKey.startsWith("animation.")) continue;
+        if (!animBody || typeof animBody !== "object" || Array.isArray(animBody)) continue;
+        const normalizedKey = animKey.replace(/^animation\.[^.]+\./, `animation.${id}.`);
+        const cleanClip: Record<string, unknown> = { ...(animBody as Record<string, unknown>) };
+        delete cleanClip.timeline;
+        delete cleanClip.particle_effects;
+        if (!filteredRawAnimations[normalizedKey] || animKey.startsWith(`animation.${id}.`)) {
+          filteredRawAnimations[normalizedKey] = cleanClip;
+        }
+      }
     }
-    const rawAnimJson = JSON.parse(await animZipEntry.async("string")) as {
-      format_version?: string;
-      animations?: Record<string, unknown>;
+    if (Object.keys(filteredRawAnimations).length === 0) {
+      filteredRawAnimations[`animation.${id}.ground_idle`] = { loop: true };
+    }
+
+    const sanitizedAnimContainer = sanitizeJsonStrings(
+      {
+        format_version: "1.8.0",
+        animations: filteredRawAnimations
+      },
+      id
+    ) as {
+      format_version: string;
+      animations: Record<string, unknown>;
     };
-    const sanitizedAnimJson = sanitizeJsonStrings(rawAnimJson, id) as {
-      format_version?: string;
-      animations?: Record<string, unknown>;
-    };
-    fixCatmullromMolangChannels(sanitizedAnimJson);
-    writeJsonFile(
-      path.join(opts.rpOutDir, `animations/mon_${id}.animation.json`),
-      sanitizedAnimJson
-    );
-    const availableAnimKeys = new Set(Object.keys(sanitizedAnimJson.animations ?? {}));
+    fixCatmullromMolangChannels(sanitizedAnimContainer);
+    const availableAnimKeys = new Set(Object.keys(sanitizedAnimContainer.animations));
 
     // Poser / fallback animation controller
-    const poserJarPath = `assets/cobblemon/bedrock/pokemon/posers/${dex4}_${id}/${id}.json`;
-    const poserZipEntry = jarZip.file(poserJarPath);
+    const poserCandidates = posersByDex4.get(dex4) ?? [];
+    const exactPoserPath = `assets/cobblemon/bedrock/pokemon/posers/${dex4}_${id}/${id}.json`;
+    const poserJarPath = jarZip.file(exactPoserPath)
+      ? exactPoserPath
+      : poserCandidates[0];
+    const poserZipEntry = poserJarPath ? jarZip.file(poserJarPath) : null;
     let animMap: {
       groundIdle: string;
       groundWalk: string;
@@ -1379,17 +1796,62 @@ export async function importCobblemonRoster(opts: {
       fallbackPoserSpecies.push(id);
       animMap = extractFallbackAnimNames(availableAnimKeys, id);
     }
+
+    // Prune unused animation clips to keep RP fast & well under mobile/console budgets
+    const keepAnimKeys = new Set<string>();
+    for (const shortName of [
+      animMap.groundIdle,
+      animMap.groundWalk,
+      animMap.battleIdle,
+      animMap.cry,
+      animMap.faint,
+      animMap.sleep
+    ]) {
+      if (shortName) {
+        const fullKey = `animation.${id}.${shortName}`;
+        if (sanitizedAnimContainer.animations[fullKey]) {
+          keepAnimKeys.add(fullKey);
+        }
+      }
+    }
+    if (keepAnimKeys.size === 0) {
+      const firstKey = Object.keys(sanitizedAnimContainer.animations)[0];
+      if (firstKey) keepAnimKeys.add(firstKey);
+    }
+    const prunedAnimations: Record<string, unknown> = {};
+    for (const k of keepAnimKeys) {
+      prunedAnimations[k] = sanitizedAnimContainer.animations[k];
+    }
+    writeMinifiedJsonFile(path.join(opts.rpOutDir, `animations/mon_${id}.animation.json`), {
+      format_version: "1.8.0",
+      animations: prunedAnimations
+    });
+
     const animController = buildAnimationController(id, animMap);
     writeJsonFile(
       path.join(opts.rpOutDir, `animation_controllers/mon_${id}.animation_controllers.json`),
       animController
     );
 
-    // Cry sound
-    const cryJarPath = `assets/cobblemon/sounds/pokemon/${id}/${id}_cry.ogg`;
-    const cryZipEntry = jarZip.file(cryJarPath);
+    // Cry sound (cry -> ambient -> first available form sound)
+    const exactCryPath = `assets/cobblemon/sounds/pokemon/${id}/${id}_cry.ogg`;
+    let cryCandidates = cryPathsByFolder.get(id) ?? [];
+    if (cryCandidates.length === 0) {
+      for (const [folder, paths] of cryPathsByFolder.entries()) {
+        if (folder.startsWith(id)) {
+          cryCandidates = paths;
+          break;
+        }
+      }
+    }
+    const cryJarPath = jarZip.file(exactCryPath)
+      ? exactCryPath
+      : cryCandidates.find((p) => p.endsWith("_cry.ogg")) ??
+        cryCandidates.find((p) => p.endsWith("_ambient.ogg")) ??
+        cryCandidates[0];
+    const cryZipEntry = cryJarPath ? jarZip.file(cryJarPath) : null;
     if (!cryZipEntry) {
-      throw new Error(`Missing cry sound in JAR: ${cryJarPath}`);
+      throw new Error(`Missing cry sound in JAR for ${id} (${exactCryPath})`);
     }
     writeBufferFile(
       path.join(opts.rpOutDir, `sounds/pokemon/${id}_cry.ogg`),
@@ -1407,7 +1869,10 @@ export async function importCobblemonRoster(opts: {
 
     // BP entity & spawn rule
     writeJsonFile(path.join(opts.bpOutDir, `entities/mon_${id}.json`), buildBpEntity(entry, speciesDef));
-    writeJsonFile(path.join(opts.bpOutDir, `spawn_rules/mon_${id}.json`), buildSpawnRule(entry));
+    writeJsonFile(
+      path.join(opts.bpOutDir, `spawn_rules/mon_${id}.json`),
+      buildSpawnRule(entry, spawnProfile)
+    );
 
     // RP client entity & render controller
     const { rpEntity, renderController } = buildRpEntityAndRenderController({
@@ -1495,6 +1960,8 @@ export interface SpeciesDef {
   baseExp: number;
   baseScale: number;
   hitbox: { width: number; height: number };
+  spawnLevelMin?: number;
+  spawnLevelMax?: number;
   learnset: Array<{ level: number; moveId: string }>;
   evolutions: Array<{
     targetId: string;

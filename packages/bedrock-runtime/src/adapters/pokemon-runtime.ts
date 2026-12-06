@@ -47,6 +47,11 @@ const EVOLUTION_ITEMS = [
   { itemId: "livingrealms:thunder_stone", label: "Thunder Stone" },
   { itemId: "livingrealms:leaf_stone", label: "Leaf Stone" },
   { itemId: "livingrealms:moon_stone", label: "Moon Stone" },
+  { itemId: "livingrealms:sun_stone", label: "Sun Stone" },
+  { itemId: "livingrealms:dusk_stone", label: "Dusk Stone" },
+  { itemId: "livingrealms:shiny_stone", label: "Shiny Stone" },
+  { itemId: "livingrealms:dawn_stone", label: "Dawn Stone" },
+  { itemId: "livingrealms:ice_stone", label: "Ice Stone" },
   { itemId: "livingrealms:link_cable", label: "Link Cable" }
 ] as const;
 
@@ -165,9 +170,29 @@ function parseSpeciesId(entityTypeId: string): string | undefined {
   return SPECIES_BY_ID[id] ? id : undefined;
 }
 
-function getOrCreateWildMon(entityId: string, speciesId: string): PokemonInstance {
+function getPlayerHighestPartyLevel(party: PokemonInstance[]): number {
+  let highest = 5;
+  for (const mon of party) {
+    if (mon.level > highest) {
+      highest = mon.level;
+    }
+  }
+  return highest;
+}
+
+function getOrCreateWildMon(
+  entityId: string,
+  speciesId: string,
+  playerMaxLevel = 5
+): PokemonInstance {
+  const species = SPECIES_BY_ID[speciesId];
+  const spawnMin = species?.spawnLevelMin ?? 5;
+  const spawnMax = species?.spawnLevelMax ?? 15;
+  const minLvl = Math.max(2, spawnMin);
+  const maxCap = Math.max(minLvl, Math.min(spawnMax, Math.max(8, playerMaxLevel + 4)));
+  const level = minLvl + Math.floor(Math.random() * (maxCap - minLvl + 1));
   return ensureAtLeastOneDamagingMove(
-    createPokemonInstance(speciesId, 5, { uid: `wild_${entityId}`, shiny: false })
+    createPokemonInstance(speciesId, level, { uid: `wild_${entityId}`, shiny: false })
   );
 }
 
@@ -963,7 +988,9 @@ export function registerPokemonRuntime(deps: {
       if (battleEngine.getActiveBattle(player.id)) {
         return;
       }
-      const wildMon = wildCache.get(target.id) ?? getOrCreateWildMon(target.id, speciesId);
+      const wildMon =
+        wildCache.get(target.id) ??
+        getOrCreateWildMon(target.id, speciesId, getPlayerHighestPartyLevel(party));
       wildCache.set(target.id, wildMon);
       battleEngine.startWildBattle(player.id, target.id, lead, wildMon);
       void runBattleUiLoop(player, target.id);
@@ -988,7 +1015,10 @@ export function registerPokemonRuntime(deps: {
       source.sendMessage("That wild Pokemon is already in battle!");
       return;
     }
-    const wildMon = wildCache.get(hit.id) ?? getOrCreateWildMon(hit.id, speciesId);
+    const throwerParty = partyStore.getParty(source.id);
+    const wildMon =
+      wildCache.get(hit.id) ??
+      getOrCreateWildMon(hit.id, speciesId, getPlayerHighestPartyLevel(throwerParty));
     wildCache.set(hit.id, wildMon);
     const species = SPECIES_BY_ID[speciesId];
     const mult = getBallCatchMultiplier(ballDef.itemId, {

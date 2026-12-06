@@ -168,7 +168,12 @@ const EVO_STONE_PALETTES: Record<
   water_stone: { core: [56, 146, 228], rim: [26, 74, 142], glow: [162, 224, 252] },
   thunder_stone: { core: [240, 206, 48], rim: [146, 114, 18], glow: [255, 248, 168] },
   leaf_stone: { core: [72, 178, 78], rim: [34, 102, 44], glow: [168, 232, 134] },
-  moon_stone: { core: [142, 156, 212], rim: [68, 74, 122], glow: [226, 234, 255] }
+  moon_stone: { core: [142, 156, 212], rim: [68, 74, 122], glow: [226, 234, 255] },
+  sun_stone: { core: [244, 138, 42], rim: [166, 62, 18], glow: [255, 226, 118] },
+  dusk_stone: { core: [118, 56, 168], rim: [48, 22, 78], glow: [204, 138, 246] },
+  shiny_stone: { core: [242, 234, 202], rim: [176, 164, 122], glow: [255, 252, 238] },
+  dawn_stone: { core: [64, 204, 212], rim: [28, 108, 124], glow: [208, 252, 255] },
+  ice_stone: { core: [122, 216, 244], rim: [52, 128, 176], glow: [226, 248, 255] }
 };
 
 const M1_ITEMS: ItemDefinition[] = [
@@ -259,6 +264,46 @@ const M1_ITEMS: ItemDefinition[] = [
     id: `${NAMESPACE}:moon_stone`,
     slug: "moon_stone",
     displayName: "Moon Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:sun_stone`,
+    slug: "sun_stone",
+    displayName: "Sun Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:dusk_stone`,
+    slug: "dusk_stone",
+    displayName: "Dusk Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:shiny_stone`,
+    slug: "shiny_stone",
+    displayName: "Shiny Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:dawn_stone`,
+    slug: "dawn_stone",
+    displayName: "Dawn Stone",
+    category: "items",
+    maxStackSize: 16,
+    handEquipped: false
+  },
+  {
+    id: `${NAMESPACE}:ice_stone`,
+    slug: "ice_stone",
+    displayName: "Ice Stone",
     category: "items",
     maxStackSize: 16,
     handEquipped: false
@@ -1554,12 +1599,13 @@ export async function compilePalettes(opts: {
     },
     {
       file: "thunder_stone",
-      pattern: [" G ", "GRG", " G "],
+      pattern: [" G ", "GCG", " R "],
       key: {
         G: { item: "minecraft:gold_ingot" },
+        C: { item: "minecraft:copper_ingot" },
         R: { item: "minecraft:redstone" }
       },
-      unlock: "minecraft:gold_ingot",
+      unlock: "minecraft:copper_ingot",
       result: `${NAMESPACE}:thunder_stone`,
       count: 1
     },
@@ -1583,6 +1629,65 @@ export async function compilePalettes(opts: {
       },
       unlock: "minecraft:amethyst_shard",
       result: `${NAMESPACE}:moon_stone`,
+      count: 1
+    },
+    {
+      file: "sun_stone",
+      pattern: [" G ", "GSG", " B "],
+      key: {
+        G: { item: "minecraft:glowstone_dust" },
+        S: { item: "minecraft:sunflower" },
+        B: { item: "minecraft:gold_ingot" }
+      },
+      unlock: "minecraft:sunflower",
+      result: `${NAMESPACE}:sun_stone`,
+      count: 1
+    },
+    {
+      file: "dusk_stone",
+      pattern: [" O ", "OAO", " P "],
+      key: {
+        O: { item: "minecraft:obsidian" },
+        A: { item: "minecraft:amethyst_shard" },
+        P: { item: "minecraft:ender_pearl" }
+      },
+      unlock: "minecraft:ender_pearl",
+      result: `${NAMESPACE}:dusk_stone`,
+      count: 1
+    },
+    {
+      file: "shiny_stone",
+      pattern: [" Q ", "QDQ", " G "],
+      key: {
+        Q: { item: "minecraft:quartz" },
+        D: { item: "minecraft:diamond" },
+        G: { item: "minecraft:glowstone_dust" }
+      },
+      unlock: "minecraft:diamond",
+      result: `${NAMESPACE}:shiny_stone`,
+      count: 1
+    },
+    {
+      file: "dawn_stone",
+      pattern: [" A ", "ALA", " Q "],
+      key: {
+        A: { item: "minecraft:amethyst_shard" },
+        L: { item: "minecraft:lapis_lazuli" },
+        Q: { item: "minecraft:quartz" }
+      },
+      unlock: "minecraft:amethyst_shard",
+      result: `${NAMESPACE}:dawn_stone`,
+      count: 1
+    },
+    {
+      file: "ice_stone",
+      pattern: [" I ", "ILI", " I "],
+      key: {
+        I: { item: "minecraft:packed_ice" },
+        L: { item: "minecraft:lapis_lazuli" }
+      },
+      unlock: "minecraft:packed_ice",
+      result: `${NAMESPACE}:ice_stone`,
       count: 1
     },
     {

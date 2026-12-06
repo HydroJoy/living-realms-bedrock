@@ -17,6 +17,8 @@ export interface SpeciesDef {
   baseExp: number;
   baseScale: number;
   hitbox: { width: number; height: number };
+  spawnLevelMin?: number;
+  spawnLevelMax?: number;
   learnset: Array<{ level: number; moveId: string }>;
   evolutions: Array<{
     targetId: string;
@@ -49,6 +51,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 0.8
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 32,
     "learnset": [
       {
         "level": 1,
@@ -139,6 +143,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -229,6 +235,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 2.2,
       "height": 2
     },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -321,6 +329,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.8,
       "height": 1.3
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
     "learnset": [
       {
         "level": 1,
@@ -398,6 +408,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1.6
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -480,6 +492,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.5,
       "height": 2.65
     },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -576,6 +590,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 1.2
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
     "learnset": [
       {
         "level": 1,
@@ -665,6 +681,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.8,
       "height": 1.3
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -758,6 +776,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.8,
       "height": 3
     },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -831,6 +851,1182 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "caterpie",
+    "dex": 10,
+    "name": "Caterpie",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 45,
+      "atk": 30,
+      "def": 35,
+      "spa": 20,
+      "spd": 20,
+      "spe": 45
+    },
+    "catchRate": 255,
+    "baseExp": 39,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.6
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 9,
+        "moveId": "bugbite"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "metapod",
+        "level": 7
+      }
+    ]
+  },
+  {
+    "id": "metapod",
+    "dex": 11,
+    "name": "Metapod",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 50,
+      "atk": 20,
+      "def": 55,
+      "spa": 25,
+      "spd": 25,
+      "spe": 30
+    },
+    "catchRate": 120,
+    "baseExp": 72,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.8
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "butterfree",
+        "level": 10
+      }
+    ]
+  },
+  {
+    "id": "butterfree",
+    "dex": 12,
+    "name": "Butterfree",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 60,
+      "atk": 45,
+      "def": 50,
+      "spa": 90,
+      "spd": 80,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 198,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.5,
+      "height": 1.3
+    },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 8,
+        "moveId": "confusion"
+      },
+      {
+        "level": 12,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 12,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 16,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 20,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 24,
+        "moveId": "airslash"
+      },
+      {
+        "level": 28,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 32,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 36,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 40,
+        "moveId": "ragepowder"
+      },
+      {
+        "level": 44,
+        "moveId": "quiverdance"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "weedle",
+    "dex": 13,
+    "name": "Weedle",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 30,
+      "spa": 20,
+      "spd": 20,
+      "spe": 50
+    },
+    "catchRate": 255,
+    "baseExp": 39,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.4
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 9,
+        "moveId": "bugbite"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kakuna",
+        "level": 7
+      }
+    ]
+  },
+  {
+    "id": "kakuna",
+    "dex": 14,
+    "name": "Kakuna",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 45,
+      "atk": 25,
+      "def": 50,
+      "spa": 25,
+      "spd": 25,
+      "spe": 35
+    },
+    "catchRate": 120,
+    "baseExp": 72,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.9
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "beedrill",
+        "level": 10
+      }
+    ]
+  },
+  {
+    "id": "beedrill",
+    "dex": 15,
+    "name": "Beedrill",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 40,
+      "spa": 45,
+      "spd": 80,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseExp": 198,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.6
+    },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "twineedle"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 11,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 14,
+        "moveId": "rage"
+      },
+      {
+        "level": 20,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 23,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 26,
+        "moveId": "assurance"
+      },
+      {
+        "level": 29,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 32,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 35,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 38,
+        "moveId": "agility"
+      },
+      {
+        "level": 41,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 44,
+        "moveId": "fellstinger"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "pidgey",
+    "dex": 16,
+    "name": "Pidgey",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 40,
+      "spa": 35,
+      "spd": 35,
+      "spe": 56
+    },
+    "catchRate": 255,
+    "baseExp": 50,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.7
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 9,
+        "moveId": "gust"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 17,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 21,
+        "moveId": "twister"
+      },
+      {
+        "level": 25,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 33,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 37,
+        "moveId": "roost"
+      },
+      {
+        "level": 41,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 45,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 49,
+        "moveId": "airslash"
+      },
+      {
+        "level": 53,
+        "moveId": "hurricane"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "pidgeotto",
+        "level": 18
+      }
+    ]
+  },
+  {
+    "id": "pidgeotto",
+    "dex": 17,
+    "name": "Pidgeotto",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 63,
+      "atk": 60,
+      "def": 55,
+      "spa": 50,
+      "spd": 50,
+      "spe": 71
+    },
+    "catchRate": 120,
+    "baseExp": 122,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 35,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 17,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 22,
+        "moveId": "twister"
+      },
+      {
+        "level": 27,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 32,
+        "moveId": "agility"
+      },
+      {
+        "level": 37,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 42,
+        "moveId": "roost"
+      },
+      {
+        "level": 47,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 52,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 57,
+        "moveId": "airslash"
+      },
+      {
+        "level": 62,
+        "moveId": "hurricane"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "pidgeot",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "pidgeot",
+    "dex": 18,
+    "name": "Pidgeot",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 83,
+      "atk": 80,
+      "def": 75,
+      "spa": 70,
+      "spd": 70,
+      "spe": 101
+    },
+    "catchRate": 45,
+    "baseExp": 240,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.7
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 17,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 22,
+        "moveId": "twister"
+      },
+      {
+        "level": 27,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 32,
+        "moveId": "agility"
+      },
+      {
+        "level": 38,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 44,
+        "moveId": "roost"
+      },
+      {
+        "level": 50,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 56,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 62,
+        "moveId": "airslash"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "rattata",
+    "dex": 19,
+    "name": "Rattata",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 30,
+      "atk": 56,
+      "def": 35,
+      "spa": 25,
+      "spd": 35,
+      "spe": 72
+    },
+    "catchRate": 255,
+    "baseExp": 51,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.5
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 4,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 7,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 10,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 16,
+        "moveId": "hyperfang"
+      },
+      {
+        "level": 19,
+        "moveId": "assurance"
+      },
+      {
+        "level": 22,
+        "moveId": "crunch"
+      },
+      {
+        "level": 25,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 28,
+        "moveId": "superfang"
+      },
+      {
+        "level": 31,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 34,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "raticate",
+        "level": 20
+      }
+    ]
+  },
+  {
+    "id": "raticate",
+    "dex": 20,
+    "name": "Raticate",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 55,
+      "atk": 81,
+      "def": 60,
+      "spa": 50,
+      "spd": 70,
+      "spe": 97
+    },
+    "catchRate": 127,
+    "baseExp": 145,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 10,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 16,
+        "moveId": "hyperfang"
+      },
+      {
+        "level": 19,
+        "moveId": "assurance"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 29,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 34,
+        "moveId": "superfang"
+      },
+      {
+        "level": 39,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 44,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "spearow",
+    "dex": 21,
+    "name": "Spearow",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 60,
+      "def": 30,
+      "spa": 31,
+      "spd": 31,
+      "spe": 70
+    },
+    "catchRate": 255,
+    "baseExp": 52,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 26,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 4,
+        "moveId": "leer"
+      },
+      {
+        "level": 8,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 11,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 18,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 22,
+        "moveId": "takedown"
+      },
+      {
+        "level": 25,
+        "moveId": "agility"
+      },
+      {
+        "level": 29,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 32,
+        "moveId": "roost"
+      },
+      {
+        "level": 36,
+        "moveId": "drillpeck"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "fearow",
+        "level": 20
+      }
+    ]
+  },
+  {
+    "id": "fearow",
+    "dex": 22,
+    "name": "Fearow",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 65,
+      "spa": 61,
+      "spd": 61,
+      "spe": 100
+    },
+    "catchRate": 90,
+    "baseExp": 155,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.35,
+      "height": 2
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pluck"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 8,
+        "moveId": "assurance"
+      },
+      {
+        "level": 11,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 18,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 23,
+        "moveId": "takedown"
+      },
+      {
+        "level": 27,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "roost"
+      },
+      {
+        "level": 41,
+        "moveId": "drillpeck"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "ekans",
+    "dex": 23,
+    "name": "Ekans",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 35,
+      "atk": 60,
+      "def": 44,
+      "spa": 40,
+      "spd": 54,
+      "spe": 55
+    },
+    "catchRate": 255,
+    "baseExp": 58,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.5,
+      "height": 1.3
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 4,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 9,
+        "moveId": "bite"
+      },
+      {
+        "level": 12,
+        "moveId": "glare"
+      },
+      {
+        "level": 17,
+        "moveId": "screech"
+      },
+      {
+        "level": 20,
+        "moveId": "acid"
+      },
+      {
+        "level": 25,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 25,
+        "moveId": "swallow"
+      },
+      {
+        "level": 25,
+        "moveId": "spitup"
+      },
+      {
+        "level": 28,
+        "moveId": "acidspray"
+      },
+      {
+        "level": 33,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 36,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 38,
+        "moveId": "belch"
+      },
+      {
+        "level": 41,
+        "moveId": "haze"
+      },
+      {
+        "level": 44,
+        "moveId": "coil"
+      },
+      {
+        "level": 49,
+        "moveId": "gunkshot"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "arbok",
+        "level": 22
+      }
+    ]
+  },
+  {
+    "id": "arbok",
+    "dex": 24,
+    "name": "Arbok",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 95,
+      "def": 69,
+      "spa": 65,
+      "spd": 79,
+      "spe": 80
+    },
+    "catchRate": 90,
+    "baseExp": 157,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1.4,
+      "height": 2.3
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 12,
+        "moveId": "glare"
+      },
+      {
+        "level": 17,
+        "moveId": "screech"
+      },
+      {
+        "level": 20,
+        "moveId": "acid"
+      },
+      {
+        "level": 27,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 27,
+        "moveId": "swallow"
+      },
+      {
+        "level": 27,
+        "moveId": "spitup"
+      },
+      {
+        "level": 32,
+        "moveId": "acidspray"
+      },
+      {
+        "level": 39,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 44,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 48,
+        "moveId": "belch"
+      },
+      {
+        "level": 51,
+        "moveId": "haze"
+      },
+      {
+        "level": 56,
+        "moveId": "coil"
+      },
+      {
+        "level": 63,
+        "moveId": "gunkshot"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "pikachu",
     "dex": 25,
     "name": "Pikachu",
@@ -850,6 +2046,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 1.3
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 32,
     "learnset": [
       {
         "level": 1,
@@ -963,6 +2161,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.8,
       "height": 1.5
     },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 49,
     "learnset": [
       {
         "level": 1,
@@ -1056,6 +2256,1026 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "sandshrew",
+    "dex": 27,
+    "name": "Sandshrew",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 50,
+      "atk": 75,
+      "def": 85,
+      "spa": 20,
+      "spd": 30,
+      "spe": 40
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 3,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 6,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 9,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 15,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 21,
+        "moveId": "swift"
+      },
+      {
+        "level": 24,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 27,
+        "moveId": "agility"
+      },
+      {
+        "level": 30,
+        "moveId": "slash"
+      },
+      {
+        "level": 33,
+        "moveId": "dig"
+      },
+      {
+        "level": 36,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 39,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 42,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 45,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "sandslash",
+        "level": 22
+      }
+    ]
+  },
+  {
+    "id": "sandslash",
+    "dex": 28,
+    "name": "Sandslash",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 110,
+      "spa": 45,
+      "spd": 55,
+      "spe": 65
+    },
+    "catchRate": 90,
+    "baseExp": 158,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "crushclaw"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 9,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 15,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 21,
+        "moveId": "swift"
+      },
+      {
+        "level": 26,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 31,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 36,
+        "moveId": "slash"
+      },
+      {
+        "level": 41,
+        "moveId": "dig"
+      },
+      {
+        "level": 46,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 51,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 56,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 61,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "nidoranf",
+    "dex": 29,
+    "name": "Nidoran-F",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 55,
+      "atk": 47,
+      "def": 52,
+      "spa": 40,
+      "spd": 40,
+      "spe": 41
+    },
+    "catchRate": 235,
+    "baseExp": 55,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.8
+    },
+    "spawnLevelMin": 3,
+    "spawnLevelMax": 28,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 5,
+        "moveId": "scratch"
+      },
+      {
+        "level": 10,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 15,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 20,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 25,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 30,
+        "moveId": "bite"
+      },
+      {
+        "level": 35,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 40,
+        "moveId": "toxic"
+      },
+      {
+        "level": 45,
+        "moveId": "flatter"
+      },
+      {
+        "level": 50,
+        "moveId": "crunch"
+      },
+      {
+        "level": 55,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidorina",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "nidorina",
+    "dex": 30,
+    "name": "Nidorina",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 70,
+      "atk": 62,
+      "def": 67,
+      "spa": 55,
+      "spd": 55,
+      "spe": 56
+    },
+    "catchRate": 120,
+    "baseExp": 128,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 0.8
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 15,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 22,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 29,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 36,
+        "moveId": "bite"
+      },
+      {
+        "level": 43,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 50,
+        "moveId": "toxic"
+      },
+      {
+        "level": 57,
+        "moveId": "flatter"
+      },
+      {
+        "level": 64,
+        "moveId": "crunch"
+      },
+      {
+        "level": 71,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidoqueen",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  {
+    "id": "nidoqueen",
+    "dex": 31,
+    "name": "Nidoqueen",
+    "primaryType": "Poison",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 90,
+      "atk": 92,
+      "def": 87,
+      "spa": 75,
+      "spd": 85,
+      "spe": 76
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.6
+    },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "superpower"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "flatter"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "nidoranm",
+    "dex": 32,
+    "name": "Nidoran-M",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 46,
+      "atk": 57,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 50
+    },
+    "catchRate": 235,
+    "baseExp": 55,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 5,
+        "moveId": "peck"
+      },
+      {
+        "level": 10,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 15,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 20,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 25,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 30,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 35,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 40,
+        "moveId": "toxic"
+      },
+      {
+        "level": 45,
+        "moveId": "flatter"
+      },
+      {
+        "level": 50,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 55,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidorino",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "nidorino",
+    "dex": 33,
+    "name": "Nidorino",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 61,
+      "atk": 72,
+      "def": 57,
+      "spa": 55,
+      "spd": 55,
+      "spe": 65
+    },
+    "catchRate": 120,
+    "baseExp": 128,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 0.9
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "horndrill"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 15,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 22,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 29,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 36,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 43,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 50,
+        "moveId": "toxic"
+      },
+      {
+        "level": 57,
+        "moveId": "flatter"
+      },
+      {
+        "level": 64,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 71,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidoking",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  {
+    "id": "nidoking",
+    "dex": 34,
+    "name": "Nidoking",
+    "primaryType": "Poison",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 81,
+      "atk": 102,
+      "def": 77,
+      "spa": 85,
+      "spd": 75,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.5,
+      "height": 2.25
+    },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "thrash"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "flatter"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "horndrill"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "clefairy",
+    "dex": 35,
+    "name": "Clefairy",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 70,
+      "atk": 45,
+      "def": 48,
+      "spa": 60,
+      "spd": 65,
+      "spe": 35
+    },
+    "catchRate": 150,
+    "baseExp": 113,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 8,
+        "moveId": "encore"
+      },
+      {
+        "level": 12,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 16,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 20,
+        "moveId": "metronome"
+      },
+      {
+        "level": 24,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 28,
+        "moveId": "gravity"
+      },
+      {
+        "level": 32,
+        "moveId": "meteormash"
+      },
+      {
+        "level": 36,
+        "moveId": "followme"
+      },
+      {
+        "level": 40,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 44,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 48,
+        "moveId": "healingwish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "clefable",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  {
+    "id": "clefable",
+    "dex": 36,
+    "name": "Clefable",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 95,
+      "atk": 70,
+      "def": 73,
+      "spa": 95,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 25,
+    "baseExp": 242,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.6
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "metronome"
+      },
+      {
+        "level": 1,
+        "moveId": "gravity"
+      },
+      {
+        "level": 1,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "encore"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 1,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 1,
+        "moveId": "meteormash"
+      },
+      {
+        "level": 1,
+        "moveId": "followme"
+      },
+      {
+        "level": 1,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 1,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 1,
+        "moveId": "healingwish"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "vulpix",
     "dex": 37,
     "name": "Vulpix",
@@ -1075,6 +3295,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 1.1
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
     "learnset": [
       {
         "level": 1,
@@ -1164,6 +3386,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1,
       "height": 2
     },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -1241,6 +3465,1846 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "jigglypuff",
+    "dex": 39,
+    "name": "Jigglypuff",
+    "primaryType": "Normal",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 115,
+      "atk": 45,
+      "def": 20,
+      "spa": 45,
+      "spd": 25,
+      "spe": 20
+    },
+    "catchRate": 170,
+    "baseExp": 95,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.9
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "playnice"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 8,
+        "moveId": "covet"
+      },
+      {
+        "level": 12,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 12,
+        "moveId": "swallow"
+      },
+      {
+        "level": 12,
+        "moveId": "spitup"
+      },
+      {
+        "level": 16,
+        "moveId": "round"
+      },
+      {
+        "level": 20,
+        "moveId": "rest"
+      },
+      {
+        "level": 24,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 28,
+        "moveId": "mimic"
+      },
+      {
+        "level": 32,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 36,
+        "moveId": "hypervoice"
+      },
+      {
+        "level": 44,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "wigglytuff",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  {
+    "id": "wigglytuff",
+    "dex": 40,
+    "name": "Wigglytuff",
+    "primaryType": "Normal",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 140,
+      "atk": 70,
+      "def": 45,
+      "spa": 85,
+      "spd": 50,
+      "spe": 45
+    },
+    "catchRate": 50,
+    "baseExp": 218,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 1.4
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "rest"
+      },
+      {
+        "level": 1,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 1,
+        "moveId": "hypervoice"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "spitup"
+      },
+      {
+        "level": 1,
+        "moveId": "round"
+      },
+      {
+        "level": 1,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "mimic"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "playnice"
+      },
+      {
+        "level": 5,
+        "moveId": "playrough"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "zubat",
+    "dex": 41,
+    "name": "Zubat",
+    "primaryType": "Poison",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 30,
+      "spd": 40,
+      "spe": 55
+    },
+    "catchRate": 255,
+    "baseExp": 49,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 5,
+        "moveId": "astonish"
+      },
+      {
+        "level": 10,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 20,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 25,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 30,
+        "moveId": "bite"
+      },
+      {
+        "level": 35,
+        "moveId": "haze"
+      },
+      {
+        "level": 40,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 45,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 50,
+        "moveId": "airslash"
+      },
+      {
+        "level": 55,
+        "moveId": "leechlife"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "golbat",
+        "level": 22
+      }
+    ]
+  },
+  {
+    "id": "golbat",
+    "dex": 42,
+    "name": "Golbat",
+    "primaryType": "Poison",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 70,
+      "spa": 65,
+      "spd": 75,
+      "spe": 90
+    },
+    "catchRate": 90,
+    "baseExp": 159,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.2
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "screech"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 20,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 27,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 34,
+        "moveId": "bite"
+      },
+      {
+        "level": 41,
+        "moveId": "haze"
+      },
+      {
+        "level": 48,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 55,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 62,
+        "moveId": "airslash"
+      },
+      {
+        "level": 69,
+        "moveId": "leechlife"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "crobat",
+        "friendship": 160
+      }
+    ]
+  },
+  {
+    "id": "oddish",
+    "dex": 43,
+    "name": "Oddish",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 45,
+      "atk": 50,
+      "def": 55,
+      "spa": 75,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 255,
+    "baseExp": 64,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.7
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 4,
+        "moveId": "acid"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 12,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 14,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 16,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 18,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 20,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 24,
+        "moveId": "toxic"
+      },
+      {
+        "level": 28,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 32,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 36,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 40,
+        "moveId": "petaldance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "gloom",
+        "level": 21
+      }
+    ]
+  },
+  {
+    "id": "gloom",
+    "dex": 44,
+    "name": "Gloom",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 65,
+      "def": 70,
+      "spa": 85,
+      "spd": 75,
+      "spe": 40
+    },
+    "catchRate": 120,
+    "baseExp": 138,
+    "baseScale": 0.95,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 21,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 14,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 16,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 18,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 20,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 26,
+        "moveId": "toxic"
+      },
+      {
+        "level": 32,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 38,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 44,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 50,
+        "moveId": "petaldance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "vileplume",
+        "item": "livingrealms:leaf_stone"
+      },
+      {
+        "targetId": "bellossom",
+        "item": "livingrealms:sun_stone"
+      }
+    ]
+  },
+  {
+    "id": "vileplume",
+    "dex": 45,
+    "name": "Vileplume",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 85,
+      "spa": 110,
+      "spd": 90,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 245,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.8,
+      "height": 1.4
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 1,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "paras",
+    "dex": 46,
+    "name": "Paras",
+    "primaryType": "Bug",
+    "secondaryType": "Grass",
+    "baseStats": {
+      "hp": 35,
+      "atk": 70,
+      "def": 55,
+      "spa": 45,
+      "spd": 55,
+      "spe": 25
+    },
+    "catchRate": 190,
+    "baseExp": 57,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 0.5
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 6,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 6,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 11,
+        "moveId": "absorb"
+      },
+      {
+        "level": 17,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 22,
+        "moveId": "spore"
+      },
+      {
+        "level": 27,
+        "moveId": "slash"
+      },
+      {
+        "level": 33,
+        "moveId": "growth"
+      },
+      {
+        "level": 38,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 43,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 49,
+        "moveId": "ragepowder"
+      },
+      {
+        "level": 54,
+        "moveId": "xscissor"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "parasect",
+        "level": 24
+      }
+    ]
+  },
+  {
+    "id": "parasect",
+    "dex": 47,
+    "name": "Parasect",
+    "primaryType": "Bug",
+    "secondaryType": "Grass",
+    "baseStats": {
+      "hp": 60,
+      "atk": 95,
+      "def": 80,
+      "spa": 60,
+      "spd": 80,
+      "spe": 30
+    },
+    "catchRate": 75,
+    "baseExp": 142,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.3
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 17,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 22,
+        "moveId": "spore"
+      },
+      {
+        "level": 29,
+        "moveId": "slash"
+      },
+      {
+        "level": 37,
+        "moveId": "growth"
+      },
+      {
+        "level": 44,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 51,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 59,
+        "moveId": "ragepowder"
+      },
+      {
+        "level": 66,
+        "moveId": "xscissor"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "venonat",
+    "dex": 48,
+    "name": "Venonat",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 55,
+      "def": 50,
+      "spa": 40,
+      "spd": 55,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 61,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.9
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 11,
+        "moveId": "confusion"
+      },
+      {
+        "level": 13,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 23,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 25,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 29,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 35,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 37,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 41,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 47,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "venomoth",
+        "level": 31
+      }
+    ]
+  },
+  {
+    "id": "venomoth",
+    "dex": 49,
+    "name": "Venomoth",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 70,
+      "atk": 65,
+      "def": 60,
+      "spa": 90,
+      "spd": 75,
+      "spe": 90
+    },
+    "catchRate": 75,
+    "baseExp": 158,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.55
+    },
+    "spawnLevelMin": 31,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "silverwind"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "quiverdance"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 11,
+        "moveId": "confusion"
+      },
+      {
+        "level": 13,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 23,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 25,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 29,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 37,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 41,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 47,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 55,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "diglett",
+    "dex": 50,
+    "name": "Diglett",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 10,
+      "atk": 55,
+      "def": 25,
+      "spa": 35,
+      "spd": 45,
+      "spe": 95
+    },
+    "catchRate": 255,
+    "baseExp": 53,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.7
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 4,
+        "moveId": "growl"
+      },
+      {
+        "level": 8,
+        "moveId": "astonish"
+      },
+      {
+        "level": 12,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 16,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 20,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 28,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 32,
+        "moveId": "dig"
+      },
+      {
+        "level": 36,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 44,
+        "moveId": "fissure"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dugtrio",
+        "level": 26
+      }
+    ]
+  },
+  {
+    "id": "dugtrio",
+    "dex": 51,
+    "name": "Dugtrio",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 35,
+      "atk": 100,
+      "def": 50,
+      "spa": 50,
+      "spd": 70,
+      "spe": 120
+    },
+    "catchRate": 50,
+    "baseExp": 149,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.05,
+      "height": 1.1
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "rototiller"
+      },
+      {
+        "level": 12,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 16,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 20,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 36,
+        "moveId": "dig"
+      },
+      {
+        "level": 42,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 48,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 54,
+        "moveId": "fissure"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "meowth",
+    "dex": 52,
+    "name": "Meowth",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 40,
+      "spd": 40,
+      "spe": 90
+    },
+    "catchRate": 255,
+    "baseExp": 58,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.1
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 4,
+        "moveId": "feint"
+      },
+      {
+        "level": 8,
+        "moveId": "scratch"
+      },
+      {
+        "level": 12,
+        "moveId": "payday"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "assurance"
+      },
+      {
+        "level": 29,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 32,
+        "moveId": "screech"
+      },
+      {
+        "level": 36,
+        "moveId": "slash"
+      },
+      {
+        "level": 40,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 44,
+        "moveId": "playrough"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "persian",
+        "level": 28
+      }
+    ]
+  },
+  {
+    "id": "persian",
+    "dex": 53,
+    "name": "Persian",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 65,
+      "atk": 70,
+      "def": 60,
+      "spa": 65,
+      "spd": 65,
+      "spe": 115
+    },
+    "catchRate": 90,
+    "baseExp": 154,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "switcheroo"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 12,
+        "moveId": "payday"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "assurance"
+      },
+      {
+        "level": 31,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 36,
+        "moveId": "screech"
+      },
+      {
+        "level": 42,
+        "moveId": "slash"
+      },
+      {
+        "level": 48,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 54,
+        "moveId": "playrough"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "psyduck",
+    "dex": 54,
+    "name": "Psyduck",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 50,
+      "atk": 52,
+      "def": 48,
+      "spa": 65,
+      "spd": 50,
+      "spe": 55
+    },
+    "catchRate": 190,
+    "baseExp": 64,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 3,
+        "moveId": "watergun"
+      },
+      {
+        "level": 6,
+        "moveId": "confusion"
+      },
+      {
+        "level": 9,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 12,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 21,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 27,
+        "moveId": "soak"
+      },
+      {
+        "level": 30,
+        "moveId": "psychup"
+      },
+      {
+        "level": 34,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 39,
+        "moveId": "wonderroom"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "golduck",
+        "level": 33
+      }
+    ]
+  },
+  {
+    "id": "golduck",
+    "dex": 55,
+    "name": "Golduck",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 80,
+      "atk": 82,
+      "def": 78,
+      "spa": 95,
+      "spd": 80,
+      "spe": 85
+    },
+    "catchRate": 75,
+    "baseExp": 175,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.5
+    },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 9,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 12,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 21,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 27,
+        "moveId": "soak"
+      },
+      {
+        "level": 30,
+        "moveId": "psychup"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 45,
+        "moveId": "wonderroom"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mankey",
+    "dex": 56,
+    "name": "Mankey",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 40,
+      "atk": 80,
+      "def": 35,
+      "spa": 35,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 190,
+    "baseExp": 61,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 5,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 8,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 12,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 17,
+        "moveId": "swagger"
+      },
+      {
+        "level": 22,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 26,
+        "moveId": "assurance"
+      },
+      {
+        "level": 29,
+        "moveId": "punishment"
+      },
+      {
+        "level": 33,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 36,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 44,
+        "moveId": "outrage"
+      },
+      {
+        "level": 48,
+        "moveId": "finalgambit"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "primeape",
+        "level": 28
+      }
+    ]
+  },
+  {
+    "id": "primeape",
+    "dex": 57,
+    "name": "Primeape",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 65,
+      "atk": 105,
+      "def": 60,
+      "spa": 60,
+      "spd": 70,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseExp": 159,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "fling"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 5,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 8,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 15,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 17,
+        "moveId": "swagger"
+      },
+      {
+        "level": 22,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 26,
+        "moveId": "assurance"
+      },
+      {
+        "level": 30,
+        "moveId": "thrash"
+      },
+      {
+        "level": 35,
+        "moveId": "ragefist"
+      },
+      {
+        "level": 39,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 44,
+        "moveId": "screech"
+      },
+      {
+        "level": 48,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 53,
+        "moveId": "outrage"
+      },
+      {
+        "level": 57,
+        "moveId": "finalgambit"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "growlithe",
     "dex": 58,
     "name": "Growlithe",
@@ -1260,6 +5324,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.1,
       "height": 1.15
     },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 35,
     "learnset": [
       {
         "level": 1,
@@ -1357,6 +5423,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.2,
       "height": 1.7
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -1442,6 +5510,3059 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "poliwag",
+    "dex": 60,
+    "name": "Poliwag",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 40,
+      "atk": 50,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 90
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 6,
+        "moveId": "pound"
+      },
+      {
+        "level": 12,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 18,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "raindance"
+      },
+      {
+        "level": 30,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 36,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 42,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 48,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 54,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "poliwhirl",
+        "level": 25
+      }
+    ]
+  },
+  {
+    "id": "poliwhirl",
+    "dex": 61,
+    "name": "Poliwhirl",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 65,
+      "atk": 65,
+      "def": 65,
+      "spa": 50,
+      "spd": 50,
+      "spe": 90
+    },
+    "catchRate": 120,
+    "baseExp": 135,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 1.1
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 18,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "raindance"
+      },
+      {
+        "level": 32,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 40,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 56,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "poliwrath",
+        "item": "livingrealms:water_stone"
+      },
+      {
+        "targetId": "politoed",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "poliwrath",
+    "dex": 62,
+    "name": "Poliwrath",
+    "primaryType": "Water",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 90,
+      "atk": 95,
+      "def": 95,
+      "spa": 70,
+      "spd": 90,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 255,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "submission"
+      },
+      {
+        "level": 1,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "mindreader"
+      },
+      {
+        "level": 1,
+        "moveId": "raindance"
+      },
+      {
+        "level": 1,
+        "moveId": "circlethrow"
+      },
+      {
+        "level": 1,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "abra",
+    "dex": 63,
+    "name": "Abra",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 25,
+      "atk": 20,
+      "def": 15,
+      "spa": 105,
+      "spd": 55,
+      "spe": 90
+    },
+    "catchRate": 200,
+    "baseExp": 62,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "teleport"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kadabra",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "kadabra",
+    "dex": 64,
+    "name": "Kadabra",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 30,
+      "spa": 120,
+      "spd": 70,
+      "spe": 105
+    },
+    "catchRate": 100,
+    "baseExp": 140,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1,
+      "height": 1.4
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "teleport"
+      },
+      {
+        "level": 1,
+        "moveId": "kinesis"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 5,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 10,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "allyswitch"
+      },
+      {
+        "level": 20,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 25,
+        "moveId": "recover"
+      },
+      {
+        "level": 30,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 35,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 45,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 50,
+        "moveId": "calmmind"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "alakazam",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "alakazam",
+    "dex": 65,
+    "name": "Alakazam",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 45,
+      "spa": 135,
+      "spd": 95,
+      "spe": 120
+    },
+    "catchRate": 50,
+    "baseExp": 250,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.7
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "teleport"
+      },
+      {
+        "level": 1,
+        "moveId": "kinesis"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 5,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 10,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "allyswitch"
+      },
+      {
+        "level": 20,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 25,
+        "moveId": "recover"
+      },
+      {
+        "level": 30,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 35,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 45,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 50,
+        "moveId": "calmmind"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "machop",
+    "dex": 66,
+    "name": "Machop",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 70,
+      "atk": 80,
+      "def": 50,
+      "spa": 35,
+      "spd": 35,
+      "spe": 35
+    },
+    "catchRate": 180,
+    "baseExp": 61,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.4
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 8,
+        "moveId": "revenge"
+      },
+      {
+        "level": 12,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 16,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 29,
+        "moveId": "strength"
+      },
+      {
+        "level": 32,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 36,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 40,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 44,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 48,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 52,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "machoke",
+        "level": 28
+      }
+    ]
+  },
+  {
+    "id": "machoke",
+    "dex": 67,
+    "name": "Machoke",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 80,
+      "atk": 100,
+      "def": 70,
+      "spa": 50,
+      "spd": 60,
+      "spe": 45
+    },
+    "catchRate": 90,
+    "baseExp": 142,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.7
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "submission"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 12,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 16,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 31,
+        "moveId": "strength"
+      },
+      {
+        "level": 36,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 42,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 48,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 54,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 60,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "machamp",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "machamp",
+    "dex": 68,
+    "name": "Machamp",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 90,
+      "atk": 130,
+      "def": 80,
+      "spa": 65,
+      "spd": 85,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 1,
+      "height": 1.8
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "submission"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 12,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 16,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 31,
+        "moveId": "strength"
+      },
+      {
+        "level": 36,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 42,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 48,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 54,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 60,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "bellsprout",
+    "dex": 69,
+    "name": "Bellsprout",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 50,
+      "atk": 75,
+      "def": 35,
+      "spa": 70,
+      "spd": 30,
+      "spe": 40
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 7,
+        "moveId": "growth"
+      },
+      {
+        "level": 11,
+        "moveId": "wrap"
+      },
+      {
+        "level": 13,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 23,
+        "moveId": "acid"
+      },
+      {
+        "level": 27,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 29,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 35,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 39,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 41,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 47,
+        "moveId": "slam"
+      },
+      {
+        "level": 52,
+        "moveId": "powerwhip"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "weepinbell",
+        "level": 21
+      }
+    ]
+  },
+  {
+    "id": "weepinbell",
+    "dex": 70,
+    "name": "Weepinbell",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 50,
+      "spa": 85,
+      "spd": 45,
+      "spe": 55
+    },
+    "catchRate": 120,
+    "baseExp": 137,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.8
+    },
+    "spawnLevelMin": 21,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 13,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 24,
+        "moveId": "acid"
+      },
+      {
+        "level": 29,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 32,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 39,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 44,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 47,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 54,
+        "moveId": "slam"
+      },
+      {
+        "level": 58,
+        "moveId": "wringout"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "victreebel",
+        "item": "livingrealms:leaf_stone"
+      }
+    ]
+  },
+  {
+    "id": "victreebel",
+    "dex": 71,
+    "name": "Victreebel",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 80,
+      "atk": 105,
+      "def": 65,
+      "spa": 100,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 245,
+    "baseScale": 0.95,
+    "hitbox": {
+      "width": 1.15,
+      "height": 2
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "spitup"
+      },
+      {
+        "level": 1,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 1,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 1,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 1,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 1,
+        "moveId": "leaftornado"
+      },
+      {
+        "level": 1,
+        "moveId": "powerwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "slam"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 44,
+        "moveId": "leafblade"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "tentacool",
+    "dex": 72,
+    "name": "Tentacool",
+    "primaryType": "Water",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 40,
+      "def": 35,
+      "spa": 50,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 190,
+    "baseExp": 67,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 2.1
+    },
+    "spawnLevelMin": 9,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "acid"
+      },
+      {
+        "level": 8,
+        "moveId": "wrap"
+      },
+      {
+        "level": 12,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 16,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 20,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 28,
+        "moveId": "barrier"
+      },
+      {
+        "level": 32,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 36,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 40,
+        "moveId": "surf"
+      },
+      {
+        "level": 44,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "tentacruel",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "tentacruel",
+    "dex": 73,
+    "name": "Tentacruel",
+    "primaryType": "Water",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 80,
+      "atk": 70,
+      "def": 65,
+      "spa": 80,
+      "spd": 120,
+      "spe": 100
+    },
+    "catchRate": 60,
+    "baseExp": 180,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.2,
+      "height": 2.45
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "reflecttype"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 16,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 20,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 28,
+        "moveId": "hex"
+      },
+      {
+        "level": 34,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 40,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 46,
+        "moveId": "surf"
+      },
+      {
+        "level": 52,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 58,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "geodude",
+    "dex": 74,
+    "name": "Geodude",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 40,
+      "atk": 80,
+      "def": 100,
+      "spa": 30,
+      "spd": 30,
+      "spe": 20
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 6,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 16,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 18,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 24,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 28,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 34,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 36,
+        "moveId": "explosion"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 42,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "graveler",
+        "level": 25
+      }
+    ]
+  },
+  {
+    "id": "graveler",
+    "dex": 75,
+    "name": "Graveler",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 55,
+      "atk": 95,
+      "def": 115,
+      "spa": 45,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 120,
+    "baseExp": 137,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 16,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 18,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 24,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 30,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 34,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 44,
+        "moveId": "explosion"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "golem",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "golem",
+    "dex": 76,
+    "name": "Golem",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 130,
+      "spa": 55,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseExp": 248,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.7
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 1,
+        "moveId": "steamroller"
+      },
+      {
+        "level": 1,
+        "moveId": "heavyslam"
+      },
+      {
+        "level": 16,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 18,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 22,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 24,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 30,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 34,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 44,
+        "moveId": "explosion"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "ponyta",
+    "dex": 77,
+    "name": "Ponyta",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 50,
+      "atk": 85,
+      "def": 55,
+      "spa": 65,
+      "spd": 65,
+      "spe": 90
+    },
+    "catchRate": 190,
+    "baseExp": 82,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.4
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 10,
+        "moveId": "ember"
+      },
+      {
+        "level": 15,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 30,
+        "moveId": "stomp"
+      },
+      {
+        "level": 35,
+        "moveId": "firespin"
+      },
+      {
+        "level": 41,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "inferno"
+      },
+      {
+        "level": 50,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 55,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "rapidash",
+        "level": 40
+      }
+    ]
+  },
+  {
+    "id": "rapidash",
+    "dex": 78,
+    "name": "Rapidash",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 65,
+      "atk": 100,
+      "def": 70,
+      "spa": 80,
+      "spd": 80,
+      "spe": 105
+    },
+    "catchRate": 60,
+    "baseExp": 175,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "smartstrike"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 15,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 30,
+        "moveId": "stomp"
+      },
+      {
+        "level": 35,
+        "moveId": "firespin"
+      },
+      {
+        "level": 43,
+        "moveId": "takedown"
+      },
+      {
+        "level": 49,
+        "moveId": "inferno"
+      },
+      {
+        "level": 56,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 63,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "slowpoke",
+    "dex": 79,
+    "name": "Slowpoke",
+    "primaryType": "Water",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 90,
+      "atk": 65,
+      "def": 65,
+      "spa": 40,
+      "spd": 40,
+      "spe": 15
+    },
+    "catchRate": 190,
+    "baseExp": 63,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.2,
+      "height": 0.7
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "curse"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 3,
+        "moveId": "growl"
+      },
+      {
+        "level": 6,
+        "moveId": "watergun"
+      },
+      {
+        "level": 9,
+        "moveId": "yawn"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 24,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "slackoff"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 39,
+        "moveId": "psychup"
+      },
+      {
+        "level": 42,
+        "moveId": "raindance"
+      },
+      {
+        "level": 45,
+        "moveId": "healpulse"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "slowbro",
+        "level": 37
+      },
+      {
+        "targetId": "slowking",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "slowbro",
+    "dex": 80,
+    "name": "Slowbro",
+    "primaryType": "Water",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 95,
+      "atk": 75,
+      "def": 110,
+      "spa": 100,
+      "spd": 80,
+      "spe": 30
+    },
+    "catchRate": 75,
+    "baseExp": 172,
+    "baseScale": 1.3,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.3
+    },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "curse"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 9,
+        "moveId": "yawn"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 24,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "slackoff"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 41,
+        "moveId": "psychup"
+      },
+      {
+        "level": 46,
+        "moveId": "raindance"
+      },
+      {
+        "level": 51,
+        "moveId": "healpulse"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "magnemite",
+    "dex": 81,
+    "name": "Magnemite",
+    "primaryType": "Electric",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 25,
+      "atk": 35,
+      "def": 70,
+      "spa": 95,
+      "spd": 55,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 65,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.6
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetbomb"
+      },
+      {
+        "level": 4,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 8,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 12,
+        "moveId": "electroball"
+      },
+      {
+        "level": 16,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 32,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 36,
+        "moveId": "discharge"
+      },
+      {
+        "level": 40,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 44,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 48,
+        "moveId": "lockon"
+      },
+      {
+        "level": 52,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magneton",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "magneton",
+    "dex": 82,
+    "name": "Magneton",
+    "primaryType": "Electric",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 50,
+      "atk": 60,
+      "def": 95,
+      "spa": 120,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 60,
+    "baseExp": 163,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.1,
+      "height": 1.4
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorshot"
+      },
+      {
+        "level": 1,
+        "moveId": "electricterrain"
+      },
+      {
+        "level": 12,
+        "moveId": "electroball"
+      },
+      {
+        "level": 16,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 34,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 46,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "lockon"
+      },
+      {
+        "level": 64,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magnezone",
+        "item": "livingrealms:thunder_stone"
+      }
+    ]
+  },
+  {
+    "id": "farfetchd",
+    "dex": 83,
+    "name": "Farfetch’d",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 52,
+      "atk": 90,
+      "def": 55,
+      "spa": 58,
+      "spd": 62,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 132,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 13,
+    "spawnLevelMax": 38,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 5,
+        "moveId": "leer"
+      },
+      {
+        "level": 10,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 15,
+        "moveId": "cut"
+      },
+      {
+        "level": 20,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 25,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 30,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 35,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 40,
+        "moveId": "slash"
+      },
+      {
+        "level": 45,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 50,
+        "moveId": "airslash"
+      },
+      {
+        "level": 55,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 60,
+        "moveId": "agility"
+      },
+      {
+        "level": 65,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "doduo",
+    "dex": 84,
+    "name": "Doduo",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 35,
+      "atk": 85,
+      "def": 45,
+      "spa": 35,
+      "spd": 35,
+      "spe": 75
+    },
+    "catchRate": 190,
+    "baseExp": 62,
+    "baseScale": 1.3,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.4
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 5,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 9,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 14,
+        "moveId": "pluck"
+      },
+      {
+        "level": 19,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 23,
+        "moveId": "agility"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "acupressure"
+      },
+      {
+        "level": 33,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 36,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 39,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 43,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dodrio",
+        "level": 31
+      }
+    ]
+  },
+  {
+    "id": "dodrio",
+    "dex": 85,
+    "name": "Dodrio",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 60,
+      "atk": 110,
+      "def": 70,
+      "spa": 60,
+      "spd": 60,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseExp": 165,
+    "baseScale": 1.6,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.6
+    },
+    "spawnLevelMin": 31,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "jumpkick"
+      },
+      {
+        "level": 12,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "pluck"
+      },
+      {
+        "level": 19,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 23,
+        "moveId": "agility"
+      },
+      {
+        "level": 26,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "acupressure"
+      },
+      {
+        "level": 34,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 38,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 43,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 50,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "seel",
+    "dex": 86,
+    "name": "Seel",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 65,
+      "atk": 45,
+      "def": 55,
+      "spa": 45,
+      "spd": 70,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 65,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 3,
+        "moveId": "growl"
+      },
+      {
+        "level": 7,
+        "moveId": "charm"
+      },
+      {
+        "level": 11,
+        "moveId": "icywind"
+      },
+      {
+        "level": 13,
+        "moveId": "encore"
+      },
+      {
+        "level": 17,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 21,
+        "moveId": "rest"
+      },
+      {
+        "level": 23,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 27,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 31,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 33,
+        "moveId": "brine"
+      },
+      {
+        "level": 37,
+        "moveId": "takedown"
+      },
+      {
+        "level": 41,
+        "moveId": "dive"
+      },
+      {
+        "level": 43,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 47,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 51,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 53,
+        "moveId": "snowscape"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dewgong",
+        "level": 34
+      }
+    ]
+  },
+  {
+    "id": "dewgong",
+    "dex": 87,
+    "name": "Dewgong",
+    "primaryType": "Water",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 90,
+      "atk": 70,
+      "def": 80,
+      "spa": 70,
+      "spd": 95,
+      "spe": 70
+    },
+    "catchRate": 75,
+    "baseExp": 166,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.7,
+      "height": 2
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "signalbeam"
+      },
+      {
+        "level": 1,
+        "moveId": "icywind"
+      },
+      {
+        "level": 1,
+        "moveId": "sheercold"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 13,
+        "moveId": "encore"
+      },
+      {
+        "level": 17,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 21,
+        "moveId": "rest"
+      },
+      {
+        "level": 23,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 27,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 31,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 33,
+        "moveId": "brine"
+      },
+      {
+        "level": 39,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "dive"
+      },
+      {
+        "level": 49,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 55,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 61,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 65,
+        "moveId": "snowscape"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "grimer",
+    "dex": 88,
+    "name": "Grimer",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 80,
+      "atk": 80,
+      "def": 50,
+      "spa": 40,
+      "spd": 50,
+      "spe": 25
+    },
+    "catchRate": 190,
+    "baseExp": 65,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.25,
+      "height": 1.25
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 4,
+        "moveId": "harden"
+      },
+      {
+        "level": 7,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 12,
+        "moveId": "disable"
+      },
+      {
+        "level": 15,
+        "moveId": "sludge"
+      },
+      {
+        "level": 18,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 21,
+        "moveId": "minimize"
+      },
+      {
+        "level": 26,
+        "moveId": "toxic"
+      },
+      {
+        "level": 29,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 37,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "gunkshot"
+      },
+      {
+        "level": 43,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 46,
+        "moveId": "belch"
+      },
+      {
+        "level": 48,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "muk",
+        "level": 38
+      }
+    ]
+  },
+  {
+    "id": "muk",
+    "dex": 89,
+    "name": "Muk",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 105,
+      "atk": 105,
+      "def": 75,
+      "spa": 65,
+      "spd": 100,
+      "spe": 50
+    },
+    "catchRate": 75,
+    "baseExp": 175,
+    "baseScale": 1.35,
+    "hitbox": {
+      "width": 1.75,
+      "height": 1.25
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "venomdrench"
+      },
+      {
+        "level": 12,
+        "moveId": "disable"
+      },
+      {
+        "level": 15,
+        "moveId": "sludge"
+      },
+      {
+        "level": 18,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 21,
+        "moveId": "minimize"
+      },
+      {
+        "level": 26,
+        "moveId": "toxic"
+      },
+      {
+        "level": 29,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 37,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "gunkshot"
+      },
+      {
+        "level": 46,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 52,
+        "moveId": "belch"
+      },
+      {
+        "level": 57,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "shellder",
+    "dex": 90,
+    "name": "Shellder",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 65,
+      "def": 100,
+      "spa": 45,
+      "spd": 25,
+      "spe": 40
+    },
+    "catchRate": 190,
+    "baseExp": 61,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.5
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 8,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 12,
+        "moveId": "leer"
+      },
+      {
+        "level": 16,
+        "moveId": "whirlpool"
+      },
+      {
+        "level": 20,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 24,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 28,
+        "moveId": "protect"
+      },
+      {
+        "level": 32,
+        "moveId": "razorshell"
+      },
+      {
+        "level": 36,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 40,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 44,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "cloyster",
+        "item": "livingrealms:water_stone"
+      }
+    ]
+  },
+  {
+    "id": "cloyster",
+    "dex": 91,
+    "name": "Cloyster",
+    "primaryType": "Water",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 50,
+      "atk": 95,
+      "def": 180,
+      "spa": 85,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 60,
+    "baseExp": 184,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 2,
+      "height": 2
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 1,
+        "moveId": "protect"
+      },
+      {
+        "level": 1,
+        "moveId": "spikes"
+      },
+      {
+        "level": 1,
+        "moveId": "spikecannon"
+      },
+      {
+        "level": 1,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 1,
+        "moveId": "whirlpool"
+      },
+      {
+        "level": 1,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 1,
+        "moveId": "iciclecrash"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 1,
+        "moveId": "iciclespear"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 5,
+        "moveId": "razorshell"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "gastly",
     "dex": 92,
     "name": "Gastly",
@@ -1462,6 +8583,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.75,
       "height": 1.1
     },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
     "learnset": [
       {
         "level": 1,
@@ -1548,6 +8671,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.1,
       "height": 1.2
     },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -1642,6 +8767,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.3,
       "height": 1.6
     },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -1719,6 +8846,2799 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "onix",
+    "dex": 95,
+    "name": "Onix",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 35,
+      "atk": 45,
+      "def": 160,
+      "spa": 30,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 77,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 4
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 4,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 8,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 12,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 16,
+        "moveId": "curse"
+      },
+      {
+        "level": 20,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 32,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 36,
+        "moveId": "slam"
+      },
+      {
+        "level": 40,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 44,
+        "moveId": "dig"
+      },
+      {
+        "level": 48,
+        "moveId": "irontail"
+      },
+      {
+        "level": 52,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 56,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "steelix",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "drowzee",
+    "dex": 96,
+    "name": "Drowzee",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 60,
+      "atk": 48,
+      "def": 45,
+      "spa": 43,
+      "spd": 90,
+      "spe": 42
+    },
+    "catchRate": 190,
+    "baseExp": 66,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.35
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 5,
+        "moveId": "disable"
+      },
+      {
+        "level": 9,
+        "moveId": "confusion"
+      },
+      {
+        "level": 13,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 17,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 21,
+        "moveId": "meditate"
+      },
+      {
+        "level": 25,
+        "moveId": "psychup"
+      },
+      {
+        "level": 29,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 33,
+        "moveId": "swagger"
+      },
+      {
+        "level": 37,
+        "moveId": "synchronoise"
+      },
+      {
+        "level": 41,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 45,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 49,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "hypno",
+        "level": 26
+      }
+    ]
+  },
+  {
+    "id": "hypno",
+    "dex": 97,
+    "name": "Hypno",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 85,
+      "atk": 73,
+      "def": 70,
+      "spa": 73,
+      "spd": 115,
+      "spe": 67
+    },
+    "catchRate": 75,
+    "baseExp": 169,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.6
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightmare"
+      },
+      {
+        "level": 1,
+        "moveId": "switcheroo"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "meditate"
+      },
+      {
+        "level": 1,
+        "moveId": "synchronoise"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 13,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 17,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 21,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "psychup"
+      },
+      {
+        "level": 32,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 37,
+        "moveId": "swagger"
+      },
+      {
+        "level": 42,
+        "moveId": "psychic"
+      },
+      {
+        "level": 47,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 51,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 56,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "krabby",
+    "dex": 98,
+    "name": "Krabby",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 105,
+      "def": 90,
+      "spa": 25,
+      "spd": 25,
+      "spe": 50
+    },
+    "catchRate": 225,
+    "baseExp": 65,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 0.7
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "visegrip"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "harden"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 12,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 16,
+        "moveId": "protect"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "stomp"
+      },
+      {
+        "level": 29,
+        "moveId": "flail"
+      },
+      {
+        "level": 32,
+        "moveId": "razorshell"
+      },
+      {
+        "level": 36,
+        "moveId": "slam"
+      },
+      {
+        "level": 40,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 44,
+        "moveId": "crabhammer"
+      },
+      {
+        "level": 48,
+        "moveId": "guillotine"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kingler",
+        "level": 28
+      }
+    ]
+  },
+  {
+    "id": "kingler",
+    "dex": 99,
+    "name": "Kingler",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 55,
+      "atk": 130,
+      "def": 115,
+      "spa": 50,
+      "spd": 50,
+      "spe": 75
+    },
+    "catchRate": 60,
+    "baseExp": 166,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1.8,
+      "height": 1
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "visegrip"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 1,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 16,
+        "moveId": "protect"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "stomp"
+      },
+      {
+        "level": 31,
+        "moveId": "flail"
+      },
+      {
+        "level": 36,
+        "moveId": "razorshell"
+      },
+      {
+        "level": 42,
+        "moveId": "slam"
+      },
+      {
+        "level": 48,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 54,
+        "moveId": "crabhammer"
+      },
+      {
+        "level": 60,
+        "moveId": "guillotine"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "voltorb",
+    "dex": 100,
+    "name": "Voltorb",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 40,
+      "atk": 30,
+      "def": 50,
+      "spa": 55,
+      "spd": 55,
+      "spe": 100
+    },
+    "catchRate": 190,
+    "baseExp": 66,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.7
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "charge"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 4,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 6,
+        "moveId": "eerieimpulse"
+      },
+      {
+        "level": 9,
+        "moveId": "spark"
+      },
+      {
+        "level": 11,
+        "moveId": "rollout"
+      },
+      {
+        "level": 13,
+        "moveId": "screech"
+      },
+      {
+        "level": 16,
+        "moveId": "chargebeam"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 22,
+        "moveId": "electroball"
+      },
+      {
+        "level": 26,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 29,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 34,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 37,
+        "moveId": "discharge"
+      },
+      {
+        "level": 41,
+        "moveId": "explosion"
+      },
+      {
+        "level": 46,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 50,
+        "moveId": "mirrorcoat"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "electrode",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "electrode",
+    "dex": 101,
+    "name": "Electrode",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 70,
+      "spa": 80,
+      "spd": 80,
+      "spe": 150
+    },
+    "catchRate": 60,
+    "baseExp": 172,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.15
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "charge"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 1,
+        "moveId": "eerieimpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 9,
+        "moveId": "spark"
+      },
+      {
+        "level": 11,
+        "moveId": "rollout"
+      },
+      {
+        "level": 13,
+        "moveId": "screech"
+      },
+      {
+        "level": 16,
+        "moveId": "chargebeam"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 22,
+        "moveId": "electroball"
+      },
+      {
+        "level": 26,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 29,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 36,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 41,
+        "moveId": "discharge"
+      },
+      {
+        "level": 47,
+        "moveId": "explosion"
+      },
+      {
+        "level": 54,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 58,
+        "moveId": "mirrorcoat"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "exeggcute",
+    "dex": 102,
+    "name": "Exeggcute",
+    "primaryType": "Grass",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 60,
+      "atk": 40,
+      "def": 80,
+      "spa": 60,
+      "spd": 45,
+      "spe": 40
+    },
+    "catchRate": 90,
+    "baseExp": 65,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.1,
+      "height": 0.5
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "barrage"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 5,
+        "moveId": "reflect"
+      },
+      {
+        "level": 10,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 15,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 20,
+        "moveId": "confusion"
+      },
+      {
+        "level": 25,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 30,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 35,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 40,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 45,
+        "moveId": "uproar"
+      },
+      {
+        "level": 50,
+        "moveId": "bestow"
+      },
+      {
+        "level": 55,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "exeggutor",
+        "item": "livingrealms:leaf_stone"
+      }
+    ]
+  },
+  {
+    "id": "exeggutor",
+    "dex": 103,
+    "name": "Exeggutor",
+    "primaryType": "Grass",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 95,
+      "atk": 95,
+      "def": 85,
+      "spa": 125,
+      "spd": 75,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 186,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1.8,
+      "height": 3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "seedbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "barrage"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "stomp"
+      },
+      {
+        "level": 1,
+        "moveId": "eggbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "woodhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 1,
+        "moveId": "solarbeam"
+      },
+      {
+        "level": 1,
+        "moveId": "reflect"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 1,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 1,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 1,
+        "moveId": "uproar"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "cubone",
+    "dex": 104,
+    "name": "Cubone",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 50,
+      "atk": 50,
+      "def": 95,
+      "spa": 40,
+      "spd": 50,
+      "spe": 35
+    },
+    "catchRate": 190,
+    "baseExp": 64,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.55,
+      "height": 0.87
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "boneclub"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 8,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 12,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 16,
+        "moveId": "retaliate"
+      },
+      {
+        "level": 20,
+        "moveId": "fling"
+      },
+      {
+        "level": 24,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 29,
+        "moveId": "bonerush"
+      },
+      {
+        "level": 32,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 40,
+        "moveId": "bonemerang"
+      },
+      {
+        "level": 44,
+        "moveId": "thrash"
+      },
+      {
+        "level": 48,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "marowak",
+        "level": 28
+      }
+    ]
+  },
+  {
+    "id": "marowak",
+    "dex": 105,
+    "name": "Marowak",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 110,
+      "spa": 50,
+      "spd": 80,
+      "spe": 45
+    },
+    "catchRate": 75,
+    "baseExp": 149,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "boneclub"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 12,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 16,
+        "moveId": "retaliate"
+      },
+      {
+        "level": 20,
+        "moveId": "fling"
+      },
+      {
+        "level": 24,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 31,
+        "moveId": "bonerush"
+      },
+      {
+        "level": 36,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 42,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 48,
+        "moveId": "bonemerang"
+      },
+      {
+        "level": 54,
+        "moveId": "thrash"
+      },
+      {
+        "level": 60,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "hitmonlee",
+    "dex": 106,
+    "name": "Hitmonlee",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 50,
+      "atk": 120,
+      "def": 53,
+      "spa": 35,
+      "spd": 110,
+      "spe": 87
+    },
+    "catchRate": 45,
+    "baseExp": 159,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.45
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "meditate"
+      },
+      {
+        "level": 1,
+        "moveId": "rollingkick"
+      },
+      {
+        "level": 1,
+        "moveId": "jumpkick"
+      },
+      {
+        "level": 1,
+        "moveId": "brickbreak"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "mindreader"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 4,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 8,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 12,
+        "moveId": "endure"
+      },
+      {
+        "level": 16,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 21,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 24,
+        "moveId": "blazekick"
+      },
+      {
+        "level": 28,
+        "moveId": "feint"
+      },
+      {
+        "level": 32,
+        "moveId": "megakick"
+      },
+      {
+        "level": 36,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 40,
+        "moveId": "reversal"
+      },
+      {
+        "level": 44,
+        "moveId": "highjumpkick"
+      },
+      {
+        "level": 50,
+        "moveId": "axekick"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "hitmonchan",
+    "dex": 107,
+    "name": "Hitmonchan",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 50,
+      "atk": 105,
+      "def": 79,
+      "spa": 35,
+      "spd": 110,
+      "spe": 76
+    },
+    "catchRate": 45,
+    "baseExp": 159,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 0.65,
+      "height": 1.6
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "drainpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "machpunch"
+      },
+      {
+        "level": 8,
+        "moveId": "vacuumwave"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 16,
+        "moveId": "bulletpunch"
+      },
+      {
+        "level": 21,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 24,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 24,
+        "moveId": "icepunch"
+      },
+      {
+        "level": 24,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 28,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "megapunch"
+      },
+      {
+        "level": 36,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 40,
+        "moveId": "counter"
+      },
+      {
+        "level": 44,
+        "moveId": "focuspunch"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "lickitung",
+    "dex": 108,
+    "name": "Lickitung",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 90,
+      "atk": 55,
+      "def": 75,
+      "spa": 60,
+      "spd": 75,
+      "spe": 30
+    },
+    "catchRate": 45,
+    "baseExp": 77,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 6,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 18,
+        "moveId": "wrap"
+      },
+      {
+        "level": 24,
+        "moveId": "disable"
+      },
+      {
+        "level": 30,
+        "moveId": "stomp"
+      },
+      {
+        "level": 36,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 42,
+        "moveId": "screech"
+      },
+      {
+        "level": 48,
+        "moveId": "slam"
+      },
+      {
+        "level": 54,
+        "moveId": "powerwhip"
+      },
+      {
+        "level": 60,
+        "moveId": "bellydrum"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "koffing",
+    "dex": 109,
+    "name": "Koffing",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 65,
+      "def": 95,
+      "spa": 60,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 190,
+    "baseExp": 68,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.2
+    },
+    "spawnLevelMin": 9,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "smog"
+      },
+      {
+        "level": 8,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "assurance"
+      },
+      {
+        "level": 20,
+        "moveId": "sludge"
+      },
+      {
+        "level": 24,
+        "moveId": "haze"
+      },
+      {
+        "level": 28,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 36,
+        "moveId": "toxic"
+      },
+      {
+        "level": 40,
+        "moveId": "belch"
+      },
+      {
+        "level": 44,
+        "moveId": "explosion"
+      },
+      {
+        "level": 48,
+        "moveId": "memento"
+      },
+      {
+        "level": 52,
+        "moveId": "destinybond"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "weezing",
+        "level": 35
+      }
+    ]
+  },
+  {
+    "id": "weezing",
+    "dex": 110,
+    "name": "Weezing",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 120,
+      "spa": 85,
+      "spd": 70,
+      "spe": 60
+    },
+    "catchRate": 60,
+    "baseExp": 172,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.4
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 1,
+        "moveId": "heatwave"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "assurance"
+      },
+      {
+        "level": 20,
+        "moveId": "sludge"
+      },
+      {
+        "level": 24,
+        "moveId": "haze"
+      },
+      {
+        "level": 28,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 38,
+        "moveId": "toxic"
+      },
+      {
+        "level": 44,
+        "moveId": "belch"
+      },
+      {
+        "level": 50,
+        "moveId": "explosion"
+      },
+      {
+        "level": 56,
+        "moveId": "memento"
+      },
+      {
+        "level": 62,
+        "moveId": "destinybond"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "rhyhorn",
+    "dex": 111,
+    "name": "Rhyhorn",
+    "primaryType": "Ground",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 80,
+      "atk": 85,
+      "def": 95,
+      "spa": 30,
+      "spd": 30,
+      "spe": 25
+    },
+    "catchRate": 120,
+    "baseExp": 69,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.4
+    },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 35,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 10,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 25,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 35,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 50,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 55,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 60,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "rhydon",
+        "level": 42
+      }
+    ]
+  },
+  {
+    "id": "rhydon",
+    "dex": 112,
+    "name": "Rhydon",
+    "primaryType": "Ground",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 105,
+      "atk": 130,
+      "def": 120,
+      "spa": 45,
+      "spd": 45,
+      "spe": 40
+    },
+    "catchRate": 60,
+    "baseExp": 170,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2
+    },
+    "spawnLevelMin": 42,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 25,
+        "moveId": "stomp"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 35,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 47,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 61,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 68,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "rhyperior",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "chansey",
+    "dex": 113,
+    "name": "Chansey",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 250,
+      "atk": 5,
+      "def": 5,
+      "spa": 35,
+      "spd": 105,
+      "spe": 50
+    },
+    "catchRate": 30,
+    "baseExp": 395,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.4
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "eggbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 8,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 12,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 16,
+        "moveId": "sing"
+      },
+      {
+        "level": 20,
+        "moveId": "bestow"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 28,
+        "moveId": "healpulse"
+      },
+      {
+        "level": 32,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 44,
+        "moveId": "softboiled"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "healingwish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "blissey",
+        "friendship": 160
+      }
+    ]
+  },
+  {
+    "id": "tangela",
+    "dex": 114,
+    "name": "Tangela",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 65,
+      "atk": 55,
+      "def": 115,
+      "spa": 100,
+      "spd": 40,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 87,
+    "baseScale": 1.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.6
+    },
+    "spawnLevelMin": 19,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 4,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 8,
+        "moveId": "growth"
+      },
+      {
+        "level": 12,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 16,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 20,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 24,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 28,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 32,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 36,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 40,
+        "moveId": "slam"
+      },
+      {
+        "level": 44,
+        "moveId": "tickle"
+      },
+      {
+        "level": 48,
+        "moveId": "powerwhip"
+      },
+      {
+        "level": 52,
+        "moveId": "ingrain"
+      },
+      {
+        "level": 56,
+        "moveId": "grassyterrain"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "kangaskhan",
+    "dex": 115,
+    "name": "Kangaskhan",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 105,
+      "atk": 95,
+      "def": 80,
+      "spa": 40,
+      "spd": 80,
+      "spe": 90
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 2,
+      "height": 3.2
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "dizzypunch"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 4,
+        "moveId": "growl"
+      },
+      {
+        "level": 8,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 12,
+        "moveId": "bite"
+      },
+      {
+        "level": 16,
+        "moveId": "stomp"
+      },
+      {
+        "level": 20,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 24,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 28,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 32,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "crunch"
+      },
+      {
+        "level": 40,
+        "moveId": "endure"
+      },
+      {
+        "level": 44,
+        "moveId": "reversal"
+      },
+      {
+        "level": 48,
+        "moveId": "outrage"
+      },
+      {
+        "level": 52,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "horsea",
+    "dex": 116,
+    "name": "Horsea",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 40,
+      "def": 70,
+      "spa": 70,
+      "spd": 25,
+      "spe": 60
+    },
+    "catchRate": 225,
+    "baseExp": 59,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.5,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 5,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 10,
+        "moveId": "twister"
+      },
+      {
+        "level": 15,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 20,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 40,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 45,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 50,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 55,
+        "moveId": "raindance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "seadra",
+        "level": 32
+      }
+    ]
+  },
+  {
+    "id": "seadra",
+    "dex": 117,
+    "name": "Seadra",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 55,
+      "atk": 65,
+      "def": 95,
+      "spa": 95,
+      "spd": 45,
+      "spe": 85
+    },
+    "catchRate": 75,
+    "baseExp": 154,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.5
+    },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 15,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 20,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 37,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 44,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 51,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 58,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 65,
+        "moveId": "raindance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kingdra",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "goldeen",
+    "dex": 118,
+    "name": "Goldeen",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 45,
+      "atk": 67,
+      "def": 60,
+      "spa": 35,
+      "spd": 50,
+      "spe": 63
+    },
+    "catchRate": 225,
+    "baseExp": 64,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 0.8
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 10,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 30,
+        "moveId": "flail"
+      },
+      {
+        "level": 35,
+        "moveId": "waterfall"
+      },
+      {
+        "level": 40,
+        "moveId": "soak"
+      },
+      {
+        "level": 45,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 50,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "seaking",
+        "level": 33
+      }
+    ]
+  },
+  {
+    "id": "seaking",
+    "dex": 119,
+    "name": "Seaking",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 80,
+      "atk": 92,
+      "def": 65,
+      "spa": 65,
+      "spd": 80,
+      "spe": 68
+    },
+    "catchRate": 60,
+    "baseExp": 158,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.4,
+      "height": 1.3
+    },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 30,
+        "moveId": "flail"
+      },
+      {
+        "level": 37,
+        "moveId": "waterfall"
+      },
+      {
+        "level": 44,
+        "moveId": "soak"
+      },
+      {
+        "level": 51,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 58,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "staryu",
+    "dex": 120,
+    "name": "Staryu",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 45,
+      "def": 55,
+      "spa": 70,
+      "spd": 55,
+      "spe": 85
+    },
+    "catchRate": 225,
+    "baseExp": 68,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 9,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 4,
+        "moveId": "watergun"
+      },
+      {
+        "level": 8,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 12,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 16,
+        "moveId": "minimize"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 24,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 28,
+        "moveId": "brine"
+      },
+      {
+        "level": 32,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 36,
+        "moveId": "powergem"
+      },
+      {
+        "level": 40,
+        "moveId": "psychic"
+      },
+      {
+        "level": 44,
+        "moveId": "surf"
+      },
+      {
+        "level": 48,
+        "moveId": "recover"
+      },
+      {
+        "level": 52,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 56,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "starmie",
+        "item": "livingrealms:water_stone"
+      }
+    ]
+  },
+  {
+    "id": "starmie",
+    "dex": 121,
+    "name": "Starmie",
+    "primaryType": "Water",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 60,
+      "atk": 75,
+      "def": 85,
+      "spa": 100,
+      "spd": 85,
+      "spe": 115
+    },
+    "catchRate": 60,
+    "baseExp": 182,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.1
+    },
+    "spawnLevelMin": 29,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 1,
+        "moveId": "recover"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 1,
+        "moveId": "psychic"
+      },
+      {
+        "level": 1,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 1,
+        "moveId": "brine"
+      },
+      {
+        "level": 1,
+        "moveId": "surf"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mrmime",
+    "dex": 122,
+    "name": "Mr. Mime",
+    "primaryType": "Psychic",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 65,
+      "spa": 100,
+      "spd": 120,
+      "spe": 90
+    },
+    "catchRate": 45,
+    "baseExp": 161,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.8
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 1,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "meditate"
+      },
+      {
+        "level": 1,
+        "moveId": "encore"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 1,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "tickle"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 16,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 20,
+        "moveId": "protect"
+      },
+      {
+        "level": 24,
+        "moveId": "recycle"
+      },
+      {
+        "level": 28,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 32,
+        "moveId": "mimic"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 36,
+        "moveId": "reflect"
+      },
+      {
+        "level": 36,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 40,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 44,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 48,
+        "moveId": "psychic"
+      },
+      {
+        "level": 52,
+        "moveId": "teeterdance"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "scyther",
     "dex": 123,
     "name": "Scyther",
@@ -1739,6 +11659,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.2,
       "height": 2.35
     },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -1805,31 +11727,131 @@ export const SPECIES: SpeciesDef[] = [
     ]
   },
   {
-    "id": "scizor",
-    "dex": 212,
-    "name": "Scizor",
-    "primaryType": "Bug",
-    "secondaryType": "Steel",
+    "id": "jynx",
+    "dex": 124,
+    "name": "Jynx",
+    "primaryType": "Ice",
+    "secondaryType": "Psychic",
     "baseStats": {
-      "hp": 70,
-      "atk": 130,
-      "def": 100,
-      "spa": 55,
-      "spd": 80,
-      "spe": 65
+      "hp": 65,
+      "atk": 50,
+      "def": 35,
+      "spa": 115,
+      "spd": 95,
+      "spe": 95
     },
-    "catchRate": 25,
-    "baseExp": 175,
+    "catchRate": 45,
+    "baseExp": 159,
     "baseScale": 0.8,
     "hitbox": {
-      "width": 1.1,
-      "height": 2.43
+      "width": 1.5,
+      "height": 2
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 46,
     "learnset": [
       {
         "level": 1,
-        "moveId": "bulletpunch"
+        "moveId": "pound"
       },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "heartstamp"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 16,
+        "moveId": "covet"
+      },
+      {
+        "level": 20,
+        "moveId": "sing"
+      },
+      {
+        "level": 24,
+        "moveId": "faketears"
+      },
+      {
+        "level": 28,
+        "moveId": "icepunch"
+      },
+      {
+        "level": 34,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "lovelykiss"
+      },
+      {
+        "level": 46,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 52,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 58,
+        "moveId": "blizzard"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "electabuzz",
+    "dex": 125,
+    "name": "Electabuzz",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 65,
+      "atk": 83,
+      "def": 57,
+      "spa": 95,
+      "spd": 85,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 49,
+    "learnset": [
       {
         "level": 1,
         "moveId": "quickattack"
@@ -1840,75 +11862,339 @@ export const SPECIES: SpeciesDef[] = [
       },
       {
         "level": 1,
-        "moveId": "pursuit"
+        "moveId": "thundershock"
       },
       {
         "level": 1,
-        "moveId": "falseswipe"
-      },
-      {
-        "level": 1,
-        "moveId": "agility"
-      },
-      {
-        "level": 1,
-        "moveId": "furycutter"
-      },
-      {
-        "level": 1,
-        "moveId": "razorwind"
-      },
-      {
-        "level": 1,
-        "moveId": "nightslash"
-      },
-      {
-        "level": 1,
-        "moveId": "feint"
-      },
-      {
-        "level": 1,
-        "moveId": "wingattack"
-      },
-      {
-        "level": 1,
-        "moveId": "airslash"
+        "moveId": "charge"
       },
       {
         "level": 12,
-        "moveId": "metalclaw"
+        "moveId": "swift"
       },
       {
         "level": 16,
-        "moveId": "doubleteam"
+        "moveId": "shockwave"
       },
       {
         "level": 20,
-        "moveId": "doublehit"
+        "moveId": "thunderwave"
       },
       {
         "level": 24,
-        "moveId": "slash"
+        "moveId": "screech"
       },
       {
         "level": 28,
-        "moveId": "focusenergy"
+        "moveId": "thunderpunch"
       },
       {
-        "level": 32,
-        "moveId": "irondefense"
-      },
-      {
-        "level": 36,
-        "moveId": "ironhead"
+        "level": 34,
+        "moveId": "discharge"
       },
       {
         "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "thunderbolt"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "thunder"
+      },
+      {
+        "level": 64,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "electivire",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "magmar",
+    "dex": 126,
+    "name": "Magmar",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 65,
+      "atk": 95,
+      "def": 57,
+      "spa": 100,
+      "spd": 85,
+      "spe": 93
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 20,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 24,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 28,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 52,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 58,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 64,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magmortar",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "pinsir",
+    "dex": 127,
+    "name": "Pinsir",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 65,
+      "atk": 125,
+      "def": 100,
+      "spa": 55,
+      "spd": 70,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 175,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 1.45
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "visegrip"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "thrash"
+      },
+      {
+        "level": 4,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 8,
+        "moveId": "bind"
+      },
+      {
+        "level": 12,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 16,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 20,
+        "moveId": "stormthrow"
+      },
+      {
+        "level": 24,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 28,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 32,
         "moveId": "xscissor"
       },
       {
-        "level": 44,
+        "level": 36,
+        "moveId": "strength"
+      },
+      {
+        "level": 40,
         "moveId": "swordsdance"
+      },
+      {
+        "level": 44,
+        "moveId": "submission"
+      },
+      {
+        "level": 48,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 52,
+        "moveId": "superpower"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "tauros",
+    "dex": 128,
+    "name": "Tauros",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 95,
+      "spa": 40,
+      "spd": 70,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 1.3,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.4
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 5,
+        "moveId": "workup"
+      },
+      {
+        "level": 10,
+        "moveId": "payback"
+      },
+      {
+        "level": 15,
+        "moveId": "assurance"
+      },
+      {
+        "level": 20,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 25,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 30,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 35,
+        "moveId": "ragingbull"
+      },
+      {
+        "level": 40,
+        "moveId": "rest"
+      },
+      {
+        "level": 45,
+        "moveId": "swagger"
+      },
+      {
+        "level": 50,
+        "moveId": "thrash"
+      },
+      {
+        "level": 55,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 60,
+        "moveId": "gigaimpact"
       }
     ],
     "evolutions": []
@@ -1933,6 +12219,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.8,
       "height": 0.8
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
     "learnset": [
       {
         "level": 1,
@@ -1975,6 +12263,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 2,
       "height": 3.3
     },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -2080,6 +12370,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 2.4,
       "height": 2.8
     },
+    "spawnLevelMin": 29,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -2145,6 +12437,36 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "ditto",
+    "dex": 132,
+    "name": "Ditto",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 48,
+      "atk": 48,
+      "def": 48,
+      "spa": 48,
+      "spd": 48,
+      "spe": 48
+    },
+    "catchRate": 35,
+    "baseExp": 101,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.75,
+      "height": 0.75
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "transform"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "eevee",
     "dex": 133,
     "name": "Eevee",
@@ -2164,6 +12486,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 33,
     "learnset": [
       {
         "level": 1,
@@ -2252,6 +12576,18 @@ export const SPECIES: SpeciesDef[] = [
         "targetId": "umbreon",
         "friendship": 160,
         "timeOfDay": "night"
+      },
+      {
+        "targetId": "leafeon",
+        "item": "livingrealms:leaf_stone"
+      },
+      {
+        "targetId": "glaceon",
+        "item": "livingrealms:ice_stone"
+      },
+      {
+        "targetId": "sylveon",
+        "friendship": 160
       }
     ]
   },
@@ -2275,6 +12611,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1.15
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 0,
@@ -2407,6 +12745,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1.15
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -2535,6 +12875,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1,
       "height": 1.15
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -2640,6 +12982,5593 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "porygon",
+    "dex": 137,
+    "name": "Porygon",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 70,
+      "spa": 85,
+      "spd": 75,
+      "spe": 40
+    },
+    "catchRate": 45,
+    "baseExp": 79,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.25
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "conversion"
+      },
+      {
+        "level": 1,
+        "moveId": "sharpen"
+      },
+      {
+        "level": 5,
+        "moveId": "recycle"
+      },
+      {
+        "level": 10,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 15,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 20,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "conversion2"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "recover"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 45,
+        "moveId": "triattack"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 55,
+        "moveId": "lockon"
+      },
+      {
+        "level": 60,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "porygon2",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "omanyte",
+    "dex": 138,
+    "name": "Omanyte",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 35,
+      "atk": 40,
+      "def": 100,
+      "spa": 90,
+      "spd": 55,
+      "spe": 35
+    },
+    "catchRate": 45,
+    "baseExp": 71,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.5
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 5,
+        "moveId": "rollout"
+      },
+      {
+        "level": 10,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 15,
+        "moveId": "watergun"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 41,
+        "moveId": "protect"
+      },
+      {
+        "level": 45,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 50,
+        "moveId": "surf"
+      },
+      {
+        "level": 55,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 60,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "omastar",
+        "level": 40
+      }
+    ]
+  },
+  {
+    "id": "omastar",
+    "dex": 139,
+    "name": "Omastar",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 70,
+      "atk": 60,
+      "def": 125,
+      "spa": 115,
+      "spd": 70,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.7
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "rollout"
+      },
+      {
+        "level": 1,
+        "moveId": "spikecannon"
+      },
+      {
+        "level": 1,
+        "moveId": "tickle"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 15,
+        "moveId": "watergun"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 43,
+        "moveId": "protect"
+      },
+      {
+        "level": 49,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 56,
+        "moveId": "surf"
+      },
+      {
+        "level": 63,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 70,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "kabuto",
+    "dex": 140,
+    "name": "Kabuto",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 80,
+      "def": 90,
+      "spa": 55,
+      "spd": 45,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 71,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.4
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 5,
+        "moveId": "scratch"
+      },
+      {
+        "level": 10,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 15,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 41,
+        "moveId": "protect"
+      },
+      {
+        "level": 45,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 50,
+        "moveId": "wringout"
+      },
+      {
+        "level": 55,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 60,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kabutops",
+        "level": 40
+      }
+    ]
+  },
+  {
+    "id": "kabutops",
+    "dex": 141,
+    "name": "Kabutops",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 60,
+      "atk": 115,
+      "def": 105,
+      "spa": 65,
+      "spd": 70,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.72
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 15,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 43,
+        "moveId": "protect"
+      },
+      {
+        "level": 49,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 56,
+        "moveId": "liquidation"
+      },
+      {
+        "level": 63,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 70,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "aerodactyl",
+    "dex": 142,
+    "name": "Aerodactyl",
+    "primaryType": "Rock",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 80,
+      "atk": 105,
+      "def": 65,
+      "spa": 60,
+      "spd": 75,
+      "spe": 130
+    },
+    "catchRate": 45,
+    "baseExp": 180,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 1.5
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 10,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 15,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 20,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 25,
+        "moveId": "roar"
+      },
+      {
+        "level": 30,
+        "moveId": "crunch"
+      },
+      {
+        "level": 35,
+        "moveId": "ironhead"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 50,
+        "moveId": "agility"
+      },
+      {
+        "level": 55,
+        "moveId": "hyperbeam"
+      },
+      {
+        "level": 60,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "snorlax",
+    "dex": 143,
+    "name": "Snorlax",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 160,
+      "atk": 110,
+      "def": 65,
+      "spa": 65,
+      "spd": 110,
+      "spe": 30
+    },
+    "catchRate": 25,
+    "baseExp": 189,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2.3,
+      "height": 3.35
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "block"
+      },
+      {
+        "level": 1,
+        "moveId": "recycle"
+      },
+      {
+        "level": 1,
+        "moveId": "fling"
+      },
+      {
+        "level": 1,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "screech"
+      },
+      {
+        "level": 1,
+        "moveId": "metronome"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 12,
+        "moveId": "yawn"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "rest"
+      },
+      {
+        "level": 20,
+        "moveId": "sleeptalk"
+      },
+      {
+        "level": 20,
+        "moveId": "snore"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 28,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 32,
+        "moveId": "heavyslam"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "highhorsepower"
+      },
+      {
+        "level": 44,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 48,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 52,
+        "moveId": "belch"
+      },
+      {
+        "level": 56,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "articuno",
+    "dex": 144,
+    "name": "Articuno",
+    "primaryType": "Ice",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 90,
+      "atk": 85,
+      "def": 100,
+      "spa": 95,
+      "spd": 125,
+      "spe": 85
+    },
+    "catchRate": 3,
+    "baseExp": 290,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 3.25
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "mist"
+      },
+      {
+        "level": 5,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 10,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 30,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 35,
+        "moveId": "freezedry"
+      },
+      {
+        "level": 40,
+        "moveId": "roost"
+      },
+      {
+        "level": 45,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 50,
+        "moveId": "snowscape"
+      },
+      {
+        "level": 55,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 60,
+        "moveId": "mindreader"
+      },
+      {
+        "level": 65,
+        "moveId": "blizzard"
+      },
+      {
+        "level": 70,
+        "moveId": "sheercold"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "zapdos",
+    "dex": 145,
+    "name": "Zapdos",
+    "primaryType": "Electric",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 90,
+      "atk": 90,
+      "def": 85,
+      "spa": 125,
+      "spd": 90,
+      "spe": 100
+    },
+    "catchRate": 3,
+    "baseExp": 290,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.75,
+      "height": 2.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 5,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 10,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 15,
+        "moveId": "pluck"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 30,
+        "moveId": "charge"
+      },
+      {
+        "level": 35,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 40,
+        "moveId": "roost"
+      },
+      {
+        "level": 45,
+        "moveId": "discharge"
+      },
+      {
+        "level": 50,
+        "moveId": "raindance"
+      },
+      {
+        "level": 55,
+        "moveId": "thunder"
+      },
+      {
+        "level": 60,
+        "moveId": "detect"
+      },
+      {
+        "level": 65,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 70,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "moltres",
+    "dex": 146,
+    "name": "Moltres",
+    "primaryType": "Fire",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 90,
+      "atk": 100,
+      "def": 90,
+      "spa": 125,
+      "spd": 85,
+      "spe": 90
+    },
+    "catchRate": 3,
+    "baseExp": 290,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 4
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 5,
+        "moveId": "ember"
+      },
+      {
+        "level": 10,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 15,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 30,
+        "moveId": "incinerate"
+      },
+      {
+        "level": 35,
+        "moveId": "airslash"
+      },
+      {
+        "level": 40,
+        "moveId": "roost"
+      },
+      {
+        "level": 45,
+        "moveId": "heatwave"
+      },
+      {
+        "level": 50,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 55,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 60,
+        "moveId": "endure"
+      },
+      {
+        "level": 65,
+        "moveId": "burnup"
+      },
+      {
+        "level": 70,
+        "moveId": "skyattack"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "dratini",
+    "dex": 147,
+    "name": "Dratini",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 41,
+      "atk": 64,
+      "def": 45,
+      "spa": 50,
+      "spd": 50,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 60,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 1.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 5,
+        "moveId": "twister"
+      },
+      {
+        "level": 10,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 15,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 35,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 40,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 45,
+        "moveId": "raindance"
+      },
+      {
+        "level": 50,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 55,
+        "moveId": "outrage"
+      },
+      {
+        "level": 60,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dragonair",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "dragonair",
+    "dex": 148,
+    "name": "Dragonair",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 61,
+      "atk": 84,
+      "def": 65,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 147,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 15,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 33,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 39,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 46,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 53,
+        "moveId": "raindance"
+      },
+      {
+        "level": 60,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 67,
+        "moveId": "outrage"
+      },
+      {
+        "level": 74,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dragonite",
+        "level": 55
+      }
+    ]
+  },
+  {
+    "id": "dragonite",
+    "dex": 149,
+    "name": "Dragonite",
+    "primaryType": "Dragon",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 91,
+      "atk": 134,
+      "def": 95,
+      "spa": 100,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 2,
+      "height": 3.2
+    },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "roost"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 1,
+        "moveId": "extremespeed"
+      },
+      {
+        "level": 15,
+        "moveId": "dragontail"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 33,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 39,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 41,
+        "moveId": "outrage"
+      },
+      {
+        "level": 46,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 53,
+        "moveId": "raindance"
+      },
+      {
+        "level": 62,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 80,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mewtwo",
+    "dex": 150,
+    "name": "Mewtwo",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 106,
+      "atk": 110,
+      "def": 90,
+      "spa": 154,
+      "spd": 90,
+      "spe": 130
+    },
+    "catchRate": 3,
+    "baseExp": 340,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.25,
+      "height": 2.75
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "laserfocus"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 8,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 16,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 24,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 32,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "aurasphere"
+      },
+      {
+        "level": 48,
+        "moveId": "psychic"
+      },
+      {
+        "level": 56,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 56,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 64,
+        "moveId": "mist"
+      },
+      {
+        "level": 72,
+        "moveId": "psystrike"
+      },
+      {
+        "level": 80,
+        "moveId": "recover"
+      },
+      {
+        "level": 88,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mew",
+    "dex": 151,
+    "name": "Mew",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 100,
+      "atk": 100,
+      "def": 100,
+      "spa": 100,
+      "spd": 100,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.6
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "reflecttype"
+      },
+      {
+        "level": 10,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 20,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 40,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 50,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 60,
+        "moveId": "metronome"
+      },
+      {
+        "level": 70,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 80,
+        "moveId": "transform"
+      },
+      {
+        "level": 90,
+        "moveId": "aurasphere"
+      },
+      {
+        "level": 100,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "chikorita",
+    "dex": 152,
+    "name": "Chikorita",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 45,
+      "atk": 49,
+      "def": 65,
+      "spa": 49,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseExp": 64,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 6,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 9,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 17,
+        "moveId": "reflect"
+      },
+      {
+        "level": 20,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 23,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 28,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 31,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 34,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 39,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 42,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 45,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "bayleef",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "bayleef",
+    "dex": 153,
+    "name": "Bayleef",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 60,
+      "atk": 62,
+      "def": 80,
+      "spa": 63,
+      "spd": 80,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.7
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 18,
+        "moveId": "reflect"
+      },
+      {
+        "level": 22,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 26,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 32,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 40,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 46,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 50,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 54,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "meganium",
+        "level": 32
+      }
+    ]
+  },
+  {
+    "id": "meganium",
+    "dex": 154,
+    "name": "Meganium",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 80,
+      "atk": 82,
+      "def": 100,
+      "spa": 83,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 263,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 1.6,
+      "height": 3.4
+    },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 18,
+        "moveId": "reflect"
+      },
+      {
+        "level": 22,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 26,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 34,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 40,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 46,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 54,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 60,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 65,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "cyndaquil",
+    "dex": 155,
+    "name": "Cyndaquil",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 39,
+      "atk": 52,
+      "def": 43,
+      "spa": 60,
+      "spd": 50,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.15
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 6,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 10,
+        "moveId": "ember"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 19,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 22,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 28,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 31,
+        "moveId": "swift"
+      },
+      {
+        "level": 37,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 40,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 46,
+        "moveId": "inferno"
+      },
+      {
+        "level": 49,
+        "moveId": "rollout"
+      },
+      {
+        "level": 55,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 58,
+        "moveId": "overheat"
+      },
+      {
+        "level": 64,
+        "moveId": "eruption"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "quilava",
+        "level": 14
+      }
+    ]
+  },
+  {
+    "id": "quilava",
+    "dex": 156,
+    "name": "Quilava",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 58,
+      "atk": 64,
+      "def": 58,
+      "spa": 80,
+      "spd": 65,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 0.9
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 10,
+        "moveId": "ember"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 20,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 24,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 31,
+        "moveId": "swift"
+      },
+      {
+        "level": 35,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 42,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 46,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 53,
+        "moveId": "inferno"
+      },
+      {
+        "level": 57,
+        "moveId": "rollout"
+      },
+      {
+        "level": 64,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 68,
+        "moveId": "overheat"
+      },
+      {
+        "level": 75,
+        "moveId": "eruption"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "typhlosion",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "typhlosion",
+    "dex": 157,
+    "name": "Typhlosion",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 78,
+      "atk": 84,
+      "def": 78,
+      "spa": 109,
+      "spd": 85,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseExp": 267,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 1.35,
+      "height": 2.65
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "eruption"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 20,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 24,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 31,
+        "moveId": "swift"
+      },
+      {
+        "level": 35,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 43,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 48,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 56,
+        "moveId": "inferno"
+      },
+      {
+        "level": 61,
+        "moveId": "rollout"
+      },
+      {
+        "level": 74,
+        "moveId": "overheat"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "totodile",
+    "dex": 158,
+    "name": "Totodile",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 64,
+      "spa": 44,
+      "spd": 48,
+      "spe": 43
+    },
+    "catchRate": 45,
+    "baseExp": 63,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.4
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 6,
+        "moveId": "watergun"
+      },
+      {
+        "level": 9,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 19,
+        "moveId": "icefang"
+      },
+      {
+        "level": 22,
+        "moveId": "flail"
+      },
+      {
+        "level": 27,
+        "moveId": "crunch"
+      },
+      {
+        "level": 30,
+        "moveId": "slash"
+      },
+      {
+        "level": 33,
+        "moveId": "screech"
+      },
+      {
+        "level": 37,
+        "moveId": "thrash"
+      },
+      {
+        "level": 41,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 45,
+        "moveId": "superpower"
+      },
+      {
+        "level": 50,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "croconaw",
+        "level": 18
+      }
+    ]
+  },
+  {
+    "id": "croconaw",
+    "dex": 159,
+    "name": "Croconaw",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 65,
+      "atk": 80,
+      "def": 80,
+      "spa": 59,
+      "spd": 63,
+      "spe": 58
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.9
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 13,
+        "moveId": "bite"
+      },
+      {
+        "level": 15,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 21,
+        "moveId": "icefang"
+      },
+      {
+        "level": 24,
+        "moveId": "flail"
+      },
+      {
+        "level": 30,
+        "moveId": "crunch"
+      },
+      {
+        "level": 34,
+        "moveId": "slash"
+      },
+      {
+        "level": 37,
+        "moveId": "screech"
+      },
+      {
+        "level": 42,
+        "moveId": "thrash"
+      },
+      {
+        "level": 47,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 50,
+        "moveId": "superpower"
+      },
+      {
+        "level": 55,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "feraligatr",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "feraligatr",
+    "dex": 160,
+    "name": "Feraligatr",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 85,
+      "atk": 105,
+      "def": 100,
+      "spa": 79,
+      "spd": 83,
+      "spe": 78
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 1.2,
+      "height": 2.1
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 13,
+        "moveId": "bite"
+      },
+      {
+        "level": 15,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 21,
+        "moveId": "icefang"
+      },
+      {
+        "level": 24,
+        "moveId": "flail"
+      },
+      {
+        "level": 32,
+        "moveId": "crunch"
+      },
+      {
+        "level": 37,
+        "moveId": "slash"
+      },
+      {
+        "level": 44,
+        "moveId": "screech"
+      },
+      {
+        "level": 51,
+        "moveId": "thrash"
+      },
+      {
+        "level": 59,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 65,
+        "moveId": "superpower"
+      },
+      {
+        "level": 70,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "sentret",
+    "dex": 161,
+    "name": "Sentret",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 35,
+      "atk": 46,
+      "def": 34,
+      "spa": 35,
+      "spd": 45,
+      "spe": 20
+    },
+    "catchRate": 255,
+    "baseExp": 43,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 22,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 7,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 13,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 16,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 19,
+        "moveId": "followme"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 28,
+        "moveId": "rest"
+      },
+      {
+        "level": 31,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 39,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 42,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 47,
+        "moveId": "hypervoice"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "furret",
+        "level": 15
+      }
+    ]
+  },
+  {
+    "id": "furret",
+    "dex": 162,
+    "name": "Furret",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 85,
+      "atk": 76,
+      "def": 64,
+      "spa": 45,
+      "spd": 55,
+      "spe": 90
+    },
+    "catchRate": 90,
+    "baseExp": 145,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.42
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "coil"
+      },
+      {
+        "level": 13,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 17,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 21,
+        "moveId": "followme"
+      },
+      {
+        "level": 28,
+        "moveId": "slam"
+      },
+      {
+        "level": 32,
+        "moveId": "rest"
+      },
+      {
+        "level": 36,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 42,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 46,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 56,
+        "moveId": "hypervoice"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "hoothoot",
+    "dex": 163,
+    "name": "Hoothoot",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 60,
+      "atk": 30,
+      "def": 30,
+      "spa": 36,
+      "spd": 56,
+      "spe": 50
+    },
+    "catchRate": 255,
+    "baseExp": 52,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 26,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 3,
+        "moveId": "tackle"
+      },
+      {
+        "level": 6,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 9,
+        "moveId": "confusion"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 18,
+        "moveId": "airslash"
+      },
+      {
+        "level": 21,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "roost"
+      },
+      {
+        "level": 33,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 36,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 39,
+        "moveId": "dreameater"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "noctowl",
+        "level": 20
+      }
+    ]
+  },
+  {
+    "id": "noctowl",
+    "dex": 164,
+    "name": "Noctowl",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 100,
+      "atk": 50,
+      "def": 50,
+      "spa": 86,
+      "spd": 96,
+      "spe": 70
+    },
+    "catchRate": 90,
+    "baseExp": 158,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.9
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "skyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 1,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "synchronoise"
+      },
+      {
+        "level": 9,
+        "moveId": "confusion"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "defog"
+      },
+      {
+        "level": 18,
+        "moveId": "airslash"
+      },
+      {
+        "level": 23,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 28,
+        "moveId": "takedown"
+      },
+      {
+        "level": 33,
+        "moveId": "uproar"
+      },
+      {
+        "level": 38,
+        "moveId": "roost"
+      },
+      {
+        "level": 43,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 48,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 53,
+        "moveId": "dreameater"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "ledyba",
+    "dex": 165,
+    "name": "Ledyba",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 20,
+      "def": 30,
+      "spa": 40,
+      "spd": 80,
+      "spe": 55
+    },
+    "catchRate": 255,
+    "baseExp": 53,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 8,
+        "moveId": "swift"
+      },
+      {
+        "level": 12,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 12,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 15,
+        "moveId": "machpunch"
+      },
+      {
+        "level": 19,
+        "moveId": "roost"
+      },
+      {
+        "level": 22,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 26,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 33,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 36,
+        "moveId": "airslash"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ledian",
+        "level": 18
+      }
+    ]
+  },
+  {
+    "id": "ledian",
+    "dex": 166,
+    "name": "Ledian",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 55,
+      "atk": 35,
+      "def": 50,
+      "spa": 55,
+      "spd": 110,
+      "spe": 85
+    },
+    "catchRate": 90,
+    "baseExp": 137,
+    "baseScale": 0.875,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.4
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 12,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 12,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 15,
+        "moveId": "machpunch"
+      },
+      {
+        "level": 20,
+        "moveId": "roost"
+      },
+      {
+        "level": 24,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 29,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 33,
+        "moveId": "agility"
+      },
+      {
+        "level": 38,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 42,
+        "moveId": "airslash"
+      },
+      {
+        "level": 47,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "spinarak",
+    "dex": 167,
+    "name": "Spinarak",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 60,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 30
+    },
+    "catchRate": 255,
+    "baseExp": 50,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 5,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "infestation"
+      },
+      {
+        "level": 12,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 15,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 19,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 22,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 26,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 29,
+        "moveId": "spiderweb"
+      },
+      {
+        "level": 33,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 44,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 47,
+        "moveId": "stickyweb"
+      },
+      {
+        "level": 51,
+        "moveId": "toxicthread"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ariados",
+        "level": 22
+      }
+    ]
+  },
+  {
+    "id": "ariados",
+    "dex": 168,
+    "name": "Ariados",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 70,
+      "atk": 90,
+      "def": 70,
+      "spa": 60,
+      "spd": 70,
+      "spe": 40
+    },
+    "catchRate": 90,
+    "baseExp": 140,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.83,
+      "height": 1
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "spiderweb"
+      },
+      {
+        "level": 1,
+        "moveId": "venomdrench"
+      },
+      {
+        "level": 1,
+        "moveId": "fellstinger"
+      },
+      {
+        "level": 1,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "infestation"
+      },
+      {
+        "level": 12,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 15,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 19,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 23,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 28,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 31,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 41,
+        "moveId": "psychic"
+      },
+      {
+        "level": 46,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 50,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 54,
+        "moveId": "stickyweb"
+      },
+      {
+        "level": 59,
+        "moveId": "toxicthread"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "crobat",
+    "dex": 169,
+    "name": "Crobat",
+    "primaryType": "Poison",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 85,
+      "atk": 90,
+      "def": 80,
+      "spa": 70,
+      "spd": 80,
+      "spe": 130
+    },
+    "catchRate": 90,
+    "baseExp": 268,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 2.2
+    },
+    "spawnLevelMin": 41,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 1,
+        "moveId": "screech"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 20,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 27,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 34,
+        "moveId": "bite"
+      },
+      {
+        "level": 41,
+        "moveId": "haze"
+      },
+      {
+        "level": 48,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 55,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 62,
+        "moveId": "airslash"
+      },
+      {
+        "level": 69,
+        "moveId": "leechlife"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "chinchou",
+    "dex": 170,
+    "name": "Chinchou",
+    "primaryType": "Water",
+    "secondaryType": "Electric",
+    "baseStats": {
+      "hp": 75,
+      "atk": 38,
+      "def": 38,
+      "spa": 56,
+      "spd": 56,
+      "spe": 67
+    },
+    "catchRate": 190,
+    "baseExp": 66,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "electroball"
+      },
+      {
+        "level": 8,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 12,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 16,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "charge"
+      },
+      {
+        "level": 28,
+        "moveId": "discharge"
+      },
+      {
+        "level": 32,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 36,
+        "moveId": "flail"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 44,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "lanturn",
+        "level": 27
+      }
+    ]
+  },
+  {
+    "id": "lanturn",
+    "dex": 171,
+    "name": "Lanturn",
+    "primaryType": "Water",
+    "secondaryType": "Electric",
+    "baseStats": {
+      "hp": 125,
+      "atk": 58,
+      "def": 58,
+      "spa": 76,
+      "spd": 76,
+      "spe": 67
+    },
+    "catchRate": 75,
+    "baseExp": 161,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.5,
+      "height": 0.85
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "spitup"
+      },
+      {
+        "level": 1,
+        "moveId": "electroball"
+      },
+      {
+        "level": 1,
+        "moveId": "eerieimpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "iondeluge"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 12,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 16,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "charge"
+      },
+      {
+        "level": 30,
+        "moveId": "discharge"
+      },
+      {
+        "level": 36,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 42,
+        "moveId": "flail"
+      },
+      {
+        "level": 48,
+        "moveId": "takedown"
+      },
+      {
+        "level": 54,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "pichu",
+    "dex": 172,
+    "name": "Pichu",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 20,
+      "atk": 40,
+      "def": 15,
+      "spa": 35,
+      "spd": 35,
+      "spe": 60
+    },
+    "catchRate": 190,
+    "baseExp": 41,
+    "baseScale": 0.4,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.9
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 4,
+        "moveId": "playnice"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 12,
+        "moveId": "nuzzle"
+      },
+      {
+        "level": 16,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 20,
+        "moveId": "charm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "pikachu",
+        "friendship": 160
+      }
+    ]
+  },
+  {
+    "id": "cleffa",
+    "dex": 173,
+    "name": "Cleffa",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 50,
+      "atk": 25,
+      "def": 28,
+      "spa": 45,
+      "spd": 55,
+      "spe": 15
+    },
+    "catchRate": 150,
+    "baseExp": 44,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 22,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 4,
+        "moveId": "sing"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 12,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 16,
+        "moveId": "encore"
+      },
+      {
+        "level": 20,
+        "moveId": "charm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "clefairy",
+        "friendship": 160
+      }
+    ]
+  },
+  {
+    "id": "igglybuff",
+    "dex": 174,
+    "name": "Igglybuff",
+    "primaryType": "Normal",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 90,
+      "atk": 30,
+      "def": 15,
+      "spa": 40,
+      "spd": 20,
+      "spe": 15
+    },
+    "catchRate": 170,
+    "baseExp": 42,
+    "baseScale": 0.4,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 12,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 16,
+        "moveId": "disable"
+      },
+      {
+        "level": 20,
+        "moveId": "charm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "jigglypuff",
+        "friendship": 160
+      }
+    ]
+  },
+  {
+    "id": "togepi",
+    "dex": 175,
+    "name": "Togepi",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 35,
+      "atk": 20,
+      "def": 65,
+      "spa": 40,
+      "spd": 65,
+      "spe": 20
+    },
+    "catchRate": 190,
+    "baseExp": 49,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 4,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 8,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 12,
+        "moveId": "charm"
+      },
+      {
+        "level": 16,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 20,
+        "moveId": "yawn"
+      },
+      {
+        "level": 24,
+        "moveId": "metronome"
+      },
+      {
+        "level": 28,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 32,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 40,
+        "moveId": "followme"
+      },
+      {
+        "level": 44,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "wish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "togetic",
+        "friendship": 160
+      }
+    ]
+  },
+  {
+    "id": "togetic",
+    "dex": 176,
+    "name": "Togetic",
+    "primaryType": "Fairy",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 85,
+      "spa": 80,
+      "spd": 105,
+      "spe": 40
+    },
+    "catchRate": 75,
+    "baseExp": 142,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 1,
+      "height": 1.5
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 12,
+        "moveId": "charm"
+      },
+      {
+        "level": 16,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 20,
+        "moveId": "yawn"
+      },
+      {
+        "level": 24,
+        "moveId": "metronome"
+      },
+      {
+        "level": 28,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 32,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 40,
+        "moveId": "followme"
+      },
+      {
+        "level": 44,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "wish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "togekiss",
+        "item": "livingrealms:shiny_stone"
+      }
+    ]
+  },
+  {
+    "id": "natu",
+    "dex": 177,
+    "name": "Natu",
+    "primaryType": "Psychic",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 50,
+      "def": 45,
+      "spa": 70,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 190,
+    "baseExp": 64,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.6
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 5,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 10,
+        "moveId": "teleport"
+      },
+      {
+        "level": 15,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 26,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 30,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 35,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 35,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "wish"
+      },
+      {
+        "level": 45,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "xatu",
+        "level": 25
+      }
+    ]
+  },
+  {
+    "id": "xatu",
+    "dex": 178,
+    "name": "Xatu",
+    "primaryType": "Psychic",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 75,
+      "def": 70,
+      "spa": 95,
+      "spd": 70,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseExp": 165,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.85
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "teleport"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 1,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 15,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 28,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 34,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 34,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 41,
+        "moveId": "psychic"
+      },
+      {
+        "level": 48,
+        "moveId": "wish"
+      },
+      {
+        "level": 55,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mareep",
+    "dex": 179,
+    "name": "Mareep",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 40,
+      "spa": 65,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 235,
+    "baseExp": 56,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.75,
+      "height": 0.9
+    },
+    "spawnLevelMin": 3,
+    "spawnLevelMax": 28,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 4,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 8,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 11,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 15,
+        "moveId": "charge"
+      },
+      {
+        "level": 18,
+        "moveId": "takedown"
+      },
+      {
+        "level": 22,
+        "moveId": "electroball"
+      },
+      {
+        "level": 25,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 29,
+        "moveId": "powergem"
+      },
+      {
+        "level": 32,
+        "moveId": "discharge"
+      },
+      {
+        "level": 36,
+        "moveId": "cottonguard"
+      },
+      {
+        "level": 39,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 43,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 46,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "flaaffy",
+        "level": 15
+      }
+    ]
+  },
+  {
+    "id": "flaaffy",
+    "dex": 180,
+    "name": "Flaaffy",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 70,
+      "atk": 55,
+      "def": 55,
+      "spa": 80,
+      "spd": 60,
+      "spe": 45
+    },
+    "catchRate": 120,
+    "baseExp": 128,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.3
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 6,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 9,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 11,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 16,
+        "moveId": "charge"
+      },
+      {
+        "level": 20,
+        "moveId": "takedown"
+      },
+      {
+        "level": 25,
+        "moveId": "electroball"
+      },
+      {
+        "level": 29,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 34,
+        "moveId": "powergem"
+      },
+      {
+        "level": 38,
+        "moveId": "discharge"
+      },
+      {
+        "level": 43,
+        "moveId": "cottonguard"
+      },
+      {
+        "level": 47,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 56,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ampharos",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "ampharos",
+    "dex": 181,
+    "name": "Ampharos",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 90,
+      "atk": 75,
+      "def": 85,
+      "spa": 115,
+      "spd": 90,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 255,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 2.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 1,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 1,
+        "moveId": "iondeluge"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 11,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 16,
+        "moveId": "charge"
+      },
+      {
+        "level": 20,
+        "moveId": "takedown"
+      },
+      {
+        "level": 25,
+        "moveId": "electroball"
+      },
+      {
+        "level": 29,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 35,
+        "moveId": "powergem"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 46,
+        "moveId": "cottonguard"
+      },
+      {
+        "level": 51,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 57,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 62,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "bellossom",
+    "dex": 182,
+    "name": "Bellossom",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 95,
+      "spa": 90,
+      "spd": 100,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 245,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.1
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "quiverdance"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 1,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "marill",
+    "dex": 183,
+    "name": "Marill",
+    "primaryType": "Water",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 70,
+      "atk": 20,
+      "def": 50,
+      "spa": 20,
+      "spd": 50,
+      "spe": 40
+    },
+    "catchRate": 190,
+    "baseExp": 88,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rollout"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 6,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 9,
+        "moveId": "charm"
+      },
+      {
+        "level": 12,
+        "moveId": "slam"
+      },
+      {
+        "level": 15,
+        "moveId": "bounce"
+      },
+      {
+        "level": 19,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 21,
+        "moveId": "playrough"
+      },
+      {
+        "level": 24,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 27,
+        "moveId": "raindance"
+      },
+      {
+        "level": 30,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 33,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "superpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "azumarill",
+        "level": 18
+      }
+    ]
+  },
+  {
+    "id": "azumarill",
+    "dex": 184,
+    "name": "Azumarill",
+    "primaryType": "Water",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 100,
+      "atk": 50,
+      "def": 80,
+      "spa": 60,
+      "spd": 80,
+      "spe": 50
+    },
+    "catchRate": 75,
+    "baseExp": 210,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.2
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rollout"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 6,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 9,
+        "moveId": "charm"
+      },
+      {
+        "level": 12,
+        "moveId": "slam"
+      },
+      {
+        "level": 15,
+        "moveId": "bounce"
+      },
+      {
+        "level": 21,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 25,
+        "moveId": "playrough"
+      },
+      {
+        "level": 30,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 35,
+        "moveId": "raindance"
+      },
+      {
+        "level": 40,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 45,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 50,
+        "moveId": "superpower"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "sudowoodo",
+    "dex": 185,
+    "name": "Sudowoodo",
+    "primaryType": "Rock",
+    "baseStats": {
+      "hp": 70,
+      "atk": 100,
+      "def": 115,
+      "spa": 30,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 65,
+    "baseExp": 144,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2.3
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "woodhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "slam"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 1,
+        "moveId": "faketears"
+      },
+      {
+        "level": 12,
+        "moveId": "block"
+      },
+      {
+        "level": 16,
+        "moveId": "mimic"
+      },
+      {
+        "level": 20,
+        "moveId": "rocktomb"
+      },
+      {
+        "level": 24,
+        "moveId": "tearfullook"
+      },
+      {
+        "level": 28,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 32,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 36,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 40,
+        "moveId": "counter"
+      },
+      {
+        "level": 44,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 48,
+        "moveId": "headsmash"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "politoed",
+    "dex": 186,
+    "name": "Politoed",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 90,
+      "atk": 75,
+      "def": 75,
+      "spa": 90,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 250,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.65,
+      "height": 1.35
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 1,
+        "moveId": "bounce"
+      },
+      {
+        "level": 1,
+        "moveId": "hypervoice"
+      },
+      {
+        "level": 1,
+        "moveId": "raindance"
+      },
+      {
+        "level": 1,
+        "moveId": "swagger"
+      },
+      {
+        "level": 1,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "hoppip",
+    "dex": 187,
+    "name": "Hoppip",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 35,
+      "atk": 35,
+      "def": 40,
+      "spa": 35,
+      "spd": 55,
+      "spe": 50
+    },
+    "catchRate": 255,
+    "baseExp": 50,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.7
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 6,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 10,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 10,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 10,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 12,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 15,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 19,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 22,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 24,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 27,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 29,
+        "moveId": "uturn"
+      },
+      {
+        "level": 32,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 35,
+        "moveId": "bounce"
+      },
+      {
+        "level": 38,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "skiploom",
+        "level": 18
+      }
+    ]
+  },
+  {
+    "id": "skiploom",
+    "dex": 188,
+    "name": "Skiploom",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 55,
+      "atk": 45,
+      "def": 50,
+      "spa": 45,
+      "spd": 65,
+      "spe": 80
+    },
+    "catchRate": 120,
+    "baseExp": 119,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 1.05,
+      "height": 0.7
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "tackle"
+      },
+      {
+        "level": 10,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 12,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 12,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 20,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 24,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 28,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 31,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 34,
+        "moveId": "uturn"
+      },
+      {
+        "level": 37,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 41,
+        "moveId": "bounce"
+      },
+      {
+        "level": 44,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "jumpluff",
+        "level": 27
+      }
+    ]
+  },
+  {
+    "id": "jumpluff",
+    "dex": 189,
+    "name": "Jumpluff",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 75,
+      "atk": 55,
+      "def": 70,
+      "spa": 55,
+      "spd": 95,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseExp": 230,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "tackle"
+      },
+      {
+        "level": 10,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 12,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 12,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 20,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 24,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 30,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 35,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 39,
+        "moveId": "uturn"
+      },
+      {
+        "level": 43,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 49,
+        "moveId": "bounce"
+      },
+      {
+        "level": 55,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "aipom",
+    "dex": 190,
+    "name": "Aipom",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 55,
+      "atk": 70,
+      "def": 55,
+      "spa": 40,
+      "spd": 55,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 72,
+    "baseScale": 0.68,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.4
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 4,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 8,
+        "moveId": "astonish"
+      },
+      {
+        "level": 11,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 15,
+        "moveId": "tickle"
+      },
+      {
+        "level": 18,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 22,
+        "moveId": "swift"
+      },
+      {
+        "level": 25,
+        "moveId": "screech"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "fling"
+      },
+      {
+        "level": 39,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 43,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ambipom",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "sunkern",
+    "dex": 191,
+    "name": "Sunkern",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 30,
+      "atk": 30,
+      "def": 30,
+      "spa": 30,
+      "spd": 30,
+      "spe": 30
+    },
+    "catchRate": 235,
+    "baseExp": 36,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.4,
+      "height": 0.5
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 7,
+        "moveId": "absorb"
+      },
+      {
+        "level": 10,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 16,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 19,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 22,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 25,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 28,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 31,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 34,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 39,
+        "moveId": "seedbomb"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "sunflora",
+        "item": "livingrealms:sun_stone"
+      }
+    ]
+  },
+  {
+    "id": "sunflora",
+    "dex": 192,
+    "name": "Sunflora",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 75,
+      "atk": 75,
+      "def": 55,
+      "spa": 105,
+      "spd": 85,
+      "spe": 30
+    },
+    "catchRate": 120,
+    "baseExp": 149,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.75,
+      "height": 1.38
+    },
+    "spawnLevelMin": 13,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "flowershield"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "ingrain"
+      },
+      {
+        "level": 7,
+        "moveId": "absorb"
+      },
+      {
+        "level": 10,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 13,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 16,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 19,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 22,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 25,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 28,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 31,
+        "moveId": "solarbeam"
+      },
+      {
+        "level": 34,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 39,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 43,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 50,
+        "moveId": "petalblizzard"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "yanma",
+    "dex": 193,
+    "name": "Yanma",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 65,
+      "def": 45,
+      "spa": 75,
+      "spd": 45,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseExp": 78,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.99,
+      "height": 0.75
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 6,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 11,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 14,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 17,
+        "moveId": "detect"
+      },
+      {
+        "level": 22,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 33,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 38,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 43,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 46,
+        "moveId": "screech"
+      },
+      {
+        "level": 49,
+        "moveId": "uturn"
+      },
+      {
+        "level": 54,
+        "moveId": "airslash"
+      },
+      {
+        "level": 57,
+        "moveId": "bugbuzz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "yanmega",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "wooper",
+    "dex": 194,
+    "name": "Wooper",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 55,
+      "atk": 45,
+      "def": 45,
+      "spa": 25,
+      "spd": 25,
+      "spe": 15
+    },
+    "catchRate": 255,
+    "baseExp": 42,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 4,
+        "moveId": "raindance"
+      },
+      {
+        "level": 8,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 12,
+        "moveId": "mist"
+      },
+      {
+        "level": 12,
+        "moveId": "haze"
+      },
+      {
+        "level": 16,
+        "moveId": "slam"
+      },
+      {
+        "level": 21,
+        "moveId": "yawn"
+      },
+      {
+        "level": 24,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 28,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 32,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 36,
+        "moveId": "toxic"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "quagsire",
+        "level": 20
+      }
+    ]
+  },
+  {
+    "id": "quagsire",
+    "dex": 195,
+    "name": "Quagsire",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 95,
+      "atk": 85,
+      "def": 85,
+      "spa": 65,
+      "spd": 65,
+      "spe": 35
+    },
+    "catchRate": 90,
+    "baseExp": 151,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.45
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "raindance"
+      },
+      {
+        "level": 12,
+        "moveId": "mist"
+      },
+      {
+        "level": 12,
+        "moveId": "haze"
+      },
+      {
+        "level": 16,
+        "moveId": "slam"
+      },
+      {
+        "level": 23,
+        "moveId": "yawn"
+      },
+      {
+        "level": 28,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 34,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 40,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 46,
+        "moveId": "toxic"
+      },
+      {
+        "level": 52,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "espeon",
     "dex": 196,
     "name": "Espeon",
@@ -2659,6 +18588,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1.35
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -2783,6 +18714,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1.3
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -2900,120 +18833,898 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
-    "id": "wooper",
-    "dex": 194,
-    "name": "Wooper",
-    "primaryType": "Water",
-    "secondaryType": "Ground",
+    "id": "murkrow",
+    "dex": 198,
+    "name": "Murkrow",
+    "primaryType": "Dark",
+    "secondaryType": "Flying",
     "baseStats": {
-      "hp": 55,
-      "atk": 45,
-      "def": 45,
-      "spa": 25,
-      "spd": 25,
-      "spe": 15
+      "hp": 60,
+      "atk": 85,
+      "def": 42,
+      "spa": 85,
+      "spd": 42,
+      "spe": 91
     },
-    "catchRate": 255,
-    "baseExp": 42,
-    "baseScale": 0.5,
+    "catchRate": 30,
+    "baseExp": 81,
+    "baseScale": 0.65,
     "hitbox": {
-      "width": 0.8,
+      "width": 0.65,
       "height": 1
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
-        "moveId": "watergun"
+        "moveId": "peck"
       },
       {
         "level": 1,
-        "moveId": "tailwhip"
+        "moveId": "astonish"
       },
       {
         "level": 1,
-        "moveId": "mudsport"
+        "moveId": "pursuit"
       },
       {
-        "level": 4,
-        "moveId": "raindance"
+        "level": 5,
+        "moveId": "gust"
       },
       {
-        "level": 8,
-        "moveId": "mudshot"
-      },
-      {
-        "level": 12,
-        "moveId": "mist"
-      },
-      {
-        "level": 12,
+        "level": 11,
         "moveId": "haze"
       },
       {
-        "level": 16,
-        "moveId": "slam"
+        "level": 15,
+        "moveId": "wingattack"
       },
       {
         "level": 21,
-        "moveId": "yawn"
+        "moveId": "nightshade"
       },
       {
-        "level": 24,
-        "moveId": "aquatail"
+        "level": 25,
+        "moveId": "assurance"
       },
       {
-        "level": 28,
-        "moveId": "muddywater"
+        "level": 31,
+        "moveId": "taunt"
       },
       {
-        "level": 32,
-        "moveId": "amnesia"
-      },
-      {
-        "level": 36,
-        "moveId": "toxic"
+        "level": 35,
+        "moveId": "feintattack"
       },
       {
         "level": 40,
-        "moveId": "earthquake"
+        "moveId": "foulplay"
+      },
+      {
+        "level": 50,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 55,
+        "moveId": "torment"
+      },
+      {
+        "level": 60,
+        "moveId": "quash"
       }
     ],
     "evolutions": [
       {
-        "targetId": "quagsire",
-        "level": 20
+        "targetId": "honchkrow",
+        "item": "livingrealms:dusk_stone"
       }
     ]
   },
   {
-    "id": "quagsire",
-    "dex": 195,
-    "name": "Quagsire",
+    "id": "slowking",
+    "dex": 199,
+    "name": "Slowking",
     "primaryType": "Water",
-    "secondaryType": "Ground",
+    "secondaryType": "Psychic",
     "baseStats": {
       "hp": 95,
-      "atk": 85,
-      "def": 85,
-      "spa": 65,
-      "spd": 65,
-      "spe": 35
+      "atk": 75,
+      "def": 80,
+      "spa": 100,
+      "spd": 110,
+      "spe": 30
     },
-    "catchRate": 90,
-    "baseExp": 151,
-    "baseScale": 1.1,
+    "catchRate": 70,
+    "baseExp": 172,
+    "baseScale": 1.2,
     "hitbox": {
       "width": 0.8,
-      "height": 1.45
+      "height": 1.6
     },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 49,
     "learnset": [
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "curse"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
       {
         "level": 1,
         "moveId": "watergun"
       },
       {
         "level": 1,
-        "moveId": "tailwhip"
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 1,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "swagger"
+      },
+      {
+        "level": 1,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 1,
+        "moveId": "chillyreception"
+      },
+      {
+        "level": 9,
+        "moveId": "yawn"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "slackoff"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 39,
+        "moveId": "psychup"
+      },
+      {
+        "level": 42,
+        "moveId": "raindance"
+      },
+      {
+        "level": 45,
+        "moveId": "healpulse"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "misdreavus",
+    "dex": 200,
+    "name": "Misdreavus",
+    "primaryType": "Ghost",
+    "baseStats": {
+      "hp": 60,
+      "atk": 60,
+      "def": 60,
+      "spa": 85,
+      "spd": 85,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 87,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 19,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 10,
+        "moveId": "astonish"
+      },
+      {
+        "level": 14,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 19,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 23,
+        "moveId": "hex"
+      },
+      {
+        "level": 28,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 32,
+        "moveId": "painsplit"
+      },
+      {
+        "level": 37,
+        "moveId": "payback"
+      },
+      {
+        "level": 41,
+        "moveId": "shadowball"
+      },
+      {
+        "level": 46,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 50,
+        "moveId": "powergem"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "mismagius",
+        "item": "livingrealms:dusk_stone"
+      }
+    ]
+  },
+  {
+    "id": "unown",
+    "dex": 201,
+    "name": "Unown",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 48,
+      "atk": 72,
+      "def": 48,
+      "spa": 72,
+      "spd": 48,
+      "spe": 48
+    },
+    "catchRate": 225,
+    "baseExp": 118,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "hiddenpower"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "wobbuffet",
+    "dex": 202,
+    "name": "Wobbuffet",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 190,
+      "atk": 33,
+      "def": 58,
+      "spa": 33,
+      "spd": 58,
+      "spe": 33
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.75,
+      "height": 1.55
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "counter"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorcoat"
+      },
+      {
+        "level": 1,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 1,
+        "moveId": "destinybond"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "encore"
+      },
+      {
+        "level": 1,
+        "moveId": "amnesia"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "girafarig",
+    "dex": 203,
+    "name": "Girafarig",
+    "primaryType": "Normal",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 70,
+      "atk": 80,
+      "def": 65,
+      "spa": 90,
+      "spd": 65,
+      "spe": 85
+    },
+    "catchRate": 60,
+    "baseExp": 159,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.9
+    },
+    "spawnLevelMin": 21,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 1,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 5,
+        "moveId": "confusion"
+      },
+      {
+        "level": 10,
+        "moveId": "assurance"
+      },
+      {
+        "level": 14,
+        "moveId": "stomp"
+      },
+      {
+        "level": 19,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 23,
+        "moveId": "agility"
+      },
+      {
+        "level": 28,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 32,
+        "moveId": "twinbeam"
+      },
+      {
+        "level": 37,
+        "moveId": "crunch"
+      },
+      {
+        "level": 41,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 46,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 50,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "pineco",
+    "dex": 204,
+    "name": "Pineco",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 90,
+      "spa": 35,
+      "spd": 35,
+      "spe": 15
+    },
+    "catchRate": 190,
+    "baseExp": 58,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.95
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "protect"
+      },
+      {
+        "level": 6,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 9,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 12,
+        "moveId": "takedown"
+      },
+      {
+        "level": 17,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 20,
+        "moveId": "bide"
+      },
+      {
+        "level": 23,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 28,
+        "moveId": "spikes"
+      },
+      {
+        "level": 31,
+        "moveId": "payback"
+      },
+      {
+        "level": 34,
+        "moveId": "explosion"
+      },
+      {
+        "level": 39,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 42,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 45,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "forretress",
+        "level": 31
+      }
+    ]
+  },
+  {
+    "id": "forretress",
+    "dex": 205,
+    "name": "Forretress",
+    "primaryType": "Bug",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 75,
+      "atk": 90,
+      "def": 140,
+      "spa": 60,
+      "spd": 60,
+      "spe": 40
+    },
+    "catchRate": 75,
+    "baseExp": 163,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.25,
+      "height": 1.7
+    },
+    "spawnLevelMin": 31,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "protect"
+      },
+      {
+        "level": 1,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorshot"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 1,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 1,
+        "moveId": "autotomize"
+      },
+      {
+        "level": 1,
+        "moveId": "heavyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "takedown"
+      },
+      {
+        "level": 17,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 20,
+        "moveId": "rollout"
+      },
+      {
+        "level": 23,
+        "moveId": "curse"
+      },
+      {
+        "level": 28,
+        "moveId": "spikes"
+      },
+      {
+        "level": 32,
+        "moveId": "payback"
+      },
+      {
+        "level": 36,
+        "moveId": "explosion"
+      },
+      {
+        "level": 42,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 46,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "dunsparce",
+    "dex": 206,
+    "name": "Dunsparce",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 100,
+      "atk": 70,
+      "def": 70,
+      "spa": 65,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 145,
+    "baseScale": 1.25,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 4,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 8,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "glare"
+      },
+      {
+        "level": 16,
+        "moveId": "screech"
+      },
+      {
+        "level": 20,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 24,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 28,
+        "moveId": "yawn"
+      },
+      {
+        "level": 32,
+        "moveId": "hyperdrill"
+      },
+      {
+        "level": 36,
+        "moveId": "roost"
+      },
+      {
+        "level": 40,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 44,
+        "moveId": "coil"
+      },
+      {
+        "level": 48,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 52,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "gligar",
+    "dex": 207,
+    "name": "Gligar",
+    "primaryType": "Ground",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 75,
+      "def": 105,
+      "spa": 35,
+      "spd": 65,
+      "spe": 85
+    },
+    "catchRate": 60,
+    "baseExp": 86,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.9
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 4,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 7,
+        "moveId": "harden"
+      },
+      {
+        "level": 10,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 16,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 19,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 22,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 27,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "uturn"
+      },
+      {
+        "level": 35,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 45,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 50,
+        "moveId": "swordsdance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "gliscor",
+        "item": "livingrealms:link_cable",
+        "timeOfDay": "night"
+      }
+    ]
+  },
+  {
+    "id": "steelix",
+    "dex": 208,
+    "name": "Steelix",
+    "primaryType": "Steel",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 75,
+      "atk": 85,
+      "def": 200,
+      "spa": 55,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 25,
+    "baseExp": 179,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 3.2
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
       },
       {
         "level": 1,
@@ -3021,51 +19732,1156 @@ export const SPECIES: SpeciesDef[] = [
       },
       {
         "level": 1,
-        "moveId": "mudshot"
+        "moveId": "tackle"
       },
       {
         "level": 1,
-        "moveId": "mudbomb"
+        "moveId": "harden"
       },
       {
         "level": 1,
-        "moveId": "raindance"
+        "moveId": "bind"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 4,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 8,
+        "moveId": "autotomize"
       },
       {
         "level": 12,
-        "moveId": "mist"
-      },
-      {
-        "level": 12,
-        "moveId": "haze"
+        "moveId": "dragonbreath"
       },
       {
         "level": 16,
-        "moveId": "slam"
+        "moveId": "curse"
       },
       {
-        "level": 23,
-        "moveId": "yawn"
+        "level": 20,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
       },
       {
         "level": 28,
-        "moveId": "aquatail"
+        "moveId": "sandtomb"
       },
       {
-        "level": 34,
-        "moveId": "muddywater"
+        "level": 32,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 36,
+        "moveId": "slam"
       },
       {
         "level": 40,
-        "moveId": "amnesia"
+        "moveId": "sandstorm"
       },
       {
-        "level": 46,
-        "moveId": "toxic"
+        "level": 44,
+        "moveId": "dig"
+      },
+      {
+        "level": 48,
+        "moveId": "irontail"
       },
       {
         "level": 52,
-        "moveId": "earthquake"
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 56,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 60,
+        "moveId": "magnetrise"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "snubbull",
+    "dex": 209,
+    "name": "Snubbull",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 50,
+      "spa": 40,
+      "spd": 40,
+      "spe": 30
+    },
+    "catchRate": 190,
+    "baseExp": 60,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 7,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "lick"
+      },
+      {
+        "level": 19,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 25,
+        "moveId": "roar"
+      },
+      {
+        "level": 31,
+        "moveId": "rage"
+      },
+      {
+        "level": 37,
+        "moveId": "playrough"
+      },
+      {
+        "level": 43,
+        "moveId": "payback"
+      },
+      {
+        "level": 49,
+        "moveId": "crunch"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "granbull",
+        "level": 23
+      }
+    ]
+  },
+  {
+    "id": "granbull",
+    "dex": 210,
+    "name": "Granbull",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 90,
+      "atk": 120,
+      "def": 75,
+      "spa": 60,
+      "spd": 60,
+      "spe": 45
+    },
+    "catchRate": 75,
+    "baseExp": 158,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 2
+    },
+    "spawnLevelMin": 23,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "outrage"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 7,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "lick"
+      },
+      {
+        "level": 19,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "roar"
+      },
+      {
+        "level": 35,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 43,
+        "moveId": "playrough"
+      },
+      {
+        "level": 51,
+        "moveId": "payback"
+      },
+      {
+        "level": 59,
+        "moveId": "crunch"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "qwilfish",
+    "dex": 211,
+    "name": "Qwilfish",
+    "primaryType": "Water",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 95,
+      "def": 85,
+      "spa": 55,
+      "spd": 55,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 88,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 19,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 4,
+        "moveId": "harden"
+      },
+      {
+        "level": 8,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "fellstinger"
+      },
+      {
+        "level": 16,
+        "moveId": "minimize"
+      },
+      {
+        "level": 20,
+        "moveId": "spikes"
+      },
+      {
+        "level": 24,
+        "moveId": "brine"
+      },
+      {
+        "level": 28,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 32,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 36,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 40,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 40,
+        "moveId": "spitup"
+      },
+      {
+        "level": 44,
+        "moveId": "toxic"
+      },
+      {
+        "level": 48,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 52,
+        "moveId": "acupressure"
+      },
+      {
+        "level": 56,
+        "moveId": "destinybond"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "scizor",
+    "dex": 212,
+    "name": "Scizor",
+    "primaryType": "Bug",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 70,
+      "atk": 130,
+      "def": 100,
+      "spa": 55,
+      "spd": 80,
+      "spe": 65
+    },
+    "catchRate": 25,
+    "baseExp": 175,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2.43
+    },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bulletpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "razorwind"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 12,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 16,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 20,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 28,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 32,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 36,
+        "moveId": "ironhead"
+      },
+      {
+        "level": 40,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 44,
+        "moveId": "swordsdance"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "shuckle",
+    "dex": 213,
+    "name": "Shuckle",
+    "primaryType": "Bug",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 20,
+      "atk": 10,
+      "def": 230,
+      "spa": 10,
+      "spd": 230,
+      "spe": 5
+    },
+    "catchRate": 190,
+    "baseExp": 177,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 5,
+        "moveId": "rollout"
+      },
+      {
+        "level": 10,
+        "moveId": "strugglebug"
+      },
+      {
+        "level": 15,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 20,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 25,
+        "moveId": "rest"
+      },
+      {
+        "level": 30,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 35,
+        "moveId": "powersplit"
+      },
+      {
+        "level": 35,
+        "moveId": "guardsplit"
+      },
+      {
+        "level": 40,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 45,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 50,
+        "moveId": "stickyweb"
+      },
+      {
+        "level": 55,
+        "moveId": "powertrick"
+      },
+      {
+        "level": 60,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 65,
+        "moveId": "shellsmash"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "heracross",
+    "dex": 214,
+    "name": "Heracross",
+    "primaryType": "Bug",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 80,
+      "atk": 125,
+      "def": 75,
+      "spa": 40,
+      "spd": 95,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 175,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.05,
+      "height": 1.55
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "armthrust"
+      },
+      {
+        "level": 5,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 10,
+        "moveId": "endure"
+      },
+      {
+        "level": 15,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 20,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 25,
+        "moveId": "counter"
+      },
+      {
+        "level": 30,
+        "moveId": "brickbreak"
+      },
+      {
+        "level": 35,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 40,
+        "moveId": "throatchop"
+      },
+      {
+        "level": 45,
+        "moveId": "thrash"
+      },
+      {
+        "level": 50,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 55,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 60,
+        "moveId": "closecombat"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "sneasel",
+    "dex": 215,
+    "name": "Sneasel",
+    "primaryType": "Dark",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 55,
+      "atk": 95,
+      "def": 55,
+      "spa": 35,
+      "spd": 75,
+      "spe": 115
+    },
+    "catchRate": 60,
+    "baseExp": 86,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.25
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 6,
+        "moveId": "taunt"
+      },
+      {
+        "level": 12,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 18,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 24,
+        "moveId": "icywind"
+      },
+      {
+        "level": 30,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 36,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 42,
+        "moveId": "beatup"
+      },
+      {
+        "level": 48,
+        "moveId": "agility"
+      },
+      {
+        "level": 54,
+        "moveId": "screech"
+      },
+      {
+        "level": 60,
+        "moveId": "slash"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "weavile",
+        "item": "livingrealms:link_cable",
+        "timeOfDay": "night"
+      }
+    ]
+  },
+  {
+    "id": "teddiursa",
+    "dex": 216,
+    "name": "Teddiursa",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 50,
+      "spa": 50,
+      "spd": 50,
+      "spe": 40
+    },
+    "catchRate": 120,
+    "baseExp": 66,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "fling"
+      },
+      {
+        "level": 1,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 13,
+        "moveId": "payback"
+      },
+      {
+        "level": 17,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 22,
+        "moveId": "slash"
+      },
+      {
+        "level": 25,
+        "moveId": "playnice"
+      },
+      {
+        "level": 29,
+        "moveId": "playrough"
+      },
+      {
+        "level": 33,
+        "moveId": "charm"
+      },
+      {
+        "level": 37,
+        "moveId": "rest"
+      },
+      {
+        "level": 37,
+        "moveId": "snore"
+      },
+      {
+        "level": 41,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ursaring",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "ursaring",
+    "dex": 217,
+    "name": "Ursaring",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 90,
+      "atk": 130,
+      "def": 75,
+      "spa": 75,
+      "spd": 75,
+      "spe": 55
+    },
+    "catchRate": 60,
+    "baseExp": 175,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 2.14
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "faketears"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 8,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 13,
+        "moveId": "payback"
+      },
+      {
+        "level": 17,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 22,
+        "moveId": "slash"
+      },
+      {
+        "level": 25,
+        "moveId": "playnice"
+      },
+      {
+        "level": 29,
+        "moveId": "playrough"
+      },
+      {
+        "level": 35,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 41,
+        "moveId": "rest"
+      },
+      {
+        "level": 41,
+        "moveId": "snore"
+      },
+      {
+        "level": 48,
+        "moveId": "highhorsepower"
+      },
+      {
+        "level": 56,
+        "moveId": "thrash"
+      },
+      {
+        "level": 64,
+        "moveId": "hammerarm"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "slugma",
+    "dex": 218,
+    "name": "Slugma",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 40,
+      "atk": 40,
+      "def": 40,
+      "spa": 70,
+      "spd": 40,
+      "spe": 20
+    },
+    "catchRate": 190,
+    "baseExp": 50,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 6,
+        "moveId": "ember"
+      },
+      {
+        "level": 8,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 13,
+        "moveId": "harden"
+      },
+      {
+        "level": 20,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 22,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 27,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 29,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 41,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 43,
+        "moveId": "recover"
+      },
+      {
+        "level": 48,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 50,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magcargo",
+        "level": 38
+      }
+    ]
+  },
+  {
+    "id": "magcargo",
+    "dex": 219,
+    "name": "Magcargo",
+    "primaryType": "Fire",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 120,
+      "spa": 90,
+      "spd": 80,
+      "spe": 30
+    },
+    "catchRate": 75,
+    "baseExp": 151,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 1,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 13,
+        "moveId": "harden"
+      },
+      {
+        "level": 20,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 22,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 27,
+        "moveId": "incinerate"
+      },
+      {
+        "level": 29,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 43,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 47,
+        "moveId": "recover"
+      },
+      {
+        "level": 54,
+        "moveId": "flamethrower"
       }
     ],
     "evolutions": []
@@ -3091,6 +20907,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 0.4
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
     "learnset": [
       {
         "level": 1,
@@ -3177,6 +20995,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1,
       "height": 1.2
     },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 45,
     "learnset": [
       {
         "level": 1,
@@ -3262,71 +21082,368 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": [
       {
         "targetId": "mamoswine",
-        "level": 42
+        "level": 36
       }
     ]
   },
   {
-    "id": "mamoswine",
-    "dex": 473,
-    "name": "Mamoswine",
-    "primaryType": "Ice",
-    "secondaryType": "Ground",
+    "id": "corsola",
+    "dex": 222,
+    "name": "Corsola",
+    "primaryType": "Water",
+    "secondaryType": "Rock",
     "baseStats": {
-      "hp": 110,
-      "atk": 130,
-      "def": 80,
-      "spa": 70,
-      "spd": 60,
-      "spe": 80
+      "hp": 65,
+      "atk": 55,
+      "def": 95,
+      "spa": 65,
+      "spd": 95,
+      "spe": 35
     },
-    "catchRate": 50,
-    "baseExp": 265,
-    "baseScale": 1,
+    "catchRate": 60,
+    "baseExp": 144,
+    "baseScale": 0.9,
     "hitbox": {
-      "width": 2.7,
-      "height": 3.5
+      "width": 0.65,
+      "height": 0.8
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "spikecannon"
+      },
+      {
+        "level": 5,
+        "moveId": "watergun"
+      },
+      {
+        "level": 10,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 15,
+        "moveId": "endure"
+      },
+      {
+        "level": 20,
         "moveId": "ancientpower"
       },
       {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "flail"
+      },
+      {
+        "level": 35,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 40,
+        "moveId": "powergem"
+      },
+      {
+        "level": 45,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 50,
+        "moveId": "recover"
+      },
+      {
+        "level": 55,
+        "moveId": "mirrorcoat"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "remoraid",
+    "dex": 223,
+    "name": "Remoraid",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 35,
+      "atk": 65,
+      "def": 35,
+      "spa": 65,
+      "spd": 35,
+      "spe": 65
+    },
+    "catchRate": 190,
+    "baseExp": 60,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.6
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
         "level": 1,
-        "moveId": "peck"
+        "moveId": "watergun"
       },
       {
         "level": 1,
-        "moveId": "odorsleuth"
+        "moveId": "bubble"
       },
       {
         "level": 1,
-        "moveId": "mudsport"
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 4,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 8,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 12,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 16,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "lockon"
+      },
+      {
+        "level": 28,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 32,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 36,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 40,
+        "moveId": "soak"
+      },
+      {
+        "level": 44,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "octillery",
+        "level": 25
+      }
+    ]
+  },
+  {
+    "id": "octillery",
+    "dex": 224,
+    "name": "Octillery",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 75,
+      "atk": 105,
+      "def": 75,
+      "spa": 105,
+      "spd": 75,
+      "spe": 45
+    },
+    "catchRate": 75,
+    "baseExp": 168,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.35
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gunkshot"
       },
       {
         "level": 1,
-        "moveId": "powdersnow"
+        "moveId": "rockblast"
       },
       {
         "level": 1,
-        "moveId": "mudslap"
+        "moveId": "watergun"
       },
       {
         "level": 1,
-        "moveId": "mudbomb"
+        "moveId": "constrict"
       },
       {
         "level": 1,
-        "moveId": "icefang"
+        "moveId": "focusenergy"
       },
       {
         "level": 1,
-        "moveId": "doublehit"
+        "moveId": "octazooka"
       },
       {
         "level": 1,
-        "moveId": "furyattack"
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 12,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 16,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "lockon"
+      },
+      {
+        "level": 30,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 36,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 42,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 48,
+        "moveId": "soak"
+      },
+      {
+        "level": 54,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "delibird",
+    "dex": 225,
+    "name": "Delibird",
+    "primaryType": "Ice",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 45,
+      "atk": 55,
+      "def": 45,
+      "spa": 65,
+      "spd": 45,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseExp": 116,
+    "baseScale": 0.63,
+    "hitbox": {
+      "width": 1.15,
+      "height": 1.65
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "present"
+      },
+      {
+        "level": 25,
+        "moveId": "drillpeck"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mantine",
+    "dex": 226,
+    "name": "Mantine",
+    "primaryType": "Water",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 85,
+      "atk": 40,
+      "def": 70,
+      "spa": 80,
+      "spd": 140,
+      "spe": 70
+    },
+    "catchRate": 25,
+    "baseExp": 170,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 2.2,
+      "height": 0.9
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 1,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 1,
+        "moveId": "signalbeam"
       },
       {
         "level": 1,
@@ -3334,43 +21451,1523 @@ export const SPECIES: SpeciesDef[] = [
       },
       {
         "level": 1,
-        "moveId": "flail"
+        "moveId": "bubble"
       },
       {
-        "level": 15,
-        "moveId": "iceshard"
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "roost"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 16,
+        "moveId": "wideguard"
       },
       {
         "level": 20,
-        "moveId": "mist"
+        "moveId": "agility"
       },
       {
-        "level": 25,
-        "moveId": "endure"
+        "level": 24,
+        "moveId": "bubblebeam"
       },
       {
-        "level": 30,
-        "moveId": "icywind"
+        "level": 28,
+        "moveId": "headbutt"
       },
       {
-        "level": 37,
-        "moveId": "amnesia"
+        "level": 32,
+        "moveId": "airslash"
+      },
+      {
+        "level": 36,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 40,
+        "moveId": "bounce"
       },
       {
         "level": 44,
         "moveId": "takedown"
       },
       {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "skarmory",
+    "dex": 227,
+    "name": "Skarmory",
+    "primaryType": "Steel",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 80,
+      "def": 140,
+      "spa": 40,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 25,
+    "baseExp": 163,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.8
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "autotomize"
+      },
+      {
+        "level": 4,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 8,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 12,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 16,
+        "moveId": "agility"
+      },
+      {
+        "level": 20,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 28,
+        "moveId": "steelwing"
+      },
+      {
+        "level": 32,
+        "moveId": "payback"
+      },
+      {
+        "level": 36,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 40,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 44,
+        "moveId": "spikes"
+      },
+      {
+        "level": 48,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 52,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "houndour",
+    "dex": 228,
+    "name": "Houndour",
+    "primaryType": "Dark",
+    "secondaryType": "Fire",
+    "baseStats": {
+      "hp": 45,
+      "atk": 60,
+      "def": 30,
+      "spa": 80,
+      "spd": 50,
+      "spe": 65
+    },
+    "catchRate": 120,
+    "baseExp": 66,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 4,
+        "moveId": "howl"
+      },
+      {
+        "level": 8,
+        "moveId": "smog"
+      },
+      {
+        "level": 13,
+        "moveId": "roar"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 25,
+        "moveId": "beatup"
+      },
+      {
+        "level": 28,
+        "moveId": "firefang"
+      },
+      {
+        "level": 32,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 37,
+        "moveId": "comeuppance"
+      },
+      {
+        "level": 40,
+        "moveId": "foulplay"
+      },
+      {
+        "level": 44,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 49,
+        "moveId": "crunch"
+      },
+      {
+        "level": 52,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 56,
+        "moveId": "inferno"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "houndoom",
+        "level": 24
+      }
+    ]
+  },
+  {
+    "id": "houndoom",
+    "dex": 229,
+    "name": "Houndoom",
+    "primaryType": "Dark",
+    "secondaryType": "Fire",
+    "baseStats": {
+      "hp": 75,
+      "atk": 90,
+      "def": 50,
+      "spa": 110,
+      "spd": 80,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 175,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.3
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "howl"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 13,
+        "moveId": "roar"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "incinerate"
+      },
+      {
+        "level": 26,
+        "moveId": "beatup"
+      },
+      {
+        "level": 30,
+        "moveId": "firefang"
+      },
+      {
+        "level": 35,
+        "moveId": "torment"
+      },
+      {
+        "level": 41,
+        "moveId": "comeuppance"
+      },
+      {
+        "level": 45,
+        "moveId": "foulplay"
+      },
+      {
+        "level": 50,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 56,
+        "moveId": "crunch"
+      },
+      {
+        "level": 62,
+        "moveId": "inferno"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "kingdra",
+    "dex": 230,
+    "name": "Kingdra",
+    "primaryType": "Water",
+    "secondaryType": "Dragon",
+    "baseStats": {
+      "hp": 75,
+      "atk": 95,
+      "def": 95,
+      "spa": 95,
+      "spd": 95,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 270,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 3
+    },
+    "spawnLevelMin": 39,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 1,
+        "moveId": "whirlpool"
+      },
+      {
+        "level": 15,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 20,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 37,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 44,
+        "moveId": "dragonpulse"
+      },
+      {
         "level": 51,
-        "moveId": "earthquake"
+        "moveId": "hydropump"
       },
       {
         "level": 58,
-        "moveId": "blizzard"
+        "moveId": "dragondance"
       },
       {
         "level": 65,
-        "moveId": "thrash"
+        "moveId": "raindance"
+      },
+      {
+        "level": 72,
+        "moveId": "wavecrash"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "phanpy",
+    "dex": 231,
+    "name": "Phanpy",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 90,
+      "atk": 60,
+      "def": 60,
+      "spa": 40,
+      "spd": 40,
+      "spe": 40
+    },
+    "catchRate": 120,
+    "baseExp": 66,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.9
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 6,
+        "moveId": "flail"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 15,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 19,
+        "moveId": "endure"
+      },
+      {
+        "level": 24,
+        "moveId": "slam"
+      },
+      {
+        "level": 28,
+        "moveId": "takedown"
+      },
+      {
+        "level": 33,
+        "moveId": "charm"
+      },
+      {
+        "level": 37,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 42,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "donphan",
+        "level": 25
+      }
+    ]
+  },
+  {
+    "id": "donphan",
+    "dex": 232,
+    "name": "Donphan",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 90,
+      "atk": 120,
+      "def": 120,
+      "spa": 60,
+      "spd": 60,
+      "spe": 50
+    },
+    "catchRate": 60,
+    "baseExp": 175,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.5
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 6,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 15,
+        "moveId": "assurance"
+      },
+      {
+        "level": 19,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 24,
+        "moveId": "slam"
+      },
+      {
+        "level": 30,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 37,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 43,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 50,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "porygon2",
+    "dex": 233,
+    "name": "Porygon2",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 85,
+      "atk": 80,
+      "def": 90,
+      "spa": 105,
+      "spd": 95,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 180,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.4
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "conversion"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 1,
+        "moveId": "recycle"
+      },
+      {
+        "level": 1,
+        "moveId": "magiccoat"
+      },
+      {
+        "level": 1,
+        "moveId": "sharpen"
+      },
+      {
+        "level": 15,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 20,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "conversion2"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "recover"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 45,
+        "moveId": "triattack"
+      },
+      {
+        "level": 50,
+        "moveId": "lockon"
+      },
+      {
+        "level": 55,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 60,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "porygonz",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  {
+    "id": "stantler",
+    "dex": 234,
+    "name": "Stantler",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 73,
+      "atk": 95,
+      "def": 62,
+      "spa": 85,
+      "spd": 65,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 163,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.65
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "jumpkick"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 3,
+        "moveId": "leer"
+      },
+      {
+        "level": 7,
+        "moveId": "astonish"
+      },
+      {
+        "level": 10,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 13,
+        "moveId": "stomp"
+      },
+      {
+        "level": 16,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 21,
+        "moveId": "psyshieldbash"
+      },
+      {
+        "level": 23,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 27,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 32,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 37,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 49,
+        "moveId": "imprison"
+      },
+      {
+        "level": 55,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "smeargle",
+    "dex": 235,
+    "name": "Smeargle",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 55,
+      "atk": 20,
+      "def": 35,
+      "spa": 20,
+      "spd": 45,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseExp": 88,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sketch"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "tyrogue",
+    "dex": 236,
+    "name": "Tyrogue",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 35,
+      "atk": 35,
+      "def": 35,
+      "spa": 35,
+      "spd": 35,
+      "spe": 35
+    },
+    "catchRate": 75,
+    "baseExp": 42,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.45
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "hitmonchan",
+        "level": 20
+      },
+      {
+        "targetId": "hitmonlee",
+        "level": 20
+      },
+      {
+        "targetId": "hitmontop",
+        "level": 20
+      }
+    ]
+  },
+  {
+    "id": "hitmontop",
+    "dex": 237,
+    "name": "Hitmontop",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 50,
+      "atk": 95,
+      "def": 95,
+      "spa": 35,
+      "spd": 110,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 159,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.4
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "rollingkick"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "triplekick"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 8,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 16,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 21,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 21,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 24,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 28,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "dig"
+      },
+      {
+        "level": 36,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 40,
+        "moveId": "counter"
+      },
+      {
+        "level": 44,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "smoochum",
+    "dex": 238,
+    "name": "Smoochum",
+    "primaryType": "Ice",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 45,
+      "atk": 30,
+      "def": 15,
+      "spa": 85,
+      "spd": 65,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseExp": 61,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.2
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 4,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 8,
+        "moveId": "copycat"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 16,
+        "moveId": "covet"
+      },
+      {
+        "level": 20,
+        "moveId": "sing"
+      },
+      {
+        "level": 24,
+        "moveId": "faketears"
+      },
+      {
+        "level": 28,
+        "moveId": "icepunch"
+      },
+      {
+        "level": 32,
+        "moveId": "psychic"
+      },
+      {
+        "level": 36,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 40,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 44,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 48,
+        "moveId": "blizzard"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "jynx",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "elekid",
+    "dex": 239,
+    "name": "Elekid",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 45,
+      "atk": 63,
+      "def": 37,
+      "spa": 65,
+      "spd": 55,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 72,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.7
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 4,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 8,
+        "moveId": "charge"
+      },
+      {
+        "level": 12,
+        "moveId": "swift"
+      },
+      {
+        "level": 16,
+        "moveId": "shockwave"
+      },
+      {
+        "level": 20,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 32,
+        "moveId": "discharge"
+      },
+      {
+        "level": 36,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 40,
+        "moveId": "thunderbolt"
+      },
+      {
+        "level": 44,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 48,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "electabuzz",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "magby",
+    "dex": 240,
+    "name": "Magby",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 45,
+      "atk": 75,
+      "def": 37,
+      "spa": 70,
+      "spd": 55,
+      "spe": 83
+    },
+    "catchRate": 45,
+    "baseExp": 73,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.2
+    },
+    "spawnLevelMin": 12,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 4,
+        "moveId": "ember"
+      },
+      {
+        "level": 8,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 20,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 24,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 28,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 32,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 36,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 40,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 44,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 48,
+        "moveId": "fireblast"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magmar",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "miltank",
+    "dex": 241,
+    "name": "Miltank",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 95,
+      "atk": 80,
+      "def": 105,
+      "spa": 40,
+      "spd": 70,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 5,
+        "moveId": "rollout"
+      },
+      {
+        "level": 10,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 15,
+        "moveId": "stomp"
+      },
+      {
+        "level": 20,
+        "moveId": "healbell"
+      },
+      {
+        "level": 25,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 30,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 35,
+        "moveId": "milkdrink"
+      },
+      {
+        "level": 40,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 45,
+        "moveId": "playrough"
+      },
+      {
+        "level": 50,
+        "moveId": "charm"
+      },
+      {
+        "level": 55,
+        "moveId": "highhorsepower"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "blissey",
+    "dex": 242,
+    "name": "Blissey",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 255,
+      "atk": 10,
+      "def": 10,
+      "spa": 75,
+      "spd": 135,
+      "spe": 55
+    },
+    "catchRate": 30,
+    "baseExp": 635,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.7
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "eggbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 8,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 12,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 16,
+        "moveId": "sing"
+      },
+      {
+        "level": 20,
+        "moveId": "fling"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 28,
+        "moveId": "healpulse"
+      },
+      {
+        "level": 32,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 44,
+        "moveId": "softboiled"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "healingwish"
       }
     ],
     "evolutions": []
@@ -3396,6 +22993,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 0.95
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
     "learnset": [
       {
         "level": 1,
@@ -3494,6 +23093,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1,
       "height": 1.65
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -3596,6 +23197,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 2,
       "height": 3.16
     },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -3693,6 +23296,1208 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "lugia",
+    "dex": 249,
+    "name": "Lugia",
+    "primaryType": "Psychic",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 106,
+      "atk": 90,
+      "def": 130,
+      "spa": 90,
+      "spd": 154,
+      "spe": 110
+    },
+    "catchRate": 3,
+    "baseExp": 340,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 4.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 1,
+        "moveId": "weatherball"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 9,
+        "moveId": "mist"
+      },
+      {
+        "level": 18,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 27,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 36,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 45,
+        "moveId": "recover"
+      },
+      {
+        "level": 54,
+        "moveId": "aeroblast"
+      },
+      {
+        "level": 63,
+        "moveId": "raindance"
+      },
+      {
+        "level": 72,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 81,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 90,
+        "moveId": "skyattack"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "hooh",
+    "dex": 250,
+    "name": "Ho-Oh",
+    "primaryType": "Fire",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 106,
+      "atk": 130,
+      "def": 90,
+      "spa": 110,
+      "spd": 154,
+      "spe": 90
+    },
+    "catchRate": 3,
+    "baseExp": 340,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.75,
+      "height": 3.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 1,
+        "moveId": "weatherball"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 9,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 18,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 27,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 36,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 45,
+        "moveId": "recover"
+      },
+      {
+        "level": 54,
+        "moveId": "sacredfire"
+      },
+      {
+        "level": 63,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 72,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 81,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 90,
+        "moveId": "skyattack"
+      },
+      {
+        "level": 99,
+        "moveId": "burnup"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "treecko",
+    "dex": 252,
+    "name": "Treecko",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 65,
+      "spd": 55,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.72,
+      "height": 1.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 3,
+        "moveId": "leafage"
+      },
+      {
+        "level": 6,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 9,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 18,
+        "moveId": "assurance"
+      },
+      {
+        "level": 21,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 24,
+        "moveId": "slam"
+      },
+      {
+        "level": 27,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 30,
+        "moveId": "energyball"
+      },
+      {
+        "level": 33,
+        "moveId": "screech"
+      },
+      {
+        "level": 36,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 39,
+        "moveId": "leafstorm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "grovyle",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "grovyle",
+    "dex": 253,
+    "name": "Grovyle",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 45,
+      "spa": 85,
+      "spd": 65,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 1,
+      "height": 1.6
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 1,
+        "moveId": "energyball"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 9,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 20,
+        "moveId": "assurance"
+      },
+      {
+        "level": 25,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 30,
+        "moveId": "slam"
+      },
+      {
+        "level": 35,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 40,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 45,
+        "moveId": "screech"
+      },
+      {
+        "level": 50,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 55,
+        "moveId": "leafstorm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "sceptile",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "sceptile",
+    "dex": 254,
+    "name": "Sceptile",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 70,
+      "atk": 85,
+      "def": 65,
+      "spa": 105,
+      "spd": 85,
+      "spe": 120
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 2.2
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "energyball"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 1,
+        "moveId": "shedtail"
+      },
+      {
+        "level": 5,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 20,
+        "moveId": "assurance"
+      },
+      {
+        "level": 25,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 30,
+        "moveId": "slam"
+      },
+      {
+        "level": 35,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 42,
+        "moveId": "screech"
+      },
+      {
+        "level": 49,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 56,
+        "moveId": "leafstorm"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "torchic",
+    "dex": 255,
+    "name": "Torchic",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 45,
+      "atk": 60,
+      "def": 40,
+      "spa": 70,
+      "spd": 50,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 3,
+        "moveId": "ember"
+      },
+      {
+        "level": 6,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 9,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 18,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 21,
+        "moveId": "slash"
+      },
+      {
+        "level": 24,
+        "moveId": "bounce"
+      },
+      {
+        "level": 27,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 30,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 33,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 36,
+        "moveId": "reversal"
+      },
+      {
+        "level": 39,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "combusken",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "combusken",
+    "dex": 256,
+    "name": "Combusken",
+    "primaryType": "Fire",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 60,
+      "atk": 85,
+      "def": 60,
+      "spa": 85,
+      "spd": 60,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.65
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 1,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 9,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 20,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 25,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "bounce"
+      },
+      {
+        "level": 35,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 40,
+        "moveId": "blazekick"
+      },
+      {
+        "level": 45,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 50,
+        "moveId": "reversal"
+      },
+      {
+        "level": 55,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "blaziken",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "blaziken",
+    "dex": 257,
+    "name": "Blaziken",
+    "primaryType": "Fire",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 70,
+      "spa": 110,
+      "spd": 70,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.4,
+      "height": 3.25
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "blazekick"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 1,
+        "moveId": "highjumpkick"
+      },
+      {
+        "level": 1,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 1,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 9,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 20,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 25,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "bounce"
+      },
+      {
+        "level": 35,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 42,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 49,
+        "moveId": "reversal"
+      },
+      {
+        "level": 56,
+        "moveId": "flareblitz"
+      },
+      {
+        "level": 63,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mudkip",
+    "dex": 258,
+    "name": "Mudkip",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 50,
+      "atk": 70,
+      "def": 50,
+      "spa": 50,
+      "spd": 50,
+      "spe": 40
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 3,
+        "moveId": "watergun"
+      },
+      {
+        "level": 6,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 9,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 12,
+        "moveId": "protect"
+      },
+      {
+        "level": 15,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "screech"
+      },
+      {
+        "level": 36,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 39,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "marshtomp",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "marshtomp",
+    "dex": 259,
+    "name": "Marshtomp",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 70,
+      "atk": 85,
+      "def": 70,
+      "spa": 60,
+      "spd": 70,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.4
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 1,
+        "moveId": "surf"
+      },
+      {
+        "level": 1,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 9,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 12,
+        "moveId": "protect"
+      },
+      {
+        "level": 15,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 20,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 25,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 30,
+        "moveId": "takedown"
+      },
+      {
+        "level": 35,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 45,
+        "moveId": "screech"
+      },
+      {
+        "level": 50,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 55,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "swampert",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "swampert",
+    "dex": 260,
+    "name": "Swampert",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 100,
+      "atk": 110,
+      "def": 90,
+      "spa": 85,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 268,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.6,
+      "height": 2
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "surf"
+      },
+      {
+        "level": 1,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 9,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 12,
+        "moveId": "protect"
+      },
+      {
+        "level": 15,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 20,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 25,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 30,
+        "moveId": "takedown"
+      },
+      {
+        "level": 35,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 42,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 49,
+        "moveId": "screech"
+      },
+      {
+        "level": 56,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 63,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "ralts",
     "dex": 280,
     "name": "Ralts",
@@ -3713,6 +24518,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.5,
       "height": 0.9
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
     "learnset": [
       {
         "level": 1,
@@ -3807,6 +24614,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.5,
       "height": 1.4
     },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 29,
     "learnset": [
       {
         "level": 1,
@@ -3877,6 +24686,10 @@ export const SPECIES: SpeciesDef[] = [
       {
         "targetId": "gardevoir",
         "level": 30
+      },
+      {
+        "targetId": "gallade",
+        "item": "livingrealms:dawn_stone"
       }
     ]
   },
@@ -3901,6 +24714,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.6,
       "height": 2.2
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -4018,6 +24833,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.5,
       "height": 0.7
     },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
     "learnset": [
       {
         "level": 1,
@@ -4116,6 +24933,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.1,
       "height": 0.7
     },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 43,
     "learnset": [
       {
         "level": 1,
@@ -4214,6 +25033,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.4,
       "height": 3.1
     },
+    "spawnLevelMin": 42,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -4306,6 +25127,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.8,
       "height": 0.9
     },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
     "learnset": [
       {
         "level": 1,
@@ -4396,6 +25219,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.7,
       "height": 0.8
     },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 40,
     "learnset": [
       {
         "level": 1,
@@ -4534,6 +25359,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.85,
       "height": 3.2
     },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -4663,6 +25490,1976 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "absol",
+    "dex": 359,
+    "name": "Absol",
+    "primaryType": "Dark",
+    "baseStats": {
+      "hp": 65,
+      "atk": 130,
+      "def": 60,
+      "spa": 75,
+      "spd": 60,
+      "spe": 75
+    },
+    "catchRate": 30,
+    "baseExp": 163,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.2,
+      "height": 2.1
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "razorwind"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 5,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 10,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 15,
+        "moveId": "detect"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 25,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 35,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 40,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 45,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 50,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 55,
+        "moveId": "perishsong"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "roserade",
+    "dex": 407,
+    "name": "Roserade",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 70,
+      "def": 65,
+      "spa": 125,
+      "spd": 105,
+      "spe": 90
+    },
+    "catchRate": 75,
+    "baseExp": 258,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.75
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 1,
+        "moveId": "venomdrench"
+      },
+      {
+        "level": 1,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 1,
+        "moveId": "ingrain"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "ambipom",
+    "dex": 424,
+    "name": "Ambipom",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 66,
+      "spa": 60,
+      "spd": 66,
+      "spe": 115
+    },
+    "catchRate": 45,
+    "baseExp": 169,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2
+    },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 11,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 15,
+        "moveId": "tickle"
+      },
+      {
+        "level": 18,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 22,
+        "moveId": "swift"
+      },
+      {
+        "level": 25,
+        "moveId": "screech"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "fling"
+      },
+      {
+        "level": 39,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 43,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mismagius",
+    "dex": 429,
+    "name": "Mismagius",
+    "primaryType": "Ghost",
+    "baseStats": {
+      "hp": 60,
+      "atk": 60,
+      "def": 60,
+      "spa": 105,
+      "spd": 105,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 2.2
+    },
+    "spawnLevelMin": 39,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "spite"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "mysticalfire"
+      },
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 1,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 1,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "honchkrow",
+    "dex": 430,
+    "name": "Honchkrow",
+    "primaryType": "Dark",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 100,
+      "atk": 125,
+      "def": 52,
+      "spa": 105,
+      "spd": 52,
+      "spe": 71
+    },
+    "catchRate": 30,
+    "baseExp": 177,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.1,
+      "height": 1.55
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "haze"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "quash"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 25,
+        "moveId": "swagger"
+      },
+      {
+        "level": 35,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 45,
+        "moveId": "foulplay"
+      },
+      {
+        "level": 55,
+        "moveId": "darkpulse"
+      },
+      {
+        "level": 65,
+        "moveId": "comeuppance"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "weavile",
+    "dex": 461,
+    "name": "Weavile",
+    "primaryType": "Dark",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 70,
+      "atk": 120,
+      "def": 65,
+      "spa": 45,
+      "spd": 85,
+      "spe": 125
+    },
+    "catchRate": 45,
+    "baseExp": 179,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.55,
+      "height": 1.35
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "embargo"
+      },
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "assurance"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "taunt"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "beatup"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 1,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 18,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 24,
+        "moveId": "icywind"
+      },
+      {
+        "level": 30,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 36,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 42,
+        "moveId": "fling"
+      },
+      {
+        "level": 48,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 54,
+        "moveId": "screech"
+      },
+      {
+        "level": 60,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 66,
+        "moveId": "darkpulse"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "magnezone",
+    "dex": 462,
+    "name": "Magnezone",
+    "primaryType": "Electric",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 115,
+      "spa": 130,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 30,
+    "baseExp": 268,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 1.6
+    },
+    "spawnLevelMin": 42,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mirrorcoat"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorshot"
+      },
+      {
+        "level": 1,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 1,
+        "moveId": "electricterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 12,
+        "moveId": "electroball"
+      },
+      {
+        "level": 16,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 34,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 46,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "lockon"
+      },
+      {
+        "level": 64,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "rhyperior",
+    "dex": 464,
+    "name": "Rhyperior",
+    "primaryType": "Ground",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 115,
+      "atk": 140,
+      "def": 130,
+      "spa": 55,
+      "spd": 55,
+      "spe": 40
+    },
+    "catchRate": 30,
+    "baseExp": 268,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.8,
+      "height": 2.5
+    },
+    "spawnLevelMin": 44,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 1,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 25,
+        "moveId": "stomp"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 35,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 47,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 61,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 68,
+        "moveId": "horndrill"
+      },
+      {
+        "level": 75,
+        "moveId": "rockwrecker"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "electivire",
+    "dex": 466,
+    "name": "Electivire",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 75,
+      "atk": 123,
+      "def": 67,
+      "spa": 95,
+      "spd": 85,
+      "spe": 95
+    },
+    "catchRate": 30,
+    "baseExp": 270,
+    "baseScale": 1.35,
+    "hitbox": {
+      "width": 1,
+      "height": 2.1
+    },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "iondeluge"
+      },
+      {
+        "level": 1,
+        "moveId": "charge"
+      },
+      {
+        "level": 12,
+        "moveId": "swift"
+      },
+      {
+        "level": 16,
+        "moveId": "shockwave"
+      },
+      {
+        "level": 20,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 34,
+        "moveId": "discharge"
+      },
+      {
+        "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "thunderbolt"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "thunder"
+      },
+      {
+        "level": 64,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "magmortar",
+    "dex": 467,
+    "name": "Magmortar",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 75,
+      "atk": 95,
+      "def": 67,
+      "spa": 125,
+      "spd": 95,
+      "spe": 83
+    },
+    "catchRate": 30,
+    "baseExp": 270,
+    "baseScale": 1.175,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.1
+    },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 20,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 24,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 28,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 52,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 58,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 64,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "togekiss",
+    "dex": 468,
+    "name": "Togekiss",
+    "primaryType": "Fairy",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 85,
+      "atk": 50,
+      "def": 95,
+      "spa": 120,
+      "spd": 115,
+      "spe": 80
+    },
+    "catchRate": 30,
+    "baseExp": 273,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.7,
+      "height": 1.7
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "skyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "extremespeed"
+      },
+      {
+        "level": 1,
+        "moveId": "aurasphere"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 1,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 1,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "metronome"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "followme"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "wish"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "yanmega",
+    "dex": 469,
+    "name": "Yanmega",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 86,
+      "atk": 76,
+      "def": 86,
+      "spa": 116,
+      "spd": 56,
+      "spe": 95
+    },
+    "catchRate": 30,
+    "baseExp": 180,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.4,
+      "height": 0.6
+    },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 1,
+        "moveId": "silverwind"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 14,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 17,
+        "moveId": "detect"
+      },
+      {
+        "level": 22,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 33,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 38,
+        "moveId": "feint"
+      },
+      {
+        "level": 43,
+        "moveId": "slash"
+      },
+      {
+        "level": 46,
+        "moveId": "screech"
+      },
+      {
+        "level": 49,
+        "moveId": "uturn"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "leafeon",
+    "dex": 470,
+    "name": "Leafeon",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 65,
+      "atk": 110,
+      "def": 130,
+      "spa": 60,
+      "spd": 65,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 184,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "takedown"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 10,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 15,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 20,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 25,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 30,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 35,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 40,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 45,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 50,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 55,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "glaceon",
+    "dex": 471,
+    "name": "Glaceon",
+    "primaryType": "Ice",
+    "baseStats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 110,
+      "spa": 130,
+      "spd": 95,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseExp": 184,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "icywind"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "takedown"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 10,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 15,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 20,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 25,
+        "moveId": "bite"
+      },
+      {
+        "level": 30,
+        "moveId": "icefang"
+      },
+      {
+        "level": 35,
+        "moveId": "snowscape"
+      },
+      {
+        "level": 40,
+        "moveId": "freezedry"
+      },
+      {
+        "level": 45,
+        "moveId": "mirrorcoat"
+      },
+      {
+        "level": 50,
+        "moveId": "blizzard"
+      },
+      {
+        "level": 55,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "gliscor",
+    "dex": 472,
+    "name": "Gliscor",
+    "primaryType": "Ground",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 75,
+      "atk": 95,
+      "def": 125,
+      "spa": 45,
+      "spd": 75,
+      "spe": 95
+    },
+    "catchRate": 30,
+    "baseExp": 179,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.5
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 16,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 19,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 22,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 27,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 30,
+        "moveId": "uturn"
+      },
+      {
+        "level": 35,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 45,
+        "moveId": "crabhammer"
+      },
+      {
+        "level": 50,
+        "moveId": "swordsdance"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mamoswine",
+    "dex": 473,
+    "name": "Mamoswine",
+    "primaryType": "Ice",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 110,
+      "atk": 130,
+      "def": 80,
+      "spa": 70,
+      "spd": 60,
+      "spe": 80
+    },
+    "catchRate": 50,
+    "baseExp": 265,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2.7,
+      "height": 3.5
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 15,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 20,
+        "moveId": "mist"
+      },
+      {
+        "level": 25,
+        "moveId": "endure"
+      },
+      {
+        "level": 30,
+        "moveId": "icywind"
+      },
+      {
+        "level": 37,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 44,
+        "moveId": "takedown"
+      },
+      {
+        "level": 51,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 58,
+        "moveId": "blizzard"
+      },
+      {
+        "level": 65,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "porygonz",
+    "dex": 474,
+    "name": "Porygon-Z",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 85,
+      "atk": 80,
+      "def": 70,
+      "spa": 135,
+      "spd": 75,
+      "spe": 90
+    },
+    "catchRate": 30,
+    "baseExp": 268,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.85
+    },
+    "spawnLevelMin": 47,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "trickroom"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "conversion"
+      },
+      {
+        "level": 1,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 1,
+        "moveId": "magiccoat"
+      },
+      {
+        "level": 1,
+        "moveId": "recycle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "sharpen"
+      },
+      {
+        "level": 15,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 20,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "conversion2"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "recover"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 45,
+        "moveId": "triattack"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 55,
+        "moveId": "lockon"
+      },
+      {
+        "level": 60,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 65,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "gallade",
+    "dex": 475,
+    "name": "Gallade",
+    "primaryType": "Psychic",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 68,
+      "atk": 125,
+      "def": 65,
+      "spa": 65,
+      "spd": 115,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 259,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 2.25
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 1,
+        "moveId": "psychic"
+      },
+      {
+        "level": 1,
+        "moveId": "dreameater"
+      },
+      {
+        "level": 1,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "imprison"
+      },
+      {
+        "level": 1,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 1,
+        "moveId": "sacredsword"
+      },
+      {
+        "level": 1,
+        "moveId": "aquacutter"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 9,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 12,
+        "moveId": "feint"
+      },
+      {
+        "level": 15,
+        "moveId": "teleport"
+      },
+      {
+        "level": 18,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 23,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 28,
+        "moveId": "protect"
+      },
+      {
+        "level": 35,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 42,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 49,
+        "moveId": "healpulse"
+      },
+      {
+        "level": 56,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 56,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 63,
+        "moveId": "closecombat"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "riolu",
     "dex": 447,
     "name": "Riolu",
@@ -4682,6 +27479,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.7,
       "height": 1.5
     },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
     "learnset": [
       {
         "level": 1,
@@ -4781,6 +27580,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.2,
       "height": 2.9
     },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -4902,6 +27703,454 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "gible",
+    "dex": 443,
+    "name": "Gible",
+    "primaryType": "Dragon",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 58,
+      "atk": 70,
+      "def": 45,
+      "spa": 40,
+      "spd": 45,
+      "spe": 42
+    },
+    "catchRate": 45,
+    "baseExp": 60,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.93,
+      "height": 0.93
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 6,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 12,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 25,
+        "moveId": "bite"
+      },
+      {
+        "level": 30,
+        "moveId": "slash"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 42,
+        "moveId": "dig"
+      },
+      {
+        "level": 48,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 54,
+        "moveId": "takedown"
+      },
+      {
+        "level": 60,
+        "moveId": "dragonrush"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "gabite",
+        "level": 24
+      }
+    ]
+  },
+  {
+    "id": "gabite",
+    "dex": 444,
+    "name": "Gabite",
+    "primaryType": "Dragon",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 68,
+      "atk": 90,
+      "def": 65,
+      "spa": 50,
+      "spd": 55,
+      "spe": 82
+    },
+    "catchRate": 45,
+    "baseExp": 144,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.5
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 27,
+        "moveId": "bite"
+      },
+      {
+        "level": 34,
+        "moveId": "slash"
+      },
+      {
+        "level": 42,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 50,
+        "moveId": "dig"
+      },
+      {
+        "level": 58,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 66,
+        "moveId": "takedown"
+      },
+      {
+        "level": 74,
+        "moveId": "dragonrush"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "garchomp",
+        "level": 48
+      }
+    ]
+  },
+  {
+    "id": "garchomp",
+    "dex": 445,
+    "name": "Garchomp",
+    "primaryType": "Dragon",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 108,
+      "atk": 130,
+      "def": 95,
+      "spa": 80,
+      "spd": 85,
+      "spe": 102
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.3
+    },
+    "spawnLevelMin": 48,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 27,
+        "moveId": "bite"
+      },
+      {
+        "level": 34,
+        "moveId": "slash"
+      },
+      {
+        "level": 42,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 52,
+        "moveId": "dig"
+      },
+      {
+        "level": 62,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 72,
+        "moveId": "takedown"
+      },
+      {
+        "level": 82,
+        "moveId": "dragonrush"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "zorua",
+    "dex": 570,
+    "name": "Zorua",
+    "primaryType": "Dark",
+    "baseStats": {
+      "hp": 40,
+      "atk": 65,
+      "def": 40,
+      "spa": 80,
+      "spd": 40,
+      "spe": 65
+    },
+    "catchRate": 75,
+    "baseExp": 66,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 4,
+        "moveId": "torment"
+      },
+      {
+        "level": 8,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 12,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 16,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 28,
+        "moveId": "faketears"
+      },
+      {
+        "level": 32,
+        "moveId": "agility"
+      },
+      {
+        "level": 36,
+        "moveId": "imprison"
+      },
+      {
+        "level": 40,
+        "moveId": "nightdaze"
+      },
+      {
+        "level": 44,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 48,
+        "moveId": "foulplay"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "zoroark",
+        "level": 30
+      }
+    ]
+  },
+  {
+    "id": "zoroark",
+    "dex": 571,
+    "name": "Zoroark",
+    "primaryType": "Dark",
+    "baseStats": {
+      "hp": 60,
+      "atk": 105,
+      "def": 60,
+      "spa": 120,
+      "spd": 60,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseExp": 179,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.9
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "uturn"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "torment"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 12,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 28,
+        "moveId": "faketears"
+      },
+      {
+        "level": 34,
+        "moveId": "agility"
+      },
+      {
+        "level": 40,
+        "moveId": "imprison"
+      },
+      {
+        "level": 46,
+        "moveId": "nightdaze"
+      },
+      {
+        "level": 52,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 58,
+        "moveId": "foulplay"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "litwick",
     "dex": 607,
     "name": "Litwick",
@@ -4922,6 +28171,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.6,
       "height": 0.65
     },
+    "spawnLevelMin": 3,
+    "spawnLevelMax": 28,
     "learnset": [
       {
         "level": 1,
@@ -5016,6 +28267,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.1,
       "height": 1.3
     },
+    "spawnLevelMin": 41,
+    "spawnLevelMax": 46,
     "learnset": [
       {
         "level": 1,
@@ -5110,6 +28363,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1.2,
       "height": 1.5
     },
+    "spawnLevelMin": 41,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -5183,6 +28438,1135 @@ export const SPECIES: SpeciesDef[] = [
     "evolutions": []
   },
   {
+    "id": "axew",
+    "dex": 610,
+    "name": "Axew",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 46,
+      "atk": 87,
+      "def": 60,
+      "spa": 30,
+      "spd": 40,
+      "spe": 57
+    },
+    "catchRate": 75,
+    "baseExp": 64,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 3,
+        "moveId": "bite"
+      },
+      {
+        "level": 6,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 9,
+        "moveId": "assurance"
+      },
+      {
+        "level": 12,
+        "moveId": "taunt"
+      },
+      {
+        "level": 15,
+        "moveId": "slash"
+      },
+      {
+        "level": 18,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 21,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 27,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 30,
+        "moveId": "breakingswipe"
+      },
+      {
+        "level": 33,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 39,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 42,
+        "moveId": "outrage"
+      },
+      {
+        "level": 45,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 48,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "fraxure",
+        "level": 38
+      }
+    ]
+  },
+  {
+    "id": "fraxure",
+    "dex": 611,
+    "name": "Fraxure",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 66,
+      "atk": 117,
+      "def": 70,
+      "spa": 40,
+      "spd": 50,
+      "spe": 67
+    },
+    "catchRate": 60,
+    "baseExp": 144,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.9
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 9,
+        "moveId": "assurance"
+      },
+      {
+        "level": 12,
+        "moveId": "taunt"
+      },
+      {
+        "level": 15,
+        "moveId": "slash"
+      },
+      {
+        "level": 18,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 21,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 27,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 30,
+        "moveId": "breakingswipe"
+      },
+      {
+        "level": 33,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 41,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 46,
+        "moveId": "outrage"
+      },
+      {
+        "level": 51,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 56,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "haxorus",
+        "level": 48
+      }
+    ]
+  },
+  {
+    "id": "haxorus",
+    "dex": 612,
+    "name": "Haxorus",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 76,
+      "atk": 147,
+      "def": 90,
+      "spa": 60,
+      "spd": 70,
+      "spe": 97
+    },
+    "catchRate": 45,
+    "baseExp": 270,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 2.9
+    },
+    "spawnLevelMin": 48,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 9,
+        "moveId": "assurance"
+      },
+      {
+        "level": 12,
+        "moveId": "taunt"
+      },
+      {
+        "level": 15,
+        "moveId": "slash"
+      },
+      {
+        "level": 18,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 21,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 27,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 30,
+        "moveId": "breakingswipe"
+      },
+      {
+        "level": 33,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 41,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 46,
+        "moveId": "outrage"
+      },
+      {
+        "level": 53,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 60,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "froakie",
+    "dex": 656,
+    "name": "Froakie",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 41,
+      "atk": 56,
+      "def": 40,
+      "spa": 62,
+      "spd": 44,
+      "spe": 71
+    },
+    "catchRate": 45,
+    "baseExp": 63,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 5,
+        "moveId": "watergun"
+      },
+      {
+        "level": 8,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 10,
+        "moveId": "lick"
+      },
+      {
+        "level": 14,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 18,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 21,
+        "moveId": "round"
+      },
+      {
+        "level": 25,
+        "moveId": "fling"
+      },
+      {
+        "level": 29,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 35,
+        "moveId": "substitute"
+      },
+      {
+        "level": 39,
+        "moveId": "bounce"
+      },
+      {
+        "level": 43,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "frogadier",
+        "level": 16
+      }
+    ]
+  },
+  {
+    "id": "frogadier",
+    "dex": 657,
+    "name": "Frogadier",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 54,
+      "atk": 63,
+      "def": 52,
+      "spa": 83,
+      "spd": 56,
+      "spe": 97
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 8,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 10,
+        "moveId": "lick"
+      },
+      {
+        "level": 14,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 19,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 23,
+        "moveId": "round"
+      },
+      {
+        "level": 28,
+        "moveId": "fling"
+      },
+      {
+        "level": 33,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 40,
+        "moveId": "substitute"
+      },
+      {
+        "level": 45,
+        "moveId": "bounce"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 56,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "greninja",
+        "level": 36
+      }
+    ]
+  },
+  {
+    "id": "greninja",
+    "dex": 658,
+    "name": "Greninja",
+    "primaryType": "Water",
+    "secondaryType": "Dark",
+    "baseStats": {
+      "hp": 72,
+      "atk": 95,
+      "def": 67,
+      "spa": 103,
+      "spd": 71,
+      "spe": 122
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1.5,
+      "height": 3
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 1,
+        "moveId": "matblock"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "watershuriken"
+      },
+      {
+        "level": 1,
+        "moveId": "haze"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "round"
+      },
+      {
+        "level": 10,
+        "moveId": "lick"
+      },
+      {
+        "level": 14,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 19,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 23,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 28,
+        "moveId": "spikes"
+      },
+      {
+        "level": 33,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 42,
+        "moveId": "substitute"
+      },
+      {
+        "level": 49,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 56,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 68,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "sylveon",
+    "dex": 700,
+    "name": "Sylveon",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 95,
+      "atk": 65,
+      "def": 65,
+      "spa": 110,
+      "spd": 130,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 184,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.35
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "takedown"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 10,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 15,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 25,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 30,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 35,
+        "moveId": "mistyterrain"
+      },
+      {
+        "level": 40,
+        "moveId": "skillswap"
+      },
+      {
+        "level": 45,
+        "moveId": "psychup"
+      },
+      {
+        "level": 50,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 55,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "rowlet",
+    "dex": 722,
+    "name": "Rowlet",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 68,
+      "atk": 55,
+      "def": 55,
+      "spa": 50,
+      "spd": 50,
+      "spe": 42
+    },
+    "catchRate": 45,
+    "baseExp": 64,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.95,
+      "height": 0.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 3,
+        "moveId": "leafage"
+      },
+      {
+        "level": 6,
+        "moveId": "astonish"
+      },
+      {
+        "level": 9,
+        "moveId": "peck"
+      },
+      {
+        "level": 12,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 15,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 18,
+        "moveId": "foresight"
+      },
+      {
+        "level": 21,
+        "moveId": "pluck"
+      },
+      {
+        "level": 24,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 27,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 30,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 33,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 36,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dartrix",
+        "level": 17
+      }
+    ]
+  },
+  {
+    "id": "dartrix",
+    "dex": 723,
+    "name": "Dartrix",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 78,
+      "atk": 75,
+      "def": 75,
+      "spa": 70,
+      "spd": 70,
+      "spe": 52
+    },
+    "catchRate": 45,
+    "baseExp": 147,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 2
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 9,
+        "moveId": "peck"
+      },
+      {
+        "level": 12,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 15,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 20,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 25,
+        "moveId": "pluck"
+      },
+      {
+        "level": 30,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 35,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 40,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 45,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 50,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "decidueye",
+        "level": 34
+      }
+    ]
+  },
+  {
+    "id": "decidueye",
+    "dex": 724,
+    "name": "Decidueye",
+    "primaryType": "Grass",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 78,
+      "atk": 107,
+      "def": 75,
+      "spa": 100,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.9,
+      "height": 3
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "spiritshackle"
+      },
+      {
+        "level": 1,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 1,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 1,
+        "moveId": "uturn"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "spite"
+      },
+      {
+        "level": 9,
+        "moveId": "peck"
+      },
+      {
+        "level": 12,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 15,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 20,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 25,
+        "moveId": "pluck"
+      },
+      {
+        "level": 30,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 37,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 44,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 51,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 58,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "mimikyu",
+    "dex": 778,
+    "name": "Mimikyu",
+    "primaryType": "Ghost",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 55,
+      "atk": 90,
+      "def": 80,
+      "spa": 50,
+      "spd": 105,
+      "spe": 96
+    },
+    "catchRate": 45,
+    "baseExp": 167,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 23,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "woodhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 6,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 12,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 18,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 24,
+        "moveId": "mimic"
+      },
+      {
+        "level": 30,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 36,
+        "moveId": "slash"
+      },
+      {
+        "level": 42,
+        "moveId": "shadowclaw"
+      },
+      {
+        "level": 48,
+        "moveId": "charm"
+      },
+      {
+        "level": 54,
+        "moveId": "playrough"
+      },
+      {
+        "level": 60,
+        "moveId": "painsplit"
+      }
+    ],
+    "evolutions": []
+  },
+  {
     "id": "rookidee",
     "dex": 821,
     "name": "Rookidee",
@@ -5202,6 +29586,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.5,
       "height": 0.6
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
     "learnset": [
       {
         "level": 1,
@@ -5275,6 +29661,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.65,
       "height": 1.1
     },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 37,
     "learnset": [
       {
         "level": 1,
@@ -5349,6 +29737,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 2,
       "height": 4.4
     },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -5433,6 +29823,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 0.9,
       "height": 1
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
     "learnset": [
       {
         "level": 1,
@@ -5510,6 +29902,8 @@ export const SPECIES: SpeciesDef[] = [
       "width": 1,
       "height": 1.3
     },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
     "learnset": [
       {
         "level": 1,
@@ -5565,6 +29959,540 @@ export const SPECIES: SpeciesDef[] = [
       }
     ],
     "evolutions": []
+  },
+  {
+    "id": "dreepy",
+    "dex": 885,
+    "name": "Dreepy",
+    "primaryType": "Dragon",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 28,
+      "atk": 60,
+      "def": 30,
+      "spa": 40,
+      "spd": 30,
+      "spe": 82
+    },
+    "catchRate": 45,
+    "baseExp": 54,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.75,
+      "height": 0.5
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "infestation"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "drakloak",
+        "level": 50
+      }
+    ]
+  },
+  {
+    "id": "drakloak",
+    "dex": 886,
+    "name": "Drakloak",
+    "primaryType": "Dragon",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 68,
+      "atk": 80,
+      "def": 50,
+      "spa": 60,
+      "spd": 50,
+      "spe": 102
+    },
+    "catchRate": 45,
+    "baseExp": 144,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.55
+    },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "infestation"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 6,
+        "moveId": "lockon"
+      },
+      {
+        "level": 12,
+        "moveId": "assurance"
+      },
+      {
+        "level": 18,
+        "moveId": "hex"
+      },
+      {
+        "level": 24,
+        "moveId": "agility"
+      },
+      {
+        "level": 30,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "uturn"
+      },
+      {
+        "level": 42,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 48,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 54,
+        "moveId": "takedown"
+      },
+      {
+        "level": 61,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 72,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dragapult",
+        "level": 60
+      }
+    ]
+  },
+  {
+    "id": "dragapult",
+    "dex": 887,
+    "name": "Dragapult",
+    "primaryType": "Dragon",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 88,
+      "atk": 120,
+      "def": 75,
+      "spa": 100,
+      "spd": 75,
+      "spe": 142
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.2,
+      "height": 3
+    },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "dragondarts"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "infestation"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 6,
+        "moveId": "lockon"
+      },
+      {
+        "level": 12,
+        "moveId": "assurance"
+      },
+      {
+        "level": 18,
+        "moveId": "hex"
+      },
+      {
+        "level": 24,
+        "moveId": "agility"
+      },
+      {
+        "level": 30,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "uturn"
+      },
+      {
+        "level": 42,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 48,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 54,
+        "moveId": "takedown"
+      },
+      {
+        "level": 63,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 70,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 78,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  {
+    "id": "tinkatink",
+    "dex": 957,
+    "name": "Tinkatink",
+    "primaryType": "Fairy",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 50,
+      "atk": 45,
+      "def": 45,
+      "spa": 35,
+      "spd": 64,
+      "spe": 58
+    },
+    "catchRate": 190,
+    "baseExp": 59,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.45,
+      "height": 0.65
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 5,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 11,
+        "moveId": "covet"
+      },
+      {
+        "level": 14,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 17,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 21,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 24,
+        "moveId": "brutalswing"
+      },
+      {
+        "level": 27,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 35,
+        "moveId": "playrough"
+      },
+      {
+        "level": 39,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 43,
+        "moveId": "flatter"
+      },
+      {
+        "level": 47,
+        "moveId": "skittersmack"
+      },
+      {
+        "level": 52,
+        "moveId": "knockoff"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "tinkatuff",
+        "level": 24
+      }
+    ]
+  },
+  {
+    "id": "tinkatuff",
+    "dex": 958,
+    "name": "Tinkatuff",
+    "primaryType": "Fairy",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 65,
+      "atk": 55,
+      "def": 55,
+      "spa": 45,
+      "spd": 82,
+      "spe": 78
+    },
+    "catchRate": 90,
+    "baseExp": 133,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.2
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 38,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 5,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 11,
+        "moveId": "covet"
+      },
+      {
+        "level": 14,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 17,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 21,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 24,
+        "moveId": "brutalswing"
+      },
+      {
+        "level": 27,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 35,
+        "moveId": "playrough"
+      },
+      {
+        "level": 39,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 43,
+        "moveId": "flatter"
+      },
+      {
+        "level": 47,
+        "moveId": "skittersmack"
+      },
+      {
+        "level": 52,
+        "moveId": "knockoff"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "tinkaton",
+        "level": 38
+      }
+    ]
+  },
+  {
+    "id": "tinkaton",
+    "dex": 959,
+    "name": "Tinkaton",
+    "primaryType": "Fairy",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 85,
+      "atk": 75,
+      "def": 77,
+      "spa": 70,
+      "spd": 105,
+      "spe": 94
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.2
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gigatonhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 5,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 11,
+        "moveId": "covet"
+      },
+      {
+        "level": 14,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 17,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 21,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 24,
+        "moveId": "brutalswing"
+      },
+      {
+        "level": 27,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 35,
+        "moveId": "playrough"
+      },
+      {
+        "level": 39,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 43,
+        "moveId": "flatter"
+      },
+      {
+        "level": 47,
+        "moveId": "skittersmack"
+      },
+      {
+        "level": 52,
+        "moveId": "knockoff"
+      }
+    ],
+    "evolutions": []
   }
 ];
 
@@ -5590,6 +30518,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 0.8
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 32,
     "learnset": [
       {
         "level": 1,
@@ -5680,6 +30610,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -5770,6 +30702,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 2.2,
       "height": 2
     },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -5862,6 +30796,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.8,
       "height": 1.3
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
     "learnset": [
       {
         "level": 1,
@@ -5939,6 +30875,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1.6
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -6021,6 +30959,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.5,
       "height": 2.65
     },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -6117,6 +31057,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 1.2
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
     "learnset": [
       {
         "level": 1,
@@ -6206,6 +31148,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.8,
       "height": 1.3
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -6299,6 +31243,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.8,
       "height": 3
     },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -6371,6 +31317,1182 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "caterpie": {
+    "id": "caterpie",
+    "dex": 10,
+    "name": "Caterpie",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 45,
+      "atk": 30,
+      "def": 35,
+      "spa": 20,
+      "spd": 20,
+      "spe": 45
+    },
+    "catchRate": 255,
+    "baseExp": 39,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.6
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 9,
+        "moveId": "bugbite"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "metapod",
+        "level": 7
+      }
+    ]
+  },
+  "metapod": {
+    "id": "metapod",
+    "dex": 11,
+    "name": "Metapod",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 50,
+      "atk": 20,
+      "def": 55,
+      "spa": 25,
+      "spd": 25,
+      "spe": 30
+    },
+    "catchRate": 120,
+    "baseExp": 72,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.8
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "butterfree",
+        "level": 10
+      }
+    ]
+  },
+  "butterfree": {
+    "id": "butterfree",
+    "dex": 12,
+    "name": "Butterfree",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 60,
+      "atk": 45,
+      "def": 50,
+      "spa": 90,
+      "spd": 80,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 198,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.5,
+      "height": 1.3
+    },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 8,
+        "moveId": "confusion"
+      },
+      {
+        "level": 12,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 12,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 16,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 20,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 24,
+        "moveId": "airslash"
+      },
+      {
+        "level": 28,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 32,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 36,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 40,
+        "moveId": "ragepowder"
+      },
+      {
+        "level": 44,
+        "moveId": "quiverdance"
+      }
+    ],
+    "evolutions": []
+  },
+  "weedle": {
+    "id": "weedle",
+    "dex": 13,
+    "name": "Weedle",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 30,
+      "spa": 20,
+      "spd": 20,
+      "spe": 50
+    },
+    "catchRate": 255,
+    "baseExp": 39,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.4
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 9,
+        "moveId": "bugbite"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kakuna",
+        "level": 7
+      }
+    ]
+  },
+  "kakuna": {
+    "id": "kakuna",
+    "dex": 14,
+    "name": "Kakuna",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 45,
+      "atk": 25,
+      "def": 50,
+      "spa": 25,
+      "spd": 25,
+      "spe": 35
+    },
+    "catchRate": 120,
+    "baseExp": 72,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.9
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "beedrill",
+        "level": 10
+      }
+    ]
+  },
+  "beedrill": {
+    "id": "beedrill",
+    "dex": 15,
+    "name": "Beedrill",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 40,
+      "spa": 45,
+      "spd": 80,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseExp": 198,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.6
+    },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "twineedle"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 11,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 14,
+        "moveId": "rage"
+      },
+      {
+        "level": 20,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 23,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 26,
+        "moveId": "assurance"
+      },
+      {
+        "level": 29,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 32,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 35,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 38,
+        "moveId": "agility"
+      },
+      {
+        "level": 41,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 44,
+        "moveId": "fellstinger"
+      }
+    ],
+    "evolutions": []
+  },
+  "pidgey": {
+    "id": "pidgey",
+    "dex": 16,
+    "name": "Pidgey",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 40,
+      "spa": 35,
+      "spd": 35,
+      "spe": 56
+    },
+    "catchRate": 255,
+    "baseExp": 50,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.7
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 9,
+        "moveId": "gust"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 17,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 21,
+        "moveId": "twister"
+      },
+      {
+        "level": 25,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 33,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 37,
+        "moveId": "roost"
+      },
+      {
+        "level": 41,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 45,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 49,
+        "moveId": "airslash"
+      },
+      {
+        "level": 53,
+        "moveId": "hurricane"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "pidgeotto",
+        "level": 18
+      }
+    ]
+  },
+  "pidgeotto": {
+    "id": "pidgeotto",
+    "dex": 17,
+    "name": "Pidgeotto",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 63,
+      "atk": 60,
+      "def": 55,
+      "spa": 50,
+      "spd": 50,
+      "spe": 71
+    },
+    "catchRate": 120,
+    "baseExp": 122,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 35,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 17,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 22,
+        "moveId": "twister"
+      },
+      {
+        "level": 27,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 32,
+        "moveId": "agility"
+      },
+      {
+        "level": 37,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 42,
+        "moveId": "roost"
+      },
+      {
+        "level": 47,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 52,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 57,
+        "moveId": "airslash"
+      },
+      {
+        "level": 62,
+        "moveId": "hurricane"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "pidgeot",
+        "level": 36
+      }
+    ]
+  },
+  "pidgeot": {
+    "id": "pidgeot",
+    "dex": 18,
+    "name": "Pidgeot",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 83,
+      "atk": 80,
+      "def": 75,
+      "spa": 70,
+      "spd": 70,
+      "spe": 101
+    },
+    "catchRate": 45,
+    "baseExp": 240,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.7
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 17,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 22,
+        "moveId": "twister"
+      },
+      {
+        "level": 27,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 32,
+        "moveId": "agility"
+      },
+      {
+        "level": 38,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 44,
+        "moveId": "roost"
+      },
+      {
+        "level": 50,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 56,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 62,
+        "moveId": "airslash"
+      }
+    ],
+    "evolutions": []
+  },
+  "rattata": {
+    "id": "rattata",
+    "dex": 19,
+    "name": "Rattata",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 30,
+      "atk": 56,
+      "def": 35,
+      "spa": 25,
+      "spd": 35,
+      "spe": 72
+    },
+    "catchRate": 255,
+    "baseExp": 51,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.5
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 4,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 7,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 10,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 16,
+        "moveId": "hyperfang"
+      },
+      {
+        "level": 19,
+        "moveId": "assurance"
+      },
+      {
+        "level": 22,
+        "moveId": "crunch"
+      },
+      {
+        "level": 25,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 28,
+        "moveId": "superfang"
+      },
+      {
+        "level": 31,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 34,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "raticate",
+        "level": 20
+      }
+    ]
+  },
+  "raticate": {
+    "id": "raticate",
+    "dex": 20,
+    "name": "Raticate",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 55,
+      "atk": 81,
+      "def": 60,
+      "spa": 50,
+      "spd": 70,
+      "spe": 97
+    },
+    "catchRate": 127,
+    "baseExp": 145,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 10,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 16,
+        "moveId": "hyperfang"
+      },
+      {
+        "level": 19,
+        "moveId": "assurance"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 29,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 34,
+        "moveId": "superfang"
+      },
+      {
+        "level": 39,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 44,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": []
+  },
+  "spearow": {
+    "id": "spearow",
+    "dex": 21,
+    "name": "Spearow",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 60,
+      "def": 30,
+      "spa": 31,
+      "spd": 31,
+      "spe": 70
+    },
+    "catchRate": 255,
+    "baseExp": 52,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 26,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 4,
+        "moveId": "leer"
+      },
+      {
+        "level": 8,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 11,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 18,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 22,
+        "moveId": "takedown"
+      },
+      {
+        "level": 25,
+        "moveId": "agility"
+      },
+      {
+        "level": 29,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 32,
+        "moveId": "roost"
+      },
+      {
+        "level": 36,
+        "moveId": "drillpeck"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "fearow",
+        "level": 20
+      }
+    ]
+  },
+  "fearow": {
+    "id": "fearow",
+    "dex": 22,
+    "name": "Fearow",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 65,
+      "spa": 61,
+      "spd": 61,
+      "spe": 100
+    },
+    "catchRate": 90,
+    "baseExp": 155,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.35,
+      "height": 2
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pluck"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 8,
+        "moveId": "assurance"
+      },
+      {
+        "level": 11,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 18,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 23,
+        "moveId": "takedown"
+      },
+      {
+        "level": 27,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "roost"
+      },
+      {
+        "level": 41,
+        "moveId": "drillpeck"
+      }
+    ],
+    "evolutions": []
+  },
+  "ekans": {
+    "id": "ekans",
+    "dex": 23,
+    "name": "Ekans",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 35,
+      "atk": 60,
+      "def": 44,
+      "spa": 40,
+      "spd": 54,
+      "spe": 55
+    },
+    "catchRate": 255,
+    "baseExp": 58,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.5,
+      "height": 1.3
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 4,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 9,
+        "moveId": "bite"
+      },
+      {
+        "level": 12,
+        "moveId": "glare"
+      },
+      {
+        "level": 17,
+        "moveId": "screech"
+      },
+      {
+        "level": 20,
+        "moveId": "acid"
+      },
+      {
+        "level": 25,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 25,
+        "moveId": "swallow"
+      },
+      {
+        "level": 25,
+        "moveId": "spitup"
+      },
+      {
+        "level": 28,
+        "moveId": "acidspray"
+      },
+      {
+        "level": 33,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 36,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 38,
+        "moveId": "belch"
+      },
+      {
+        "level": 41,
+        "moveId": "haze"
+      },
+      {
+        "level": 44,
+        "moveId": "coil"
+      },
+      {
+        "level": 49,
+        "moveId": "gunkshot"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "arbok",
+        "level": 22
+      }
+    ]
+  },
+  "arbok": {
+    "id": "arbok",
+    "dex": 24,
+    "name": "Arbok",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 95,
+      "def": 69,
+      "spa": 65,
+      "spd": 79,
+      "spe": 80
+    },
+    "catchRate": 90,
+    "baseExp": 157,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1.4,
+      "height": 2.3
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 12,
+        "moveId": "glare"
+      },
+      {
+        "level": 17,
+        "moveId": "screech"
+      },
+      {
+        "level": 20,
+        "moveId": "acid"
+      },
+      {
+        "level": 27,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 27,
+        "moveId": "swallow"
+      },
+      {
+        "level": 27,
+        "moveId": "spitup"
+      },
+      {
+        "level": 32,
+        "moveId": "acidspray"
+      },
+      {
+        "level": 39,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 44,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 48,
+        "moveId": "belch"
+      },
+      {
+        "level": 51,
+        "moveId": "haze"
+      },
+      {
+        "level": 56,
+        "moveId": "coil"
+      },
+      {
+        "level": 63,
+        "moveId": "gunkshot"
+      }
+    ],
+    "evolutions": []
+  },
   "pikachu": {
     "id": "pikachu",
     "dex": 25,
@@ -6391,6 +32513,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 1.3
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 32,
     "learnset": [
       {
         "level": 1,
@@ -6504,6 +32628,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.8,
       "height": 1.5
     },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 49,
     "learnset": [
       {
         "level": 1,
@@ -6596,6 +32722,1026 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "sandshrew": {
+    "id": "sandshrew",
+    "dex": 27,
+    "name": "Sandshrew",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 50,
+      "atk": 75,
+      "def": 85,
+      "spa": 20,
+      "spd": 30,
+      "spe": 40
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 3,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 6,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 9,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 15,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 21,
+        "moveId": "swift"
+      },
+      {
+        "level": 24,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 27,
+        "moveId": "agility"
+      },
+      {
+        "level": 30,
+        "moveId": "slash"
+      },
+      {
+        "level": 33,
+        "moveId": "dig"
+      },
+      {
+        "level": 36,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 39,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 42,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 45,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "sandslash",
+        "level": 22
+      }
+    ]
+  },
+  "sandslash": {
+    "id": "sandslash",
+    "dex": 28,
+    "name": "Sandslash",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 110,
+      "spa": 45,
+      "spd": 55,
+      "spe": 65
+    },
+    "catchRate": 90,
+    "baseExp": 158,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "crushclaw"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 9,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 15,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 21,
+        "moveId": "swift"
+      },
+      {
+        "level": 26,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 31,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 36,
+        "moveId": "slash"
+      },
+      {
+        "level": 41,
+        "moveId": "dig"
+      },
+      {
+        "level": 46,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 51,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 56,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 61,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": []
+  },
+  "nidoranf": {
+    "id": "nidoranf",
+    "dex": 29,
+    "name": "Nidoran-F",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 55,
+      "atk": 47,
+      "def": 52,
+      "spa": 40,
+      "spd": 40,
+      "spe": 41
+    },
+    "catchRate": 235,
+    "baseExp": 55,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.8
+    },
+    "spawnLevelMin": 3,
+    "spawnLevelMax": 28,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 5,
+        "moveId": "scratch"
+      },
+      {
+        "level": 10,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 15,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 20,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 25,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 30,
+        "moveId": "bite"
+      },
+      {
+        "level": 35,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 40,
+        "moveId": "toxic"
+      },
+      {
+        "level": 45,
+        "moveId": "flatter"
+      },
+      {
+        "level": 50,
+        "moveId": "crunch"
+      },
+      {
+        "level": 55,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidorina",
+        "level": 16
+      }
+    ]
+  },
+  "nidorina": {
+    "id": "nidorina",
+    "dex": 30,
+    "name": "Nidorina",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 70,
+      "atk": 62,
+      "def": 67,
+      "spa": 55,
+      "spd": 55,
+      "spe": 56
+    },
+    "catchRate": 120,
+    "baseExp": 128,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 0.8
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 15,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 22,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 29,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 36,
+        "moveId": "bite"
+      },
+      {
+        "level": 43,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 50,
+        "moveId": "toxic"
+      },
+      {
+        "level": 57,
+        "moveId": "flatter"
+      },
+      {
+        "level": 64,
+        "moveId": "crunch"
+      },
+      {
+        "level": 71,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidoqueen",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  "nidoqueen": {
+    "id": "nidoqueen",
+    "dex": 31,
+    "name": "Nidoqueen",
+    "primaryType": "Poison",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 90,
+      "atk": 92,
+      "def": 87,
+      "spa": 75,
+      "spd": 85,
+      "spe": 76
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.6
+    },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "superpower"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "flatter"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      }
+    ],
+    "evolutions": []
+  },
+  "nidoranm": {
+    "id": "nidoranm",
+    "dex": 32,
+    "name": "Nidoran-M",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 46,
+      "atk": 57,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 50
+    },
+    "catchRate": 235,
+    "baseExp": 55,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 5,
+        "moveId": "peck"
+      },
+      {
+        "level": 10,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 15,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 20,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 25,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 30,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 35,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 40,
+        "moveId": "toxic"
+      },
+      {
+        "level": 45,
+        "moveId": "flatter"
+      },
+      {
+        "level": 50,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 55,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidorino",
+        "level": 16
+      }
+    ]
+  },
+  "nidorino": {
+    "id": "nidorino",
+    "dex": 33,
+    "name": "Nidorino",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 61,
+      "atk": 72,
+      "def": 57,
+      "spa": 55,
+      "spd": 55,
+      "spe": 65
+    },
+    "catchRate": 120,
+    "baseExp": 128,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 0.9
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "horndrill"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 15,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 22,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 29,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 36,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 43,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 50,
+        "moveId": "toxic"
+      },
+      {
+        "level": 57,
+        "moveId": "flatter"
+      },
+      {
+        "level": 64,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 71,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "nidoking",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  "nidoking": {
+    "id": "nidoking",
+    "dex": 34,
+    "name": "Nidoking",
+    "primaryType": "Poison",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 81,
+      "atk": 102,
+      "def": 77,
+      "spa": 85,
+      "spd": 75,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.5,
+      "height": 2.25
+    },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "thrash"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "flatter"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "horndrill"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      }
+    ],
+    "evolutions": []
+  },
+  "clefairy": {
+    "id": "clefairy",
+    "dex": 35,
+    "name": "Clefairy",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 70,
+      "atk": 45,
+      "def": 48,
+      "spa": 60,
+      "spd": 65,
+      "spe": 35
+    },
+    "catchRate": 150,
+    "baseExp": 113,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 8,
+        "moveId": "encore"
+      },
+      {
+        "level": 12,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 16,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 20,
+        "moveId": "metronome"
+      },
+      {
+        "level": 24,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 28,
+        "moveId": "gravity"
+      },
+      {
+        "level": 32,
+        "moveId": "meteormash"
+      },
+      {
+        "level": 36,
+        "moveId": "followme"
+      },
+      {
+        "level": 40,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 44,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 48,
+        "moveId": "healingwish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "clefable",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  "clefable": {
+    "id": "clefable",
+    "dex": 36,
+    "name": "Clefable",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 95,
+      "atk": 70,
+      "def": 73,
+      "spa": 95,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 25,
+    "baseExp": 242,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.6
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "metronome"
+      },
+      {
+        "level": 1,
+        "moveId": "gravity"
+      },
+      {
+        "level": 1,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "encore"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 1,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 1,
+        "moveId": "meteormash"
+      },
+      {
+        "level": 1,
+        "moveId": "followme"
+      },
+      {
+        "level": 1,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 1,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 1,
+        "moveId": "healingwish"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      }
+    ],
+    "evolutions": []
+  },
   "vulpix": {
     "id": "vulpix",
     "dex": 37,
@@ -6616,6 +33762,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 1.1
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
     "learnset": [
       {
         "level": 1,
@@ -6705,6 +33853,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1,
       "height": 2
     },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -6781,6 +33931,1846 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "jigglypuff": {
+    "id": "jigglypuff",
+    "dex": 39,
+    "name": "Jigglypuff",
+    "primaryType": "Normal",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 115,
+      "atk": 45,
+      "def": 20,
+      "spa": 45,
+      "spd": 25,
+      "spe": 20
+    },
+    "catchRate": 170,
+    "baseExp": 95,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.9
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "playnice"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 8,
+        "moveId": "covet"
+      },
+      {
+        "level": 12,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 12,
+        "moveId": "swallow"
+      },
+      {
+        "level": 12,
+        "moveId": "spitup"
+      },
+      {
+        "level": 16,
+        "moveId": "round"
+      },
+      {
+        "level": 20,
+        "moveId": "rest"
+      },
+      {
+        "level": 24,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 28,
+        "moveId": "mimic"
+      },
+      {
+        "level": 32,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 36,
+        "moveId": "hypervoice"
+      },
+      {
+        "level": 44,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "wigglytuff",
+        "item": "livingrealms:moon_stone"
+      }
+    ]
+  },
+  "wigglytuff": {
+    "id": "wigglytuff",
+    "dex": 40,
+    "name": "Wigglytuff",
+    "primaryType": "Normal",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 140,
+      "atk": 70,
+      "def": 45,
+      "spa": 85,
+      "spd": 50,
+      "spe": 45
+    },
+    "catchRate": 50,
+    "baseExp": 218,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 1.4
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "rest"
+      },
+      {
+        "level": 1,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 1,
+        "moveId": "hypervoice"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "spitup"
+      },
+      {
+        "level": 1,
+        "moveId": "round"
+      },
+      {
+        "level": 1,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "mimic"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "playnice"
+      },
+      {
+        "level": 5,
+        "moveId": "playrough"
+      }
+    ],
+    "evolutions": []
+  },
+  "zubat": {
+    "id": "zubat",
+    "dex": 41,
+    "name": "Zubat",
+    "primaryType": "Poison",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 30,
+      "spd": 40,
+      "spe": 55
+    },
+    "catchRate": 255,
+    "baseExp": 49,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 5,
+        "moveId": "astonish"
+      },
+      {
+        "level": 10,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 20,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 25,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 30,
+        "moveId": "bite"
+      },
+      {
+        "level": 35,
+        "moveId": "haze"
+      },
+      {
+        "level": 40,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 45,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 50,
+        "moveId": "airslash"
+      },
+      {
+        "level": 55,
+        "moveId": "leechlife"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "golbat",
+        "level": 22
+      }
+    ]
+  },
+  "golbat": {
+    "id": "golbat",
+    "dex": 42,
+    "name": "Golbat",
+    "primaryType": "Poison",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 70,
+      "spa": 65,
+      "spd": 75,
+      "spe": 90
+    },
+    "catchRate": 90,
+    "baseExp": 159,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.2
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "screech"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 20,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 27,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 34,
+        "moveId": "bite"
+      },
+      {
+        "level": 41,
+        "moveId": "haze"
+      },
+      {
+        "level": 48,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 55,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 62,
+        "moveId": "airslash"
+      },
+      {
+        "level": 69,
+        "moveId": "leechlife"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "crobat",
+        "friendship": 160
+      }
+    ]
+  },
+  "oddish": {
+    "id": "oddish",
+    "dex": 43,
+    "name": "Oddish",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 45,
+      "atk": 50,
+      "def": 55,
+      "spa": 75,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 255,
+    "baseExp": 64,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.7
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 4,
+        "moveId": "acid"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 12,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 14,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 16,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 18,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 20,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 24,
+        "moveId": "toxic"
+      },
+      {
+        "level": 28,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 32,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 36,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 40,
+        "moveId": "petaldance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "gloom",
+        "level": 21
+      }
+    ]
+  },
+  "gloom": {
+    "id": "gloom",
+    "dex": 44,
+    "name": "Gloom",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 65,
+      "def": 70,
+      "spa": 85,
+      "spd": 75,
+      "spe": 40
+    },
+    "catchRate": 120,
+    "baseExp": 138,
+    "baseScale": 0.95,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 21,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 14,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 16,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 18,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 20,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 26,
+        "moveId": "toxic"
+      },
+      {
+        "level": 32,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 38,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 44,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 50,
+        "moveId": "petaldance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "vileplume",
+        "item": "livingrealms:leaf_stone"
+      },
+      {
+        "targetId": "bellossom",
+        "item": "livingrealms:sun_stone"
+      }
+    ]
+  },
+  "vileplume": {
+    "id": "vileplume",
+    "dex": 45,
+    "name": "Vileplume",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 85,
+      "spa": 110,
+      "spd": 90,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 245,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.8,
+      "height": 1.4
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 1,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      }
+    ],
+    "evolutions": []
+  },
+  "paras": {
+    "id": "paras",
+    "dex": 46,
+    "name": "Paras",
+    "primaryType": "Bug",
+    "secondaryType": "Grass",
+    "baseStats": {
+      "hp": 35,
+      "atk": 70,
+      "def": 55,
+      "spa": 45,
+      "spd": 55,
+      "spe": 25
+    },
+    "catchRate": 190,
+    "baseExp": 57,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 0.5
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 6,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 6,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 11,
+        "moveId": "absorb"
+      },
+      {
+        "level": 17,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 22,
+        "moveId": "spore"
+      },
+      {
+        "level": 27,
+        "moveId": "slash"
+      },
+      {
+        "level": 33,
+        "moveId": "growth"
+      },
+      {
+        "level": 38,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 43,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 49,
+        "moveId": "ragepowder"
+      },
+      {
+        "level": 54,
+        "moveId": "xscissor"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "parasect",
+        "level": 24
+      }
+    ]
+  },
+  "parasect": {
+    "id": "parasect",
+    "dex": 47,
+    "name": "Parasect",
+    "primaryType": "Bug",
+    "secondaryType": "Grass",
+    "baseStats": {
+      "hp": 60,
+      "atk": 95,
+      "def": 80,
+      "spa": 60,
+      "spd": 80,
+      "spe": 30
+    },
+    "catchRate": 75,
+    "baseExp": 142,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.3
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 17,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 22,
+        "moveId": "spore"
+      },
+      {
+        "level": 29,
+        "moveId": "slash"
+      },
+      {
+        "level": 37,
+        "moveId": "growth"
+      },
+      {
+        "level": 44,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 51,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 59,
+        "moveId": "ragepowder"
+      },
+      {
+        "level": 66,
+        "moveId": "xscissor"
+      }
+    ],
+    "evolutions": []
+  },
+  "venonat": {
+    "id": "venonat",
+    "dex": 48,
+    "name": "Venonat",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 55,
+      "def": 50,
+      "spa": 40,
+      "spd": 55,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 61,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.9
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 11,
+        "moveId": "confusion"
+      },
+      {
+        "level": 13,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 23,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 25,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 29,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 35,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 37,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 41,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 47,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "venomoth",
+        "level": 31
+      }
+    ]
+  },
+  "venomoth": {
+    "id": "venomoth",
+    "dex": 49,
+    "name": "Venomoth",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 70,
+      "atk": 65,
+      "def": 60,
+      "spa": 90,
+      "spd": 75,
+      "spe": 90
+    },
+    "catchRate": 75,
+    "baseExp": 158,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.55
+    },
+    "spawnLevelMin": 31,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "silverwind"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "quiverdance"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 11,
+        "moveId": "confusion"
+      },
+      {
+        "level": 13,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 23,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 25,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 29,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 37,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 41,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 47,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 55,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": []
+  },
+  "diglett": {
+    "id": "diglett",
+    "dex": 50,
+    "name": "Diglett",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 10,
+      "atk": 55,
+      "def": 25,
+      "spa": 35,
+      "spd": 45,
+      "spe": 95
+    },
+    "catchRate": 255,
+    "baseExp": 53,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.7
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 4,
+        "moveId": "growl"
+      },
+      {
+        "level": 8,
+        "moveId": "astonish"
+      },
+      {
+        "level": 12,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 16,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 20,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 28,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 32,
+        "moveId": "dig"
+      },
+      {
+        "level": 36,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 44,
+        "moveId": "fissure"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dugtrio",
+        "level": 26
+      }
+    ]
+  },
+  "dugtrio": {
+    "id": "dugtrio",
+    "dex": 51,
+    "name": "Dugtrio",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 35,
+      "atk": 100,
+      "def": 50,
+      "spa": 50,
+      "spd": 70,
+      "spe": 120
+    },
+    "catchRate": 50,
+    "baseExp": 149,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.05,
+      "height": 1.1
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "rototiller"
+      },
+      {
+        "level": 12,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 16,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 20,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 36,
+        "moveId": "dig"
+      },
+      {
+        "level": 42,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 48,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 54,
+        "moveId": "fissure"
+      }
+    ],
+    "evolutions": []
+  },
+  "meowth": {
+    "id": "meowth",
+    "dex": 52,
+    "name": "Meowth",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 40,
+      "spd": 40,
+      "spe": 90
+    },
+    "catchRate": 255,
+    "baseExp": 58,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.1
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 4,
+        "moveId": "feint"
+      },
+      {
+        "level": 8,
+        "moveId": "scratch"
+      },
+      {
+        "level": 12,
+        "moveId": "payday"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "assurance"
+      },
+      {
+        "level": 29,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 32,
+        "moveId": "screech"
+      },
+      {
+        "level": 36,
+        "moveId": "slash"
+      },
+      {
+        "level": 40,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 44,
+        "moveId": "playrough"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "persian",
+        "level": 28
+      }
+    ]
+  },
+  "persian": {
+    "id": "persian",
+    "dex": 53,
+    "name": "Persian",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 65,
+      "atk": 70,
+      "def": 60,
+      "spa": 65,
+      "spd": 65,
+      "spe": 115
+    },
+    "catchRate": 90,
+    "baseExp": 154,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "switcheroo"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 12,
+        "moveId": "payday"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "assurance"
+      },
+      {
+        "level": 31,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 36,
+        "moveId": "screech"
+      },
+      {
+        "level": 42,
+        "moveId": "slash"
+      },
+      {
+        "level": 48,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 54,
+        "moveId": "playrough"
+      }
+    ],
+    "evolutions": []
+  },
+  "psyduck": {
+    "id": "psyduck",
+    "dex": 54,
+    "name": "Psyduck",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 50,
+      "atk": 52,
+      "def": 48,
+      "spa": 65,
+      "spd": 50,
+      "spe": 55
+    },
+    "catchRate": 190,
+    "baseExp": 64,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 3,
+        "moveId": "watergun"
+      },
+      {
+        "level": 6,
+        "moveId": "confusion"
+      },
+      {
+        "level": 9,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 12,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 21,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 27,
+        "moveId": "soak"
+      },
+      {
+        "level": 30,
+        "moveId": "psychup"
+      },
+      {
+        "level": 34,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 39,
+        "moveId": "wonderroom"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "golduck",
+        "level": 33
+      }
+    ]
+  },
+  "golduck": {
+    "id": "golduck",
+    "dex": 55,
+    "name": "Golduck",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 80,
+      "atk": 82,
+      "def": 78,
+      "spa": 95,
+      "spd": 80,
+      "spe": 85
+    },
+    "catchRate": 75,
+    "baseExp": 175,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.5
+    },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 9,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 12,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 21,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 27,
+        "moveId": "soak"
+      },
+      {
+        "level": 30,
+        "moveId": "psychup"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 45,
+        "moveId": "wonderroom"
+      }
+    ],
+    "evolutions": []
+  },
+  "mankey": {
+    "id": "mankey",
+    "dex": 56,
+    "name": "Mankey",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 40,
+      "atk": 80,
+      "def": 35,
+      "spa": 35,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 190,
+    "baseExp": 61,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 5,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 8,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 12,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 17,
+        "moveId": "swagger"
+      },
+      {
+        "level": 22,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 26,
+        "moveId": "assurance"
+      },
+      {
+        "level": 29,
+        "moveId": "punishment"
+      },
+      {
+        "level": 33,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 36,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 44,
+        "moveId": "outrage"
+      },
+      {
+        "level": 48,
+        "moveId": "finalgambit"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "primeape",
+        "level": 28
+      }
+    ]
+  },
+  "primeape": {
+    "id": "primeape",
+    "dex": 57,
+    "name": "Primeape",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 65,
+      "atk": 105,
+      "def": 60,
+      "spa": 60,
+      "spd": 70,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseExp": 159,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "fling"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 5,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 8,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 15,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 17,
+        "moveId": "swagger"
+      },
+      {
+        "level": 22,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 26,
+        "moveId": "assurance"
+      },
+      {
+        "level": 30,
+        "moveId": "thrash"
+      },
+      {
+        "level": 35,
+        "moveId": "ragefist"
+      },
+      {
+        "level": 39,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 44,
+        "moveId": "screech"
+      },
+      {
+        "level": 48,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 53,
+        "moveId": "outrage"
+      },
+      {
+        "level": 57,
+        "moveId": "finalgambit"
+      }
+    ],
+    "evolutions": []
+  },
   "growlithe": {
     "id": "growlithe",
     "dex": 58,
@@ -6801,6 +35791,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.1,
       "height": 1.15
     },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 35,
     "learnset": [
       {
         "level": 1,
@@ -6898,6 +35890,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.2,
       "height": 1.7
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -6982,6 +35976,3059 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "poliwag": {
+    "id": "poliwag",
+    "dex": 60,
+    "name": "Poliwag",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 40,
+      "atk": 50,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 90
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 6,
+        "moveId": "pound"
+      },
+      {
+        "level": 12,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 18,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "raindance"
+      },
+      {
+        "level": 30,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 36,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 42,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 48,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 54,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "poliwhirl",
+        "level": 25
+      }
+    ]
+  },
+  "poliwhirl": {
+    "id": "poliwhirl",
+    "dex": 61,
+    "name": "Poliwhirl",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 65,
+      "atk": 65,
+      "def": 65,
+      "spa": 50,
+      "spd": 50,
+      "spe": 90
+    },
+    "catchRate": 120,
+    "baseExp": 135,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 1.1
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 18,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "raindance"
+      },
+      {
+        "level": 32,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 40,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 56,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "poliwrath",
+        "item": "livingrealms:water_stone"
+      },
+      {
+        "targetId": "politoed",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "poliwrath": {
+    "id": "poliwrath",
+    "dex": 62,
+    "name": "Poliwrath",
+    "primaryType": "Water",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 90,
+      "atk": 95,
+      "def": 95,
+      "spa": 70,
+      "spd": 90,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 255,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "submission"
+      },
+      {
+        "level": 1,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "mindreader"
+      },
+      {
+        "level": 1,
+        "moveId": "raindance"
+      },
+      {
+        "level": 1,
+        "moveId": "circlethrow"
+      },
+      {
+        "level": 1,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      }
+    ],
+    "evolutions": []
+  },
+  "abra": {
+    "id": "abra",
+    "dex": 63,
+    "name": "Abra",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 25,
+      "atk": 20,
+      "def": 15,
+      "spa": 105,
+      "spd": 55,
+      "spe": 90
+    },
+    "catchRate": 200,
+    "baseExp": 62,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "teleport"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kadabra",
+        "level": 16
+      }
+    ]
+  },
+  "kadabra": {
+    "id": "kadabra",
+    "dex": 64,
+    "name": "Kadabra",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 30,
+      "spa": 120,
+      "spd": 70,
+      "spe": 105
+    },
+    "catchRate": 100,
+    "baseExp": 140,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1,
+      "height": 1.4
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "teleport"
+      },
+      {
+        "level": 1,
+        "moveId": "kinesis"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 5,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 10,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "allyswitch"
+      },
+      {
+        "level": 20,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 25,
+        "moveId": "recover"
+      },
+      {
+        "level": 30,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 35,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 45,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 50,
+        "moveId": "calmmind"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "alakazam",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "alakazam": {
+    "id": "alakazam",
+    "dex": 65,
+    "name": "Alakazam",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 45,
+      "spa": 135,
+      "spd": 95,
+      "spe": 120
+    },
+    "catchRate": 50,
+    "baseExp": 250,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.7
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "teleport"
+      },
+      {
+        "level": 1,
+        "moveId": "kinesis"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 5,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 10,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "allyswitch"
+      },
+      {
+        "level": 20,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 25,
+        "moveId": "recover"
+      },
+      {
+        "level": 30,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 35,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 45,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 50,
+        "moveId": "calmmind"
+      }
+    ],
+    "evolutions": []
+  },
+  "machop": {
+    "id": "machop",
+    "dex": 66,
+    "name": "Machop",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 70,
+      "atk": 80,
+      "def": 50,
+      "spa": 35,
+      "spd": 35,
+      "spe": 35
+    },
+    "catchRate": 180,
+    "baseExp": 61,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.4
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 8,
+        "moveId": "revenge"
+      },
+      {
+        "level": 12,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 16,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 29,
+        "moveId": "strength"
+      },
+      {
+        "level": 32,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 36,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 40,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 44,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 48,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 52,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "machoke",
+        "level": 28
+      }
+    ]
+  },
+  "machoke": {
+    "id": "machoke",
+    "dex": 67,
+    "name": "Machoke",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 80,
+      "atk": 100,
+      "def": 70,
+      "spa": 50,
+      "spd": 60,
+      "spe": 45
+    },
+    "catchRate": 90,
+    "baseExp": 142,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.7
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "submission"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 12,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 16,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 31,
+        "moveId": "strength"
+      },
+      {
+        "level": 36,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 42,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 48,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 54,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 60,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "machamp",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "machamp": {
+    "id": "machamp",
+    "dex": 68,
+    "name": "Machamp",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 90,
+      "atk": 130,
+      "def": 80,
+      "spa": 65,
+      "spd": 85,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 1,
+      "height": 1.8
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "karatechop"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "submission"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 12,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 16,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 31,
+        "moveId": "strength"
+      },
+      {
+        "level": 36,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 42,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 48,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 54,
+        "moveId": "dynamicpunch"
+      },
+      {
+        "level": 60,
+        "moveId": "crosschop"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "bellsprout": {
+    "id": "bellsprout",
+    "dex": 69,
+    "name": "Bellsprout",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 50,
+      "atk": 75,
+      "def": 35,
+      "spa": 70,
+      "spd": 30,
+      "spe": 40
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 7,
+        "moveId": "growth"
+      },
+      {
+        "level": 11,
+        "moveId": "wrap"
+      },
+      {
+        "level": 13,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 23,
+        "moveId": "acid"
+      },
+      {
+        "level": 27,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 29,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 35,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 39,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 41,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 47,
+        "moveId": "slam"
+      },
+      {
+        "level": 52,
+        "moveId": "powerwhip"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "weepinbell",
+        "level": 21
+      }
+    ]
+  },
+  "weepinbell": {
+    "id": "weepinbell",
+    "dex": 70,
+    "name": "Weepinbell",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 50,
+      "spa": 85,
+      "spd": 45,
+      "spe": 55
+    },
+    "catchRate": 120,
+    "baseExp": 137,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.8
+    },
+    "spawnLevelMin": 21,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 13,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 17,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 24,
+        "moveId": "acid"
+      },
+      {
+        "level": 29,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 32,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 39,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 44,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 47,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 54,
+        "moveId": "slam"
+      },
+      {
+        "level": 58,
+        "moveId": "wringout"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "victreebel",
+        "item": "livingrealms:leaf_stone"
+      }
+    ]
+  },
+  "victreebel": {
+    "id": "victreebel",
+    "dex": 71,
+    "name": "Victreebel",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 80,
+      "atk": 105,
+      "def": 65,
+      "spa": 100,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 245,
+    "baseScale": 0.95,
+    "hitbox": {
+      "width": 1.15,
+      "height": 2
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "spitup"
+      },
+      {
+        "level": 1,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 1,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 1,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 1,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 1,
+        "moveId": "leaftornado"
+      },
+      {
+        "level": 1,
+        "moveId": "powerwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "slam"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 44,
+        "moveId": "leafblade"
+      }
+    ],
+    "evolutions": []
+  },
+  "tentacool": {
+    "id": "tentacool",
+    "dex": 72,
+    "name": "Tentacool",
+    "primaryType": "Water",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 40,
+      "def": 35,
+      "spa": 50,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 190,
+    "baseExp": 67,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 2.1
+    },
+    "spawnLevelMin": 9,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "acid"
+      },
+      {
+        "level": 8,
+        "moveId": "wrap"
+      },
+      {
+        "level": 12,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 16,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 20,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 28,
+        "moveId": "barrier"
+      },
+      {
+        "level": 32,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 36,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 40,
+        "moveId": "surf"
+      },
+      {
+        "level": 44,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "tentacruel",
+        "level": 30
+      }
+    ]
+  },
+  "tentacruel": {
+    "id": "tentacruel",
+    "dex": 73,
+    "name": "Tentacruel",
+    "primaryType": "Water",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 80,
+      "atk": 70,
+      "def": 65,
+      "spa": 80,
+      "spd": 120,
+      "spe": 100
+    },
+    "catchRate": 60,
+    "baseExp": 180,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.2,
+      "height": 2.45
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "reflecttype"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 16,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 20,
+        "moveId": "screech"
+      },
+      {
+        "level": 24,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 28,
+        "moveId": "hex"
+      },
+      {
+        "level": 34,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 40,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 46,
+        "moveId": "surf"
+      },
+      {
+        "level": 52,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 58,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  "geodude": {
+    "id": "geodude",
+    "dex": 74,
+    "name": "Geodude",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 40,
+      "atk": 80,
+      "def": 100,
+      "spa": 30,
+      "spd": 30,
+      "spe": 20
+    },
+    "catchRate": 255,
+    "baseExp": 60,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 6,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 16,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 18,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 24,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 28,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 34,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 36,
+        "moveId": "explosion"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 42,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "graveler",
+        "level": 25
+      }
+    ]
+  },
+  "graveler": {
+    "id": "graveler",
+    "dex": 75,
+    "name": "Graveler",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 55,
+      "atk": 95,
+      "def": 115,
+      "spa": 45,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 120,
+    "baseExp": 137,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 16,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 18,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 24,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 30,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 34,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 44,
+        "moveId": "explosion"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "golem",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "golem": {
+    "id": "golem",
+    "dex": 76,
+    "name": "Golem",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 130,
+      "spa": 55,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseExp": 248,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.7
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 1,
+        "moveId": "steamroller"
+      },
+      {
+        "level": 1,
+        "moveId": "heavyslam"
+      },
+      {
+        "level": 16,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 18,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 22,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 24,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 30,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 34,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 44,
+        "moveId": "explosion"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "ponyta": {
+    "id": "ponyta",
+    "dex": 77,
+    "name": "Ponyta",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 50,
+      "atk": 85,
+      "def": 55,
+      "spa": 65,
+      "spd": 65,
+      "spe": 90
+    },
+    "catchRate": 190,
+    "baseExp": 82,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.4
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 10,
+        "moveId": "ember"
+      },
+      {
+        "level": 15,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 30,
+        "moveId": "stomp"
+      },
+      {
+        "level": 35,
+        "moveId": "firespin"
+      },
+      {
+        "level": 41,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "inferno"
+      },
+      {
+        "level": 50,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 55,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "rapidash",
+        "level": 40
+      }
+    ]
+  },
+  "rapidash": {
+    "id": "rapidash",
+    "dex": 78,
+    "name": "Rapidash",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 65,
+      "atk": 100,
+      "def": 70,
+      "spa": 80,
+      "spd": 80,
+      "spe": 105
+    },
+    "catchRate": 60,
+    "baseExp": 175,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "smartstrike"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 15,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 30,
+        "moveId": "stomp"
+      },
+      {
+        "level": 35,
+        "moveId": "firespin"
+      },
+      {
+        "level": 43,
+        "moveId": "takedown"
+      },
+      {
+        "level": 49,
+        "moveId": "inferno"
+      },
+      {
+        "level": 56,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 63,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": []
+  },
+  "slowpoke": {
+    "id": "slowpoke",
+    "dex": 79,
+    "name": "Slowpoke",
+    "primaryType": "Water",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 90,
+      "atk": 65,
+      "def": 65,
+      "spa": 40,
+      "spd": 40,
+      "spe": 15
+    },
+    "catchRate": 190,
+    "baseExp": 63,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.2,
+      "height": 0.7
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "curse"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 3,
+        "moveId": "growl"
+      },
+      {
+        "level": 6,
+        "moveId": "watergun"
+      },
+      {
+        "level": 9,
+        "moveId": "yawn"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 24,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "slackoff"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 39,
+        "moveId": "psychup"
+      },
+      {
+        "level": 42,
+        "moveId": "raindance"
+      },
+      {
+        "level": 45,
+        "moveId": "healpulse"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "slowbro",
+        "level": 37
+      },
+      {
+        "targetId": "slowking",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "slowbro": {
+    "id": "slowbro",
+    "dex": 80,
+    "name": "Slowbro",
+    "primaryType": "Water",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 95,
+      "atk": 75,
+      "def": 110,
+      "spa": 100,
+      "spd": 80,
+      "spe": 30
+    },
+    "catchRate": 75,
+    "baseExp": 172,
+    "baseScale": 1.3,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.3
+    },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "curse"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 9,
+        "moveId": "yawn"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 24,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "slackoff"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 41,
+        "moveId": "psychup"
+      },
+      {
+        "level": 46,
+        "moveId": "raindance"
+      },
+      {
+        "level": 51,
+        "moveId": "healpulse"
+      }
+    ],
+    "evolutions": []
+  },
+  "magnemite": {
+    "id": "magnemite",
+    "dex": 81,
+    "name": "Magnemite",
+    "primaryType": "Electric",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 25,
+      "atk": 35,
+      "def": 70,
+      "spa": 95,
+      "spd": 55,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 65,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.6
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetbomb"
+      },
+      {
+        "level": 4,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 8,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 12,
+        "moveId": "electroball"
+      },
+      {
+        "level": 16,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 32,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 36,
+        "moveId": "discharge"
+      },
+      {
+        "level": 40,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 44,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 48,
+        "moveId": "lockon"
+      },
+      {
+        "level": 52,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magneton",
+        "level": 30
+      }
+    ]
+  },
+  "magneton": {
+    "id": "magneton",
+    "dex": 82,
+    "name": "Magneton",
+    "primaryType": "Electric",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 50,
+      "atk": 60,
+      "def": 95,
+      "spa": 120,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 60,
+    "baseExp": 163,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.1,
+      "height": 1.4
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorshot"
+      },
+      {
+        "level": 1,
+        "moveId": "electricterrain"
+      },
+      {
+        "level": 12,
+        "moveId": "electroball"
+      },
+      {
+        "level": 16,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 34,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 46,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "lockon"
+      },
+      {
+        "level": 64,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magnezone",
+        "item": "livingrealms:thunder_stone"
+      }
+    ]
+  },
+  "farfetchd": {
+    "id": "farfetchd",
+    "dex": 83,
+    "name": "Farfetch’d",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 52,
+      "atk": 90,
+      "def": 55,
+      "spa": 58,
+      "spd": 62,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 132,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 13,
+    "spawnLevelMax": 38,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 5,
+        "moveId": "leer"
+      },
+      {
+        "level": 10,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 15,
+        "moveId": "cut"
+      },
+      {
+        "level": 20,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 25,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 30,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 35,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 40,
+        "moveId": "slash"
+      },
+      {
+        "level": 45,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 50,
+        "moveId": "airslash"
+      },
+      {
+        "level": 55,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 60,
+        "moveId": "agility"
+      },
+      {
+        "level": 65,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  "doduo": {
+    "id": "doduo",
+    "dex": 84,
+    "name": "Doduo",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 35,
+      "atk": 85,
+      "def": 45,
+      "spa": 35,
+      "spd": 35,
+      "spe": 75
+    },
+    "catchRate": 190,
+    "baseExp": 62,
+    "baseScale": 1.3,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.4
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 5,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 9,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 14,
+        "moveId": "pluck"
+      },
+      {
+        "level": 19,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 23,
+        "moveId": "agility"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "acupressure"
+      },
+      {
+        "level": 33,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 36,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 39,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 43,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dodrio",
+        "level": 31
+      }
+    ]
+  },
+  "dodrio": {
+    "id": "dodrio",
+    "dex": 85,
+    "name": "Dodrio",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 60,
+      "atk": 110,
+      "def": 70,
+      "spa": 60,
+      "spd": 60,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseExp": 165,
+    "baseScale": 1.6,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.6
+    },
+    "spawnLevelMin": 31,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "jumpkick"
+      },
+      {
+        "level": 12,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "pluck"
+      },
+      {
+        "level": 19,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 23,
+        "moveId": "agility"
+      },
+      {
+        "level": 26,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "acupressure"
+      },
+      {
+        "level": 34,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 38,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 43,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 50,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": []
+  },
+  "seel": {
+    "id": "seel",
+    "dex": 86,
+    "name": "Seel",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 65,
+      "atk": 45,
+      "def": 55,
+      "spa": 45,
+      "spd": 70,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 65,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 3,
+        "moveId": "growl"
+      },
+      {
+        "level": 7,
+        "moveId": "charm"
+      },
+      {
+        "level": 11,
+        "moveId": "icywind"
+      },
+      {
+        "level": 13,
+        "moveId": "encore"
+      },
+      {
+        "level": 17,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 21,
+        "moveId": "rest"
+      },
+      {
+        "level": 23,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 27,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 31,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 33,
+        "moveId": "brine"
+      },
+      {
+        "level": 37,
+        "moveId": "takedown"
+      },
+      {
+        "level": 41,
+        "moveId": "dive"
+      },
+      {
+        "level": 43,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 47,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 51,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 53,
+        "moveId": "snowscape"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dewgong",
+        "level": 34
+      }
+    ]
+  },
+  "dewgong": {
+    "id": "dewgong",
+    "dex": 87,
+    "name": "Dewgong",
+    "primaryType": "Water",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 90,
+      "atk": 70,
+      "def": 80,
+      "spa": 70,
+      "spd": 95,
+      "spe": 70
+    },
+    "catchRate": 75,
+    "baseExp": 166,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.7,
+      "height": 2
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "signalbeam"
+      },
+      {
+        "level": 1,
+        "moveId": "icywind"
+      },
+      {
+        "level": 1,
+        "moveId": "sheercold"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 13,
+        "moveId": "encore"
+      },
+      {
+        "level": 17,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 21,
+        "moveId": "rest"
+      },
+      {
+        "level": 23,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 27,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 31,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 33,
+        "moveId": "brine"
+      },
+      {
+        "level": 39,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "dive"
+      },
+      {
+        "level": 49,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 55,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 61,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 65,
+        "moveId": "snowscape"
+      }
+    ],
+    "evolutions": []
+  },
+  "grimer": {
+    "id": "grimer",
+    "dex": 88,
+    "name": "Grimer",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 80,
+      "atk": 80,
+      "def": 50,
+      "spa": 40,
+      "spd": 50,
+      "spe": 25
+    },
+    "catchRate": 190,
+    "baseExp": 65,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.25,
+      "height": 1.25
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 4,
+        "moveId": "harden"
+      },
+      {
+        "level": 7,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 12,
+        "moveId": "disable"
+      },
+      {
+        "level": 15,
+        "moveId": "sludge"
+      },
+      {
+        "level": 18,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 21,
+        "moveId": "minimize"
+      },
+      {
+        "level": 26,
+        "moveId": "toxic"
+      },
+      {
+        "level": 29,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 37,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "gunkshot"
+      },
+      {
+        "level": 43,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 46,
+        "moveId": "belch"
+      },
+      {
+        "level": 48,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "muk",
+        "level": 38
+      }
+    ]
+  },
+  "muk": {
+    "id": "muk",
+    "dex": 89,
+    "name": "Muk",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 105,
+      "atk": 105,
+      "def": 75,
+      "spa": 65,
+      "spd": 100,
+      "spe": 50
+    },
+    "catchRate": 75,
+    "baseExp": 175,
+    "baseScale": 1.35,
+    "hitbox": {
+      "width": 1.75,
+      "height": 1.25
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "venomdrench"
+      },
+      {
+        "level": 12,
+        "moveId": "disable"
+      },
+      {
+        "level": 15,
+        "moveId": "sludge"
+      },
+      {
+        "level": 18,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 21,
+        "moveId": "minimize"
+      },
+      {
+        "level": 26,
+        "moveId": "toxic"
+      },
+      {
+        "level": 29,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgewave"
+      },
+      {
+        "level": 37,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "gunkshot"
+      },
+      {
+        "level": 46,
+        "moveId": "acidarmor"
+      },
+      {
+        "level": 52,
+        "moveId": "belch"
+      },
+      {
+        "level": 57,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": []
+  },
+  "shellder": {
+    "id": "shellder",
+    "dex": 90,
+    "name": "Shellder",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 65,
+      "def": 100,
+      "spa": 45,
+      "spd": 25,
+      "spe": 40
+    },
+    "catchRate": 190,
+    "baseExp": 61,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.5
+    },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 8,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 12,
+        "moveId": "leer"
+      },
+      {
+        "level": 16,
+        "moveId": "whirlpool"
+      },
+      {
+        "level": 20,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 24,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 28,
+        "moveId": "protect"
+      },
+      {
+        "level": 32,
+        "moveId": "razorshell"
+      },
+      {
+        "level": 36,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 40,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 44,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "cloyster",
+        "item": "livingrealms:water_stone"
+      }
+    ]
+  },
+  "cloyster": {
+    "id": "cloyster",
+    "dex": 91,
+    "name": "Cloyster",
+    "primaryType": "Water",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 50,
+      "atk": 95,
+      "def": 180,
+      "spa": 85,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 60,
+    "baseExp": 184,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 2,
+      "height": 2
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 1,
+        "moveId": "protect"
+      },
+      {
+        "level": 1,
+        "moveId": "spikes"
+      },
+      {
+        "level": 1,
+        "moveId": "spikecannon"
+      },
+      {
+        "level": 1,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 1,
+        "moveId": "whirlpool"
+      },
+      {
+        "level": 1,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 1,
+        "moveId": "iciclecrash"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 1,
+        "moveId": "iciclespear"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 5,
+        "moveId": "razorshell"
+      }
+    ],
+    "evolutions": []
+  },
   "gastly": {
     "id": "gastly",
     "dex": 92,
@@ -7003,6 +39050,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.75,
       "height": 1.1
     },
+    "spawnLevelMin": 6,
+    "spawnLevelMax": 31,
     "learnset": [
       {
         "level": 1,
@@ -7089,6 +39138,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.1,
       "height": 1.2
     },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
@@ -7183,6 +39234,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.3,
       "height": 1.6
     },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -7259,6 +39312,2799 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "onix": {
+    "id": "onix",
+    "dex": 95,
+    "name": "Onix",
+    "primaryType": "Rock",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 35,
+      "atk": 45,
+      "def": 160,
+      "spa": 30,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 77,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 4
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 4,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 8,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 12,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 16,
+        "moveId": "curse"
+      },
+      {
+        "level": 20,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 32,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 36,
+        "moveId": "slam"
+      },
+      {
+        "level": 40,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 44,
+        "moveId": "dig"
+      },
+      {
+        "level": 48,
+        "moveId": "irontail"
+      },
+      {
+        "level": 52,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 56,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "steelix",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "drowzee": {
+    "id": "drowzee",
+    "dex": 96,
+    "name": "Drowzee",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 60,
+      "atk": 48,
+      "def": 45,
+      "spa": 43,
+      "spd": 90,
+      "spe": 42
+    },
+    "catchRate": 190,
+    "baseExp": 66,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.35
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 5,
+        "moveId": "disable"
+      },
+      {
+        "level": 9,
+        "moveId": "confusion"
+      },
+      {
+        "level": 13,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 17,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 21,
+        "moveId": "meditate"
+      },
+      {
+        "level": 25,
+        "moveId": "psychup"
+      },
+      {
+        "level": 29,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 33,
+        "moveId": "swagger"
+      },
+      {
+        "level": 37,
+        "moveId": "synchronoise"
+      },
+      {
+        "level": 41,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 45,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 49,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "hypno",
+        "level": 26
+      }
+    ]
+  },
+  "hypno": {
+    "id": "hypno",
+    "dex": 97,
+    "name": "Hypno",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 85,
+      "atk": 73,
+      "def": 70,
+      "spa": 73,
+      "spd": 115,
+      "spe": 67
+    },
+    "catchRate": 75,
+    "baseExp": 169,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.6
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightmare"
+      },
+      {
+        "level": 1,
+        "moveId": "switcheroo"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "meditate"
+      },
+      {
+        "level": 1,
+        "moveId": "synchronoise"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 13,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 17,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 21,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "psychup"
+      },
+      {
+        "level": 32,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 37,
+        "moveId": "swagger"
+      },
+      {
+        "level": 42,
+        "moveId": "psychic"
+      },
+      {
+        "level": 47,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 51,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 56,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": []
+  },
+  "krabby": {
+    "id": "krabby",
+    "dex": 98,
+    "name": "Krabby",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 105,
+      "def": 90,
+      "spa": 25,
+      "spd": 25,
+      "spe": 50
+    },
+    "catchRate": 225,
+    "baseExp": 65,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 0.7
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "visegrip"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "harden"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 12,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 16,
+        "moveId": "protect"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "stomp"
+      },
+      {
+        "level": 29,
+        "moveId": "flail"
+      },
+      {
+        "level": 32,
+        "moveId": "razorshell"
+      },
+      {
+        "level": 36,
+        "moveId": "slam"
+      },
+      {
+        "level": 40,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 44,
+        "moveId": "crabhammer"
+      },
+      {
+        "level": 48,
+        "moveId": "guillotine"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kingler",
+        "level": 28
+      }
+    ]
+  },
+  "kingler": {
+    "id": "kingler",
+    "dex": 99,
+    "name": "Kingler",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 55,
+      "atk": 130,
+      "def": 115,
+      "spa": 50,
+      "spd": 50,
+      "spe": 75
+    },
+    "catchRate": 60,
+    "baseExp": 166,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1.8,
+      "height": 1
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "visegrip"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 1,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 16,
+        "moveId": "protect"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "stomp"
+      },
+      {
+        "level": 31,
+        "moveId": "flail"
+      },
+      {
+        "level": 36,
+        "moveId": "razorshell"
+      },
+      {
+        "level": 42,
+        "moveId": "slam"
+      },
+      {
+        "level": 48,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 54,
+        "moveId": "crabhammer"
+      },
+      {
+        "level": 60,
+        "moveId": "guillotine"
+      }
+    ],
+    "evolutions": []
+  },
+  "voltorb": {
+    "id": "voltorb",
+    "dex": 100,
+    "name": "Voltorb",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 40,
+      "atk": 30,
+      "def": 50,
+      "spa": 55,
+      "spd": 55,
+      "spe": 100
+    },
+    "catchRate": 190,
+    "baseExp": 66,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.7
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "charge"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 4,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 6,
+        "moveId": "eerieimpulse"
+      },
+      {
+        "level": 9,
+        "moveId": "spark"
+      },
+      {
+        "level": 11,
+        "moveId": "rollout"
+      },
+      {
+        "level": 13,
+        "moveId": "screech"
+      },
+      {
+        "level": 16,
+        "moveId": "chargebeam"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 22,
+        "moveId": "electroball"
+      },
+      {
+        "level": 26,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 29,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 34,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 37,
+        "moveId": "discharge"
+      },
+      {
+        "level": 41,
+        "moveId": "explosion"
+      },
+      {
+        "level": 46,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 50,
+        "moveId": "mirrorcoat"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "electrode",
+        "level": 30
+      }
+    ]
+  },
+  "electrode": {
+    "id": "electrode",
+    "dex": 101,
+    "name": "Electrode",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 70,
+      "spa": 80,
+      "spd": 80,
+      "spe": 150
+    },
+    "catchRate": 60,
+    "baseExp": 172,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.15
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "charge"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 1,
+        "moveId": "eerieimpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 9,
+        "moveId": "spark"
+      },
+      {
+        "level": 11,
+        "moveId": "rollout"
+      },
+      {
+        "level": 13,
+        "moveId": "screech"
+      },
+      {
+        "level": 16,
+        "moveId": "chargebeam"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 22,
+        "moveId": "electroball"
+      },
+      {
+        "level": 26,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 29,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 36,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 41,
+        "moveId": "discharge"
+      },
+      {
+        "level": 47,
+        "moveId": "explosion"
+      },
+      {
+        "level": 54,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 58,
+        "moveId": "mirrorcoat"
+      }
+    ],
+    "evolutions": []
+  },
+  "exeggcute": {
+    "id": "exeggcute",
+    "dex": 102,
+    "name": "Exeggcute",
+    "primaryType": "Grass",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 60,
+      "atk": 40,
+      "def": 80,
+      "spa": 60,
+      "spd": 45,
+      "spe": 40
+    },
+    "catchRate": 90,
+    "baseExp": 65,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.1,
+      "height": 0.5
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "barrage"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 5,
+        "moveId": "reflect"
+      },
+      {
+        "level": 10,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 15,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 20,
+        "moveId": "confusion"
+      },
+      {
+        "level": 25,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 30,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 35,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 40,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 45,
+        "moveId": "uproar"
+      },
+      {
+        "level": 50,
+        "moveId": "bestow"
+      },
+      {
+        "level": 55,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "exeggutor",
+        "item": "livingrealms:leaf_stone"
+      }
+    ]
+  },
+  "exeggutor": {
+    "id": "exeggutor",
+    "dex": 103,
+    "name": "Exeggutor",
+    "primaryType": "Grass",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 95,
+      "atk": 95,
+      "def": 85,
+      "spa": 125,
+      "spd": 75,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 186,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 1.8,
+      "height": 3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "seedbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "barrage"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "stomp"
+      },
+      {
+        "level": 1,
+        "moveId": "eggbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "woodhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 1,
+        "moveId": "solarbeam"
+      },
+      {
+        "level": 1,
+        "moveId": "reflect"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 1,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 1,
+        "moveId": "psyshock"
+      },
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 1,
+        "moveId": "uproar"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      }
+    ],
+    "evolutions": []
+  },
+  "cubone": {
+    "id": "cubone",
+    "dex": 104,
+    "name": "Cubone",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 50,
+      "atk": 50,
+      "def": 95,
+      "spa": 40,
+      "spd": 50,
+      "spe": 35
+    },
+    "catchRate": 190,
+    "baseExp": 64,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.55,
+      "height": 0.87
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "boneclub"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 8,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 12,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 16,
+        "moveId": "retaliate"
+      },
+      {
+        "level": 20,
+        "moveId": "fling"
+      },
+      {
+        "level": 24,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 29,
+        "moveId": "bonerush"
+      },
+      {
+        "level": 32,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 40,
+        "moveId": "bonemerang"
+      },
+      {
+        "level": 44,
+        "moveId": "thrash"
+      },
+      {
+        "level": 48,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "marowak",
+        "level": 28
+      }
+    ]
+  },
+  "marowak": {
+    "id": "marowak",
+    "dex": 105,
+    "name": "Marowak",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 110,
+      "spa": 50,
+      "spd": 80,
+      "spe": 45
+    },
+    "catchRate": 75,
+    "baseExp": 149,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "boneclub"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 12,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 16,
+        "moveId": "retaliate"
+      },
+      {
+        "level": 20,
+        "moveId": "fling"
+      },
+      {
+        "level": 24,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 31,
+        "moveId": "bonerush"
+      },
+      {
+        "level": 36,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 42,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 48,
+        "moveId": "bonemerang"
+      },
+      {
+        "level": 54,
+        "moveId": "thrash"
+      },
+      {
+        "level": 60,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "hitmonlee": {
+    "id": "hitmonlee",
+    "dex": 106,
+    "name": "Hitmonlee",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 50,
+      "atk": 120,
+      "def": 53,
+      "spa": 35,
+      "spd": 110,
+      "spe": 87
+    },
+    "catchRate": 45,
+    "baseExp": 159,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.45
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "meditate"
+      },
+      {
+        "level": 1,
+        "moveId": "rollingkick"
+      },
+      {
+        "level": 1,
+        "moveId": "jumpkick"
+      },
+      {
+        "level": 1,
+        "moveId": "brickbreak"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "mindreader"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "lowsweep"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 4,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 8,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 12,
+        "moveId": "endure"
+      },
+      {
+        "level": 16,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 21,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 24,
+        "moveId": "blazekick"
+      },
+      {
+        "level": 28,
+        "moveId": "feint"
+      },
+      {
+        "level": 32,
+        "moveId": "megakick"
+      },
+      {
+        "level": 36,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 40,
+        "moveId": "reversal"
+      },
+      {
+        "level": 44,
+        "moveId": "highjumpkick"
+      },
+      {
+        "level": 50,
+        "moveId": "axekick"
+      }
+    ],
+    "evolutions": []
+  },
+  "hitmonchan": {
+    "id": "hitmonchan",
+    "dex": 107,
+    "name": "Hitmonchan",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 50,
+      "atk": 105,
+      "def": 79,
+      "spa": 35,
+      "spd": 110,
+      "spe": 76
+    },
+    "catchRate": 45,
+    "baseExp": 159,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 0.65,
+      "height": 1.6
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "drainpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "machpunch"
+      },
+      {
+        "level": 8,
+        "moveId": "vacuumwave"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 16,
+        "moveId": "bulletpunch"
+      },
+      {
+        "level": 21,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 24,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 24,
+        "moveId": "icepunch"
+      },
+      {
+        "level": 24,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 28,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "megapunch"
+      },
+      {
+        "level": 36,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 40,
+        "moveId": "counter"
+      },
+      {
+        "level": 44,
+        "moveId": "focuspunch"
+      }
+    ],
+    "evolutions": []
+  },
+  "lickitung": {
+    "id": "lickitung",
+    "dex": 108,
+    "name": "Lickitung",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 90,
+      "atk": 55,
+      "def": 75,
+      "spa": 60,
+      "spd": 75,
+      "spe": 30
+    },
+    "catchRate": 45,
+    "baseExp": 77,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 6,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 18,
+        "moveId": "wrap"
+      },
+      {
+        "level": 24,
+        "moveId": "disable"
+      },
+      {
+        "level": 30,
+        "moveId": "stomp"
+      },
+      {
+        "level": 36,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 42,
+        "moveId": "screech"
+      },
+      {
+        "level": 48,
+        "moveId": "slam"
+      },
+      {
+        "level": 54,
+        "moveId": "powerwhip"
+      },
+      {
+        "level": 60,
+        "moveId": "bellydrum"
+      }
+    ],
+    "evolutions": []
+  },
+  "koffing": {
+    "id": "koffing",
+    "dex": 109,
+    "name": "Koffing",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 65,
+      "def": 95,
+      "spa": 60,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 190,
+    "baseExp": 68,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.2
+    },
+    "spawnLevelMin": 9,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "smog"
+      },
+      {
+        "level": 8,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "assurance"
+      },
+      {
+        "level": 20,
+        "moveId": "sludge"
+      },
+      {
+        "level": 24,
+        "moveId": "haze"
+      },
+      {
+        "level": 28,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 36,
+        "moveId": "toxic"
+      },
+      {
+        "level": 40,
+        "moveId": "belch"
+      },
+      {
+        "level": 44,
+        "moveId": "explosion"
+      },
+      {
+        "level": 48,
+        "moveId": "memento"
+      },
+      {
+        "level": 52,
+        "moveId": "destinybond"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "weezing",
+        "level": 35
+      }
+    ]
+  },
+  "weezing": {
+    "id": "weezing",
+    "dex": 110,
+    "name": "Weezing",
+    "primaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 90,
+      "def": 120,
+      "spa": 85,
+      "spd": 70,
+      "spe": 60
+    },
+    "catchRate": 60,
+    "baseExp": 172,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.4
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisongas"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 1,
+        "moveId": "heatwave"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "assurance"
+      },
+      {
+        "level": 20,
+        "moveId": "sludge"
+      },
+      {
+        "level": 24,
+        "moveId": "haze"
+      },
+      {
+        "level": 28,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 32,
+        "moveId": "sludgebomb"
+      },
+      {
+        "level": 38,
+        "moveId": "toxic"
+      },
+      {
+        "level": 44,
+        "moveId": "belch"
+      },
+      {
+        "level": 50,
+        "moveId": "explosion"
+      },
+      {
+        "level": 56,
+        "moveId": "memento"
+      },
+      {
+        "level": 62,
+        "moveId": "destinybond"
+      }
+    ],
+    "evolutions": []
+  },
+  "rhyhorn": {
+    "id": "rhyhorn",
+    "dex": 111,
+    "name": "Rhyhorn",
+    "primaryType": "Ground",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 80,
+      "atk": 85,
+      "def": 95,
+      "spa": 30,
+      "spd": 30,
+      "spe": 25
+    },
+    "catchRate": 120,
+    "baseExp": 69,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.4
+    },
+    "spawnLevelMin": 10,
+    "spawnLevelMax": 35,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 10,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 25,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 35,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 50,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 55,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 60,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "rhydon",
+        "level": 42
+      }
+    ]
+  },
+  "rhydon": {
+    "id": "rhydon",
+    "dex": 112,
+    "name": "Rhydon",
+    "primaryType": "Ground",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 105,
+      "atk": 130,
+      "def": 120,
+      "spa": 45,
+      "spd": 45,
+      "spe": 40
+    },
+    "catchRate": 60,
+    "baseExp": 170,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2
+    },
+    "spawnLevelMin": 42,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 25,
+        "moveId": "stomp"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 35,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 47,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 61,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 68,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "rhyperior",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "chansey": {
+    "id": "chansey",
+    "dex": 113,
+    "name": "Chansey",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 250,
+      "atk": 5,
+      "def": 5,
+      "spa": 35,
+      "spd": 105,
+      "spe": 50
+    },
+    "catchRate": 30,
+    "baseExp": 395,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.4
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "eggbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 8,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 12,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 16,
+        "moveId": "sing"
+      },
+      {
+        "level": 20,
+        "moveId": "bestow"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 28,
+        "moveId": "healpulse"
+      },
+      {
+        "level": 32,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 44,
+        "moveId": "softboiled"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "healingwish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "blissey",
+        "friendship": 160
+      }
+    ]
+  },
+  "tangela": {
+    "id": "tangela",
+    "dex": 114,
+    "name": "Tangela",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 65,
+      "atk": 55,
+      "def": 115,
+      "spa": 100,
+      "spd": 40,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 87,
+    "baseScale": 1.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.6
+    },
+    "spawnLevelMin": 19,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 4,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 8,
+        "moveId": "growth"
+      },
+      {
+        "level": 12,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 16,
+        "moveId": "vinewhip"
+      },
+      {
+        "level": 20,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 24,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 28,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 32,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 36,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 40,
+        "moveId": "slam"
+      },
+      {
+        "level": 44,
+        "moveId": "tickle"
+      },
+      {
+        "level": 48,
+        "moveId": "powerwhip"
+      },
+      {
+        "level": 52,
+        "moveId": "ingrain"
+      },
+      {
+        "level": 56,
+        "moveId": "grassyterrain"
+      }
+    ],
+    "evolutions": []
+  },
+  "kangaskhan": {
+    "id": "kangaskhan",
+    "dex": 115,
+    "name": "Kangaskhan",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 105,
+      "atk": 95,
+      "def": 80,
+      "spa": 40,
+      "spd": 80,
+      "spe": 90
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 2,
+      "height": 3.2
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "dizzypunch"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 4,
+        "moveId": "growl"
+      },
+      {
+        "level": 8,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 12,
+        "moveId": "bite"
+      },
+      {
+        "level": 16,
+        "moveId": "stomp"
+      },
+      {
+        "level": 20,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 24,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 28,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 32,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "crunch"
+      },
+      {
+        "level": 40,
+        "moveId": "endure"
+      },
+      {
+        "level": 44,
+        "moveId": "reversal"
+      },
+      {
+        "level": 48,
+        "moveId": "outrage"
+      },
+      {
+        "level": 52,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "horsea": {
+    "id": "horsea",
+    "dex": 116,
+    "name": "Horsea",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 40,
+      "def": 70,
+      "spa": 70,
+      "spd": 25,
+      "spe": 60
+    },
+    "catchRate": 225,
+    "baseExp": 59,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.5,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 5,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 10,
+        "moveId": "twister"
+      },
+      {
+        "level": 15,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 20,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 40,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 45,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 50,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 55,
+        "moveId": "raindance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "seadra",
+        "level": 32
+      }
+    ]
+  },
+  "seadra": {
+    "id": "seadra",
+    "dex": 117,
+    "name": "Seadra",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 55,
+      "atk": 65,
+      "def": 95,
+      "spa": 95,
+      "spd": 45,
+      "spe": 85
+    },
+    "catchRate": 75,
+    "baseExp": 154,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.5
+    },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 15,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 20,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 37,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 44,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 51,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 58,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 65,
+        "moveId": "raindance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kingdra",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "goldeen": {
+    "id": "goldeen",
+    "dex": 118,
+    "name": "Goldeen",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 45,
+      "atk": 67,
+      "def": 60,
+      "spa": 35,
+      "spd": 50,
+      "spe": 63
+    },
+    "catchRate": 225,
+    "baseExp": 64,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 0.8
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 10,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 30,
+        "moveId": "flail"
+      },
+      {
+        "level": 35,
+        "moveId": "waterfall"
+      },
+      {
+        "level": 40,
+        "moveId": "soak"
+      },
+      {
+        "level": 45,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 50,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "seaking",
+        "level": 33
+      }
+    ]
+  },
+  "seaking": {
+    "id": "seaking",
+    "dex": 119,
+    "name": "Seaking",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 80,
+      "atk": 92,
+      "def": 65,
+      "spa": 65,
+      "spd": 80,
+      "spe": 68
+    },
+    "catchRate": 60,
+    "baseExp": 158,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.4,
+      "height": 1.3
+    },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 30,
+        "moveId": "flail"
+      },
+      {
+        "level": 37,
+        "moveId": "waterfall"
+      },
+      {
+        "level": 44,
+        "moveId": "soak"
+      },
+      {
+        "level": 51,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 58,
+        "moveId": "horndrill"
+      }
+    ],
+    "evolutions": []
+  },
+  "staryu": {
+    "id": "staryu",
+    "dex": 120,
+    "name": "Staryu",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 45,
+      "def": 55,
+      "spa": 70,
+      "spd": 55,
+      "spe": 85
+    },
+    "catchRate": 225,
+    "baseExp": 68,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 9,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 4,
+        "moveId": "watergun"
+      },
+      {
+        "level": 8,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 12,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 16,
+        "moveId": "minimize"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 24,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 28,
+        "moveId": "brine"
+      },
+      {
+        "level": 32,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 36,
+        "moveId": "powergem"
+      },
+      {
+        "level": 40,
+        "moveId": "psychic"
+      },
+      {
+        "level": 44,
+        "moveId": "surf"
+      },
+      {
+        "level": 48,
+        "moveId": "recover"
+      },
+      {
+        "level": 52,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 56,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "starmie",
+        "item": "livingrealms:water_stone"
+      }
+    ]
+  },
+  "starmie": {
+    "id": "starmie",
+    "dex": 121,
+    "name": "Starmie",
+    "primaryType": "Water",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 60,
+      "atk": 75,
+      "def": 85,
+      "spa": 100,
+      "spd": 85,
+      "spe": 115
+    },
+    "catchRate": 60,
+    "baseExp": 182,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.1
+    },
+    "spawnLevelMin": 29,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 1,
+        "moveId": "recover"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 1,
+        "moveId": "psychic"
+      },
+      {
+        "level": 1,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 1,
+        "moveId": "brine"
+      },
+      {
+        "level": 1,
+        "moveId": "surf"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "cosmicpower"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      }
+    ],
+    "evolutions": []
+  },
+  "mrmime": {
+    "id": "mrmime",
+    "dex": 122,
+    "name": "Mr. Mime",
+    "primaryType": "Psychic",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 65,
+      "spa": 100,
+      "spd": 120,
+      "spe": 90
+    },
+    "catchRate": 45,
+    "baseExp": 161,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.8
+    },
+    "spawnLevelMin": 26,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 1,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "meditate"
+      },
+      {
+        "level": 1,
+        "moveId": "encore"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 1,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "tickle"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 16,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 20,
+        "moveId": "protect"
+      },
+      {
+        "level": 24,
+        "moveId": "recycle"
+      },
+      {
+        "level": 28,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 32,
+        "moveId": "mimic"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 36,
+        "moveId": "reflect"
+      },
+      {
+        "level": 36,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 40,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 44,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 48,
+        "moveId": "psychic"
+      },
+      {
+        "level": 52,
+        "moveId": "teeterdance"
+      }
+    ],
+    "evolutions": []
+  },
   "scyther": {
     "id": "scyther",
     "dex": 123,
@@ -7280,6 +42126,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.2,
       "height": 2.35
     },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -7345,32 +42193,132 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       }
     ]
   },
-  "scizor": {
-    "id": "scizor",
-    "dex": 212,
-    "name": "Scizor",
-    "primaryType": "Bug",
-    "secondaryType": "Steel",
+  "jynx": {
+    "id": "jynx",
+    "dex": 124,
+    "name": "Jynx",
+    "primaryType": "Ice",
+    "secondaryType": "Psychic",
     "baseStats": {
-      "hp": 70,
-      "atk": 130,
-      "def": 100,
-      "spa": 55,
-      "spd": 80,
-      "spe": 65
+      "hp": 65,
+      "atk": 50,
+      "def": 35,
+      "spa": 115,
+      "spd": 95,
+      "spe": 95
     },
-    "catchRate": 25,
-    "baseExp": 175,
+    "catchRate": 45,
+    "baseExp": 159,
     "baseScale": 0.8,
     "hitbox": {
-      "width": 1.1,
-      "height": 2.43
+      "width": 1.5,
+      "height": 2
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 46,
     "learnset": [
       {
         "level": 1,
-        "moveId": "bulletpunch"
+        "moveId": "pound"
       },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "heartstamp"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 16,
+        "moveId": "covet"
+      },
+      {
+        "level": 20,
+        "moveId": "sing"
+      },
+      {
+        "level": 24,
+        "moveId": "faketears"
+      },
+      {
+        "level": 28,
+        "moveId": "icepunch"
+      },
+      {
+        "level": 34,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "lovelykiss"
+      },
+      {
+        "level": 46,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 52,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 58,
+        "moveId": "blizzard"
+      }
+    ],
+    "evolutions": []
+  },
+  "electabuzz": {
+    "id": "electabuzz",
+    "dex": 125,
+    "name": "Electabuzz",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 65,
+      "atk": 83,
+      "def": 57,
+      "spa": 95,
+      "spd": 85,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 49,
+    "learnset": [
       {
         "level": 1,
         "moveId": "quickattack"
@@ -7381,75 +42329,339 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       },
       {
         "level": 1,
-        "moveId": "pursuit"
+        "moveId": "thundershock"
       },
       {
         "level": 1,
-        "moveId": "falseswipe"
-      },
-      {
-        "level": 1,
-        "moveId": "agility"
-      },
-      {
-        "level": 1,
-        "moveId": "furycutter"
-      },
-      {
-        "level": 1,
-        "moveId": "razorwind"
-      },
-      {
-        "level": 1,
-        "moveId": "nightslash"
-      },
-      {
-        "level": 1,
-        "moveId": "feint"
-      },
-      {
-        "level": 1,
-        "moveId": "wingattack"
-      },
-      {
-        "level": 1,
-        "moveId": "airslash"
+        "moveId": "charge"
       },
       {
         "level": 12,
-        "moveId": "metalclaw"
+        "moveId": "swift"
       },
       {
         "level": 16,
-        "moveId": "doubleteam"
+        "moveId": "shockwave"
       },
       {
         "level": 20,
-        "moveId": "doublehit"
+        "moveId": "thunderwave"
       },
       {
         "level": 24,
-        "moveId": "slash"
+        "moveId": "screech"
       },
       {
         "level": 28,
-        "moveId": "focusenergy"
+        "moveId": "thunderpunch"
       },
       {
-        "level": 32,
-        "moveId": "irondefense"
-      },
-      {
-        "level": 36,
-        "moveId": "ironhead"
+        "level": 34,
+        "moveId": "discharge"
       },
       {
         "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "thunderbolt"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "thunder"
+      },
+      {
+        "level": 64,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "electivire",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "magmar": {
+    "id": "magmar",
+    "dex": 126,
+    "name": "Magmar",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 65,
+      "atk": 95,
+      "def": 57,
+      "spa": 100,
+      "spd": 85,
+      "spe": 93
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 20,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 24,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 28,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 52,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 58,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 64,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magmortar",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "pinsir": {
+    "id": "pinsir",
+    "dex": 127,
+    "name": "Pinsir",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 65,
+      "atk": 125,
+      "def": 100,
+      "spa": 55,
+      "spd": 70,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 175,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 1.45
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "visegrip"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "thrash"
+      },
+      {
+        "level": 4,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 8,
+        "moveId": "bind"
+      },
+      {
+        "level": 12,
+        "moveId": "seismictoss"
+      },
+      {
+        "level": 16,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 20,
+        "moveId": "stormthrow"
+      },
+      {
+        "level": 24,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 28,
+        "moveId": "vitalthrow"
+      },
+      {
+        "level": 32,
         "moveId": "xscissor"
       },
       {
-        "level": 44,
+        "level": 36,
+        "moveId": "strength"
+      },
+      {
+        "level": 40,
         "moveId": "swordsdance"
+      },
+      {
+        "level": 44,
+        "moveId": "submission"
+      },
+      {
+        "level": 48,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 52,
+        "moveId": "superpower"
+      }
+    ],
+    "evolutions": []
+  },
+  "tauros": {
+    "id": "tauros",
+    "dex": 128,
+    "name": "Tauros",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 95,
+      "spa": 40,
+      "spd": 70,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 1.3,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.4
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 5,
+        "moveId": "workup"
+      },
+      {
+        "level": 10,
+        "moveId": "payback"
+      },
+      {
+        "level": 15,
+        "moveId": "assurance"
+      },
+      {
+        "level": 20,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 25,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 30,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 35,
+        "moveId": "ragingbull"
+      },
+      {
+        "level": 40,
+        "moveId": "rest"
+      },
+      {
+        "level": 45,
+        "moveId": "swagger"
+      },
+      {
+        "level": 50,
+        "moveId": "thrash"
+      },
+      {
+        "level": 55,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 60,
+        "moveId": "gigaimpact"
       }
     ],
     "evolutions": []
@@ -7474,6 +42686,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.8,
       "height": 0.8
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
     "learnset": [
       {
         "level": 1,
@@ -7516,6 +42730,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 2,
       "height": 3.3
     },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -7621,6 +42837,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 2.4,
       "height": 2.8
     },
+    "spawnLevelMin": 29,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -7685,6 +42903,36 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "ditto": {
+    "id": "ditto",
+    "dex": 132,
+    "name": "Ditto",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 48,
+      "atk": 48,
+      "def": 48,
+      "spa": 48,
+      "spd": 48,
+      "spe": 48
+    },
+    "catchRate": 35,
+    "baseExp": 101,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.75,
+      "height": 0.75
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "transform"
+      }
+    ],
+    "evolutions": []
+  },
   "eevee": {
     "id": "eevee",
     "dex": 133,
@@ -7705,6 +42953,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 33,
     "learnset": [
       {
         "level": 1,
@@ -7793,6 +43043,18 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
         "targetId": "umbreon",
         "friendship": 160,
         "timeOfDay": "night"
+      },
+      {
+        "targetId": "leafeon",
+        "item": "livingrealms:leaf_stone"
+      },
+      {
+        "targetId": "glaceon",
+        "item": "livingrealms:ice_stone"
+      },
+      {
+        "targetId": "sylveon",
+        "friendship": 160
       }
     ]
   },
@@ -7816,6 +43078,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1.15
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 0,
@@ -7948,6 +43212,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1.15
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -8076,6 +43342,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1,
       "height": 1.15
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -8180,6 +43448,5593 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "porygon": {
+    "id": "porygon",
+    "dex": 137,
+    "name": "Porygon",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 70,
+      "spa": 85,
+      "spd": 75,
+      "spe": 40
+    },
+    "catchRate": 45,
+    "baseExp": 79,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.25
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "conversion"
+      },
+      {
+        "level": 1,
+        "moveId": "sharpen"
+      },
+      {
+        "level": 5,
+        "moveId": "recycle"
+      },
+      {
+        "level": 10,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 15,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 20,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "conversion2"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "recover"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 45,
+        "moveId": "triattack"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 55,
+        "moveId": "lockon"
+      },
+      {
+        "level": 60,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "porygon2",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "omanyte": {
+    "id": "omanyte",
+    "dex": 138,
+    "name": "Omanyte",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 35,
+      "atk": 40,
+      "def": 100,
+      "spa": 90,
+      "spd": 55,
+      "spe": 35
+    },
+    "catchRate": 45,
+    "baseExp": 71,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.5
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 5,
+        "moveId": "rollout"
+      },
+      {
+        "level": 10,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 15,
+        "moveId": "watergun"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 41,
+        "moveId": "protect"
+      },
+      {
+        "level": 45,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 50,
+        "moveId": "surf"
+      },
+      {
+        "level": 55,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 60,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "omastar",
+        "level": 40
+      }
+    ]
+  },
+  "omastar": {
+    "id": "omastar",
+    "dex": 139,
+    "name": "Omastar",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 70,
+      "atk": 60,
+      "def": 125,
+      "spa": 115,
+      "spd": 70,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.7
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "rollout"
+      },
+      {
+        "level": 1,
+        "moveId": "spikecannon"
+      },
+      {
+        "level": 1,
+        "moveId": "tickle"
+      },
+      {
+        "level": 1,
+        "moveId": "bind"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 15,
+        "moveId": "watergun"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 43,
+        "moveId": "protect"
+      },
+      {
+        "level": 49,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 56,
+        "moveId": "surf"
+      },
+      {
+        "level": 63,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 70,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  "kabuto": {
+    "id": "kabuto",
+    "dex": 140,
+    "name": "Kabuto",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 30,
+      "atk": 80,
+      "def": 90,
+      "spa": 55,
+      "spd": 45,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 71,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.4
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 5,
+        "moveId": "scratch"
+      },
+      {
+        "level": 10,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 15,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 41,
+        "moveId": "protect"
+      },
+      {
+        "level": 45,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 50,
+        "moveId": "wringout"
+      },
+      {
+        "level": 55,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 60,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "kabutops",
+        "level": 40
+      }
+    ]
+  },
+  "kabutops": {
+    "id": "kabutops",
+    "dex": 141,
+    "name": "Kabutops",
+    "primaryType": "Rock",
+    "secondaryType": "Water",
+    "baseStats": {
+      "hp": 60,
+      "atk": 115,
+      "def": 105,
+      "spa": 65,
+      "spd": 70,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.72
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 1,
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 15,
+        "moveId": "aquajet"
+      },
+      {
+        "level": 20,
+        "moveId": "leer"
+      },
+      {
+        "level": 25,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 35,
+        "moveId": "brine"
+      },
+      {
+        "level": 43,
+        "moveId": "protect"
+      },
+      {
+        "level": 49,
+        "moveId": "leechlife"
+      },
+      {
+        "level": 56,
+        "moveId": "liquidation"
+      },
+      {
+        "level": 63,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 70,
+        "moveId": "stoneedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "aerodactyl": {
+    "id": "aerodactyl",
+    "dex": 142,
+    "name": "Aerodactyl",
+    "primaryType": "Rock",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 80,
+      "atk": 105,
+      "def": 65,
+      "spa": 60,
+      "spd": 75,
+      "spe": 130
+    },
+    "catchRate": 45,
+    "baseExp": 180,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 1.5
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 10,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 15,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 20,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 25,
+        "moveId": "roar"
+      },
+      {
+        "level": 30,
+        "moveId": "crunch"
+      },
+      {
+        "level": 35,
+        "moveId": "ironhead"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 45,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 50,
+        "moveId": "agility"
+      },
+      {
+        "level": 55,
+        "moveId": "hyperbeam"
+      },
+      {
+        "level": 60,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  "snorlax": {
+    "id": "snorlax",
+    "dex": 143,
+    "name": "Snorlax",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 160,
+      "atk": 110,
+      "def": 65,
+      "spa": 65,
+      "spd": 110,
+      "spe": 30
+    },
+    "catchRate": 25,
+    "baseExp": 189,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2.3,
+      "height": 3.35
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "block"
+      },
+      {
+        "level": 1,
+        "moveId": "recycle"
+      },
+      {
+        "level": 1,
+        "moveId": "fling"
+      },
+      {
+        "level": 1,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "screech"
+      },
+      {
+        "level": 1,
+        "moveId": "metronome"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 12,
+        "moveId": "yawn"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "rest"
+      },
+      {
+        "level": 20,
+        "moveId": "sleeptalk"
+      },
+      {
+        "level": 20,
+        "moveId": "snore"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 28,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 32,
+        "moveId": "heavyslam"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "highhorsepower"
+      },
+      {
+        "level": 44,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 48,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 52,
+        "moveId": "belch"
+      },
+      {
+        "level": 56,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  "articuno": {
+    "id": "articuno",
+    "dex": 144,
+    "name": "Articuno",
+    "primaryType": "Ice",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 90,
+      "atk": 85,
+      "def": 100,
+      "spa": 95,
+      "spd": 125,
+      "spe": 85
+    },
+    "catchRate": 3,
+    "baseExp": 290,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 3.25
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "mist"
+      },
+      {
+        "level": 5,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 10,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 30,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 35,
+        "moveId": "freezedry"
+      },
+      {
+        "level": 40,
+        "moveId": "roost"
+      },
+      {
+        "level": 45,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 50,
+        "moveId": "snowscape"
+      },
+      {
+        "level": 55,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 60,
+        "moveId": "mindreader"
+      },
+      {
+        "level": 65,
+        "moveId": "blizzard"
+      },
+      {
+        "level": 70,
+        "moveId": "sheercold"
+      }
+    ],
+    "evolutions": []
+  },
+  "zapdos": {
+    "id": "zapdos",
+    "dex": 145,
+    "name": "Zapdos",
+    "primaryType": "Electric",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 90,
+      "atk": 90,
+      "def": 85,
+      "spa": 125,
+      "spd": 90,
+      "spe": 100
+    },
+    "catchRate": 3,
+    "baseExp": 290,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.75,
+      "height": 2.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 5,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 10,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 15,
+        "moveId": "pluck"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 30,
+        "moveId": "charge"
+      },
+      {
+        "level": 35,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 40,
+        "moveId": "roost"
+      },
+      {
+        "level": 45,
+        "moveId": "discharge"
+      },
+      {
+        "level": 50,
+        "moveId": "raindance"
+      },
+      {
+        "level": 55,
+        "moveId": "thunder"
+      },
+      {
+        "level": 60,
+        "moveId": "detect"
+      },
+      {
+        "level": 65,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 70,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": []
+  },
+  "moltres": {
+    "id": "moltres",
+    "dex": 146,
+    "name": "Moltres",
+    "primaryType": "Fire",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 90,
+      "atk": 100,
+      "def": 90,
+      "spa": 125,
+      "spd": 85,
+      "spe": 90
+    },
+    "catchRate": 3,
+    "baseExp": 290,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 4
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 5,
+        "moveId": "ember"
+      },
+      {
+        "level": 10,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 15,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 30,
+        "moveId": "incinerate"
+      },
+      {
+        "level": 35,
+        "moveId": "airslash"
+      },
+      {
+        "level": 40,
+        "moveId": "roost"
+      },
+      {
+        "level": 45,
+        "moveId": "heatwave"
+      },
+      {
+        "level": 50,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 55,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 60,
+        "moveId": "endure"
+      },
+      {
+        "level": 65,
+        "moveId": "burnup"
+      },
+      {
+        "level": 70,
+        "moveId": "skyattack"
+      }
+    ],
+    "evolutions": []
+  },
+  "dratini": {
+    "id": "dratini",
+    "dex": 147,
+    "name": "Dratini",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 41,
+      "atk": 64,
+      "def": 45,
+      "spa": 50,
+      "spd": 50,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 60,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 1.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 5,
+        "moveId": "twister"
+      },
+      {
+        "level": 10,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 15,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 35,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 40,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 45,
+        "moveId": "raindance"
+      },
+      {
+        "level": 50,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 55,
+        "moveId": "outrage"
+      },
+      {
+        "level": 60,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dragonair",
+        "level": 30
+      }
+    ]
+  },
+  "dragonair": {
+    "id": "dragonair",
+    "dex": 148,
+    "name": "Dragonair",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 61,
+      "atk": 84,
+      "def": 65,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 147,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 15,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 33,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 39,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 46,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 53,
+        "moveId": "raindance"
+      },
+      {
+        "level": 60,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 67,
+        "moveId": "outrage"
+      },
+      {
+        "level": 74,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dragonite",
+        "level": 55
+      }
+    ]
+  },
+  "dragonite": {
+    "id": "dragonite",
+    "dex": 149,
+    "name": "Dragonite",
+    "primaryType": "Dragon",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 91,
+      "atk": 134,
+      "def": 95,
+      "spa": 100,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 2,
+      "height": 3.2
+    },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "roost"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hurricane"
+      },
+      {
+        "level": 1,
+        "moveId": "extremespeed"
+      },
+      {
+        "level": 15,
+        "moveId": "dragontail"
+      },
+      {
+        "level": 20,
+        "moveId": "agility"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 33,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 39,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 41,
+        "moveId": "outrage"
+      },
+      {
+        "level": 46,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 53,
+        "moveId": "raindance"
+      },
+      {
+        "level": 62,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 80,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  "mewtwo": {
+    "id": "mewtwo",
+    "dex": 150,
+    "name": "Mewtwo",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 106,
+      "atk": 110,
+      "def": 90,
+      "spa": 154,
+      "spd": 90,
+      "spe": 130
+    },
+    "catchRate": 3,
+    "baseExp": 340,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.25,
+      "height": 2.75
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "disable"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "laserfocus"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 8,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 16,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 24,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 32,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "aurasphere"
+      },
+      {
+        "level": 48,
+        "moveId": "psychic"
+      },
+      {
+        "level": 56,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 56,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 64,
+        "moveId": "mist"
+      },
+      {
+        "level": 72,
+        "moveId": "psystrike"
+      },
+      {
+        "level": 80,
+        "moveId": "recover"
+      },
+      {
+        "level": 88,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": []
+  },
+  "mew": {
+    "id": "mew",
+    "dex": 151,
+    "name": "Mew",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 100,
+      "atk": 100,
+      "def": 100,
+      "spa": 100,
+      "spd": 100,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.6
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "reflecttype"
+      },
+      {
+        "level": 10,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 20,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 30,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 40,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 50,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 60,
+        "moveId": "metronome"
+      },
+      {
+        "level": 70,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 80,
+        "moveId": "transform"
+      },
+      {
+        "level": 90,
+        "moveId": "aurasphere"
+      },
+      {
+        "level": 100,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": []
+  },
+  "chikorita": {
+    "id": "chikorita",
+    "dex": 152,
+    "name": "Chikorita",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 45,
+      "atk": 49,
+      "def": 65,
+      "spa": 49,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseExp": 64,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 6,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 9,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 17,
+        "moveId": "reflect"
+      },
+      {
+        "level": 20,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 23,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 28,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 31,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 34,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 39,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 42,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 45,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "bayleef",
+        "level": 16
+      }
+    ]
+  },
+  "bayleef": {
+    "id": "bayleef",
+    "dex": 153,
+    "name": "Bayleef",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 60,
+      "atk": 62,
+      "def": 80,
+      "spa": 63,
+      "spd": 80,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.7
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 18,
+        "moveId": "reflect"
+      },
+      {
+        "level": 22,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 26,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 32,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 40,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 46,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 50,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 54,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "meganium",
+        "level": 32
+      }
+    ]
+  },
+  "meganium": {
+    "id": "meganium",
+    "dex": 154,
+    "name": "Meganium",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 80,
+      "atk": 82,
+      "def": 100,
+      "spa": 83,
+      "spd": 100,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 263,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 1.6,
+      "height": 3.4
+    },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 18,
+        "moveId": "reflect"
+      },
+      {
+        "level": 22,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 26,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 34,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 40,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 46,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 54,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 60,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 65,
+        "moveId": "solarbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  "cyndaquil": {
+    "id": "cyndaquil",
+    "dex": 155,
+    "name": "Cyndaquil",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 39,
+      "atk": 52,
+      "def": 43,
+      "spa": 60,
+      "spd": 50,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.15
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 6,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 10,
+        "moveId": "ember"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 19,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 22,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 28,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 31,
+        "moveId": "swift"
+      },
+      {
+        "level": 37,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 40,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 46,
+        "moveId": "inferno"
+      },
+      {
+        "level": 49,
+        "moveId": "rollout"
+      },
+      {
+        "level": 55,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 58,
+        "moveId": "overheat"
+      },
+      {
+        "level": 64,
+        "moveId": "eruption"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "quilava",
+        "level": 14
+      }
+    ]
+  },
+  "quilava": {
+    "id": "quilava",
+    "dex": 156,
+    "name": "Quilava",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 58,
+      "atk": 64,
+      "def": 58,
+      "spa": 80,
+      "spd": 65,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 0.9
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 10,
+        "moveId": "ember"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 20,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 24,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 31,
+        "moveId": "swift"
+      },
+      {
+        "level": 35,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 42,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 46,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 53,
+        "moveId": "inferno"
+      },
+      {
+        "level": 57,
+        "moveId": "rollout"
+      },
+      {
+        "level": 64,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 68,
+        "moveId": "overheat"
+      },
+      {
+        "level": 75,
+        "moveId": "eruption"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "typhlosion",
+        "level": 36
+      }
+    ]
+  },
+  "typhlosion": {
+    "id": "typhlosion",
+    "dex": 157,
+    "name": "Typhlosion",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 78,
+      "atk": 84,
+      "def": 78,
+      "spa": 109,
+      "spd": 85,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseExp": 267,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 1.35,
+      "height": 2.65
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "eruption"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 20,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 24,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 31,
+        "moveId": "swift"
+      },
+      {
+        "level": 35,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 43,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 48,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 56,
+        "moveId": "inferno"
+      },
+      {
+        "level": 61,
+        "moveId": "rollout"
+      },
+      {
+        "level": 74,
+        "moveId": "overheat"
+      }
+    ],
+    "evolutions": []
+  },
+  "totodile": {
+    "id": "totodile",
+    "dex": 158,
+    "name": "Totodile",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 64,
+      "spa": 44,
+      "spd": 48,
+      "spe": 43
+    },
+    "catchRate": 45,
+    "baseExp": 63,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.4
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 6,
+        "moveId": "watergun"
+      },
+      {
+        "level": 9,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 19,
+        "moveId": "icefang"
+      },
+      {
+        "level": 22,
+        "moveId": "flail"
+      },
+      {
+        "level": 27,
+        "moveId": "crunch"
+      },
+      {
+        "level": 30,
+        "moveId": "slash"
+      },
+      {
+        "level": 33,
+        "moveId": "screech"
+      },
+      {
+        "level": 37,
+        "moveId": "thrash"
+      },
+      {
+        "level": 41,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 45,
+        "moveId": "superpower"
+      },
+      {
+        "level": 50,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "croconaw",
+        "level": 18
+      }
+    ]
+  },
+  "croconaw": {
+    "id": "croconaw",
+    "dex": 159,
+    "name": "Croconaw",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 65,
+      "atk": 80,
+      "def": 80,
+      "spa": 59,
+      "spd": 63,
+      "spe": 58
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.9
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 13,
+        "moveId": "bite"
+      },
+      {
+        "level": 15,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 21,
+        "moveId": "icefang"
+      },
+      {
+        "level": 24,
+        "moveId": "flail"
+      },
+      {
+        "level": 30,
+        "moveId": "crunch"
+      },
+      {
+        "level": 34,
+        "moveId": "slash"
+      },
+      {
+        "level": 37,
+        "moveId": "screech"
+      },
+      {
+        "level": 42,
+        "moveId": "thrash"
+      },
+      {
+        "level": 47,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 50,
+        "moveId": "superpower"
+      },
+      {
+        "level": 55,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "feraligatr",
+        "level": 30
+      }
+    ]
+  },
+  "feraligatr": {
+    "id": "feraligatr",
+    "dex": 160,
+    "name": "Feraligatr",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 85,
+      "atk": 105,
+      "def": 100,
+      "spa": 79,
+      "spd": 83,
+      "spe": 78
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 1.2,
+      "height": 2.1
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 13,
+        "moveId": "bite"
+      },
+      {
+        "level": 15,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 21,
+        "moveId": "icefang"
+      },
+      {
+        "level": 24,
+        "moveId": "flail"
+      },
+      {
+        "level": 32,
+        "moveId": "crunch"
+      },
+      {
+        "level": 37,
+        "moveId": "slash"
+      },
+      {
+        "level": 44,
+        "moveId": "screech"
+      },
+      {
+        "level": 51,
+        "moveId": "thrash"
+      },
+      {
+        "level": 59,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 65,
+        "moveId": "superpower"
+      },
+      {
+        "level": 70,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  "sentret": {
+    "id": "sentret",
+    "dex": 161,
+    "name": "Sentret",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 35,
+      "atk": 46,
+      "def": 34,
+      "spa": 35,
+      "spd": 45,
+      "spe": 20
+    },
+    "catchRate": 255,
+    "baseExp": 43,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 22,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 7,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 13,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 16,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 19,
+        "moveId": "followme"
+      },
+      {
+        "level": 25,
+        "moveId": "slam"
+      },
+      {
+        "level": 28,
+        "moveId": "rest"
+      },
+      {
+        "level": 31,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 39,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 42,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 47,
+        "moveId": "hypervoice"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "furret",
+        "level": 15
+      }
+    ]
+  },
+  "furret": {
+    "id": "furret",
+    "dex": 162,
+    "name": "Furret",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 85,
+      "atk": 76,
+      "def": 64,
+      "spa": 45,
+      "spd": 55,
+      "spe": 90
+    },
+    "catchRate": 90,
+    "baseExp": 145,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.42
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "coil"
+      },
+      {
+        "level": 13,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 17,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 21,
+        "moveId": "followme"
+      },
+      {
+        "level": 28,
+        "moveId": "slam"
+      },
+      {
+        "level": 32,
+        "moveId": "rest"
+      },
+      {
+        "level": 36,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 42,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 46,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 56,
+        "moveId": "hypervoice"
+      }
+    ],
+    "evolutions": []
+  },
+  "hoothoot": {
+    "id": "hoothoot",
+    "dex": 163,
+    "name": "Hoothoot",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 60,
+      "atk": 30,
+      "def": 30,
+      "spa": 36,
+      "spd": 56,
+      "spe": 50
+    },
+    "catchRate": 255,
+    "baseExp": 52,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 26,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 3,
+        "moveId": "tackle"
+      },
+      {
+        "level": 6,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 9,
+        "moveId": "confusion"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 18,
+        "moveId": "airslash"
+      },
+      {
+        "level": 21,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "roost"
+      },
+      {
+        "level": 33,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 36,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 39,
+        "moveId": "dreameater"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "noctowl",
+        "level": 20
+      }
+    ]
+  },
+  "noctowl": {
+    "id": "noctowl",
+    "dex": 164,
+    "name": "Noctowl",
+    "primaryType": "Normal",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 100,
+      "atk": 50,
+      "def": 50,
+      "spa": 86,
+      "spd": 96,
+      "spe": 70
+    },
+    "catchRate": 90,
+    "baseExp": 158,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.9
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "skyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 1,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "synchronoise"
+      },
+      {
+        "level": 9,
+        "moveId": "confusion"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 15,
+        "moveId": "defog"
+      },
+      {
+        "level": 18,
+        "moveId": "airslash"
+      },
+      {
+        "level": 23,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 28,
+        "moveId": "takedown"
+      },
+      {
+        "level": 33,
+        "moveId": "uproar"
+      },
+      {
+        "level": 38,
+        "moveId": "roost"
+      },
+      {
+        "level": 43,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 48,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 53,
+        "moveId": "dreameater"
+      }
+    ],
+    "evolutions": []
+  },
+  "ledyba": {
+    "id": "ledyba",
+    "dex": 165,
+    "name": "Ledyba",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 20,
+      "def": 30,
+      "spa": 40,
+      "spd": 80,
+      "spe": 55
+    },
+    "catchRate": 255,
+    "baseExp": 53,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 5,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 8,
+        "moveId": "swift"
+      },
+      {
+        "level": 12,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 12,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 15,
+        "moveId": "machpunch"
+      },
+      {
+        "level": 19,
+        "moveId": "roost"
+      },
+      {
+        "level": 22,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 26,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 33,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 36,
+        "moveId": "airslash"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ledian",
+        "level": 18
+      }
+    ]
+  },
+  "ledian": {
+    "id": "ledian",
+    "dex": 166,
+    "name": "Ledian",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 55,
+      "atk": 35,
+      "def": 50,
+      "spa": 55,
+      "spd": 110,
+      "spe": 85
+    },
+    "catchRate": 90,
+    "baseExp": 137,
+    "baseScale": 0.875,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.4
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 12,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 12,
+        "moveId": "reflect"
+      },
+      {
+        "level": 12,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 15,
+        "moveId": "machpunch"
+      },
+      {
+        "level": 20,
+        "moveId": "roost"
+      },
+      {
+        "level": 24,
+        "moveId": "cometpunch"
+      },
+      {
+        "level": 29,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 33,
+        "moveId": "agility"
+      },
+      {
+        "level": 38,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 42,
+        "moveId": "airslash"
+      },
+      {
+        "level": 47,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "spinarak": {
+    "id": "spinarak",
+    "dex": 167,
+    "name": "Spinarak",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 40,
+      "atk": 60,
+      "def": 40,
+      "spa": 40,
+      "spd": 40,
+      "spe": 30
+    },
+    "catchRate": 255,
+    "baseExp": 50,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 5,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "infestation"
+      },
+      {
+        "level": 12,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 15,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 19,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 22,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 26,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 29,
+        "moveId": "spiderweb"
+      },
+      {
+        "level": 33,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 44,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 47,
+        "moveId": "stickyweb"
+      },
+      {
+        "level": 51,
+        "moveId": "toxicthread"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ariados",
+        "level": 22
+      }
+    ]
+  },
+  "ariados": {
+    "id": "ariados",
+    "dex": 168,
+    "name": "Ariados",
+    "primaryType": "Bug",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 70,
+      "atk": 90,
+      "def": 70,
+      "spa": 60,
+      "spd": 70,
+      "spe": 40
+    },
+    "catchRate": 90,
+    "baseExp": 140,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.83,
+      "height": 1
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 40,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "stringshot"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "spiderweb"
+      },
+      {
+        "level": 1,
+        "moveId": "venomdrench"
+      },
+      {
+        "level": 1,
+        "moveId": "fellstinger"
+      },
+      {
+        "level": 1,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "infestation"
+      },
+      {
+        "level": 12,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 15,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 19,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 23,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 28,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 31,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 41,
+        "moveId": "psychic"
+      },
+      {
+        "level": 46,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 50,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 54,
+        "moveId": "stickyweb"
+      },
+      {
+        "level": 59,
+        "moveId": "toxicthread"
+      }
+    ],
+    "evolutions": []
+  },
+  "crobat": {
+    "id": "crobat",
+    "dex": 169,
+    "name": "Crobat",
+    "primaryType": "Poison",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 85,
+      "atk": 90,
+      "def": 80,
+      "spa": 70,
+      "spd": 80,
+      "spe": 130
+    },
+    "catchRate": 90,
+    "baseExp": 268,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 2.2
+    },
+    "spawnLevelMin": 41,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "crosspoison"
+      },
+      {
+        "level": 1,
+        "moveId": "screech"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 15,
+        "moveId": "poisonfang"
+      },
+      {
+        "level": 20,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 27,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 34,
+        "moveId": "bite"
+      },
+      {
+        "level": 41,
+        "moveId": "haze"
+      },
+      {
+        "level": 48,
+        "moveId": "venoshock"
+      },
+      {
+        "level": 55,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 62,
+        "moveId": "airslash"
+      },
+      {
+        "level": 69,
+        "moveId": "leechlife"
+      }
+    ],
+    "evolutions": []
+  },
+  "chinchou": {
+    "id": "chinchou",
+    "dex": 170,
+    "name": "Chinchou",
+    "primaryType": "Water",
+    "secondaryType": "Electric",
+    "baseStats": {
+      "hp": 75,
+      "atk": 38,
+      "def": 38,
+      "spa": 56,
+      "spd": 56,
+      "spe": 67
+    },
+    "catchRate": 190,
+    "baseExp": 66,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 4,
+        "moveId": "electroball"
+      },
+      {
+        "level": 8,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 12,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 16,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "charge"
+      },
+      {
+        "level": 28,
+        "moveId": "discharge"
+      },
+      {
+        "level": 32,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 36,
+        "moveId": "flail"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 44,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "lanturn",
+        "level": 27
+      }
+    ]
+  },
+  "lanturn": {
+    "id": "lanturn",
+    "dex": 171,
+    "name": "Lanturn",
+    "primaryType": "Water",
+    "secondaryType": "Electric",
+    "baseStats": {
+      "hp": 125,
+      "atk": 58,
+      "def": 58,
+      "spa": 76,
+      "spd": 76,
+      "spe": 67
+    },
+    "catchRate": 75,
+    "baseExp": 161,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.5,
+      "height": 0.85
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 1,
+        "moveId": "swallow"
+      },
+      {
+        "level": 1,
+        "moveId": "spitup"
+      },
+      {
+        "level": 1,
+        "moveId": "electroball"
+      },
+      {
+        "level": 1,
+        "moveId": "eerieimpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "iondeluge"
+      },
+      {
+        "level": 1,
+        "moveId": "spotlight"
+      },
+      {
+        "level": 12,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 16,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "charge"
+      },
+      {
+        "level": 30,
+        "moveId": "discharge"
+      },
+      {
+        "level": 36,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 42,
+        "moveId": "flail"
+      },
+      {
+        "level": 48,
+        "moveId": "takedown"
+      },
+      {
+        "level": 54,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  "pichu": {
+    "id": "pichu",
+    "dex": 172,
+    "name": "Pichu",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 20,
+      "atk": 40,
+      "def": 15,
+      "spa": 35,
+      "spd": 35,
+      "spe": 60
+    },
+    "catchRate": 190,
+    "baseExp": 41,
+    "baseScale": 0.4,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.9
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 4,
+        "moveId": "playnice"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 12,
+        "moveId": "nuzzle"
+      },
+      {
+        "level": 16,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 20,
+        "moveId": "charm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "pikachu",
+        "friendship": 160
+      }
+    ]
+  },
+  "cleffa": {
+    "id": "cleffa",
+    "dex": 173,
+    "name": "Cleffa",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 50,
+      "atk": 25,
+      "def": 28,
+      "spa": 45,
+      "spd": 55,
+      "spe": 15
+    },
+    "catchRate": 150,
+    "baseExp": 44,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 22,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 4,
+        "moveId": "sing"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 12,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 16,
+        "moveId": "encore"
+      },
+      {
+        "level": 20,
+        "moveId": "charm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "clefairy",
+        "friendship": 160
+      }
+    ]
+  },
+  "igglybuff": {
+    "id": "igglybuff",
+    "dex": 174,
+    "name": "Igglybuff",
+    "primaryType": "Normal",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 90,
+      "atk": 30,
+      "def": 15,
+      "spa": 40,
+      "spd": 20,
+      "spe": 15
+    },
+    "catchRate": 170,
+    "baseExp": 42,
+    "baseScale": 0.4,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sing"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 8,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 12,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 16,
+        "moveId": "disable"
+      },
+      {
+        "level": 20,
+        "moveId": "charm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "jigglypuff",
+        "friendship": 160
+      }
+    ]
+  },
+  "togepi": {
+    "id": "togepi",
+    "dex": 175,
+    "name": "Togepi",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 35,
+      "atk": 20,
+      "def": 65,
+      "spa": 40,
+      "spd": 65,
+      "spe": 20
+    },
+    "catchRate": 190,
+    "baseExp": 49,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 4,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 8,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 12,
+        "moveId": "charm"
+      },
+      {
+        "level": 16,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 20,
+        "moveId": "yawn"
+      },
+      {
+        "level": 24,
+        "moveId": "metronome"
+      },
+      {
+        "level": 28,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 32,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 40,
+        "moveId": "followme"
+      },
+      {
+        "level": 44,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "wish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "togetic",
+        "friendship": 160
+      }
+    ]
+  },
+  "togetic": {
+    "id": "togetic",
+    "dex": 176,
+    "name": "Togetic",
+    "primaryType": "Fairy",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 85,
+      "spa": 80,
+      "spd": 105,
+      "spe": 40
+    },
+    "catchRate": 75,
+    "baseExp": 142,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 1,
+      "height": 1.5
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 12,
+        "moveId": "charm"
+      },
+      {
+        "level": 16,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 20,
+        "moveId": "yawn"
+      },
+      {
+        "level": 24,
+        "moveId": "metronome"
+      },
+      {
+        "level": 28,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 32,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 40,
+        "moveId": "followme"
+      },
+      {
+        "level": 44,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "wish"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "togekiss",
+        "item": "livingrealms:shiny_stone"
+      }
+    ]
+  },
+  "natu": {
+    "id": "natu",
+    "dex": 177,
+    "name": "Natu",
+    "primaryType": "Psychic",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 40,
+      "atk": 50,
+      "def": 45,
+      "spa": 70,
+      "spd": 45,
+      "spe": 70
+    },
+    "catchRate": 190,
+    "baseExp": 64,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.6
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 5,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 10,
+        "moveId": "teleport"
+      },
+      {
+        "level": 15,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 26,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 30,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 35,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 35,
+        "moveId": "psychic"
+      },
+      {
+        "level": 40,
+        "moveId": "wish"
+      },
+      {
+        "level": 45,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "xatu",
+        "level": 25
+      }
+    ]
+  },
+  "xatu": {
+    "id": "xatu",
+    "dex": 178,
+    "name": "Xatu",
+    "primaryType": "Psychic",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 75,
+      "def": 70,
+      "spa": 95,
+      "spd": 70,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseExp": 165,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.85
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "teleport"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "miracleeye"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwind"
+      },
+      {
+        "level": 1,
+        "moveId": "storedpower"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 15,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 20,
+        "moveId": "nightshade"
+      },
+      {
+        "level": 28,
+        "moveId": "psychoshift"
+      },
+      {
+        "level": 34,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 34,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 41,
+        "moveId": "psychic"
+      },
+      {
+        "level": 48,
+        "moveId": "wish"
+      },
+      {
+        "level": 55,
+        "moveId": "futuresight"
+      }
+    ],
+    "evolutions": []
+  },
+  "mareep": {
+    "id": "mareep",
+    "dex": 179,
+    "name": "Mareep",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 40,
+      "spa": 65,
+      "spd": 45,
+      "spe": 35
+    },
+    "catchRate": 235,
+    "baseExp": 56,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.75,
+      "height": 0.9
+    },
+    "spawnLevelMin": 3,
+    "spawnLevelMax": 28,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 4,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 8,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 11,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 15,
+        "moveId": "charge"
+      },
+      {
+        "level": 18,
+        "moveId": "takedown"
+      },
+      {
+        "level": 22,
+        "moveId": "electroball"
+      },
+      {
+        "level": 25,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 29,
+        "moveId": "powergem"
+      },
+      {
+        "level": 32,
+        "moveId": "discharge"
+      },
+      {
+        "level": 36,
+        "moveId": "cottonguard"
+      },
+      {
+        "level": 39,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 43,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 46,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "flaaffy",
+        "level": 15
+      }
+    ]
+  },
+  "flaaffy": {
+    "id": "flaaffy",
+    "dex": 180,
+    "name": "Flaaffy",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 70,
+      "atk": 55,
+      "def": 55,
+      "spa": 80,
+      "spd": 60,
+      "spe": 45
+    },
+    "catchRate": 120,
+    "baseExp": 128,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.3
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 6,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 9,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 11,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 16,
+        "moveId": "charge"
+      },
+      {
+        "level": 20,
+        "moveId": "takedown"
+      },
+      {
+        "level": 25,
+        "moveId": "electroball"
+      },
+      {
+        "level": 29,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 34,
+        "moveId": "powergem"
+      },
+      {
+        "level": 38,
+        "moveId": "discharge"
+      },
+      {
+        "level": 43,
+        "moveId": "cottonguard"
+      },
+      {
+        "level": 47,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 56,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ampharos",
+        "level": 30
+      }
+    ]
+  },
+  "ampharos": {
+    "id": "ampharos",
+    "dex": 181,
+    "name": "Ampharos",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 90,
+      "atk": 75,
+      "def": 85,
+      "spa": 115,
+      "spd": 90,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 255,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 2.5
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 1,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 1,
+        "moveId": "iondeluge"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 11,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 16,
+        "moveId": "charge"
+      },
+      {
+        "level": 20,
+        "moveId": "takedown"
+      },
+      {
+        "level": 25,
+        "moveId": "electroball"
+      },
+      {
+        "level": 29,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 35,
+        "moveId": "powergem"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 46,
+        "moveId": "cottonguard"
+      },
+      {
+        "level": 51,
+        "moveId": "dazzlinggleam"
+      },
+      {
+        "level": 57,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 62,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": []
+  },
+  "bellossom": {
+    "id": "bellossom",
+    "dex": 182,
+    "name": "Bellossom",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 95,
+      "spa": 90,
+      "spd": 100,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 245,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.1
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "quiverdance"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 1,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 1,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "moonlight"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "acid"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      }
+    ],
+    "evolutions": []
+  },
+  "marill": {
+    "id": "marill",
+    "dex": 183,
+    "name": "Marill",
+    "primaryType": "Water",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 70,
+      "atk": 20,
+      "def": 50,
+      "spa": 20,
+      "spd": 50,
+      "spe": 40
+    },
+    "catchRate": 190,
+    "baseExp": 88,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rollout"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 6,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 9,
+        "moveId": "charm"
+      },
+      {
+        "level": 12,
+        "moveId": "slam"
+      },
+      {
+        "level": 15,
+        "moveId": "bounce"
+      },
+      {
+        "level": 19,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 21,
+        "moveId": "playrough"
+      },
+      {
+        "level": 24,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 27,
+        "moveId": "raindance"
+      },
+      {
+        "level": 30,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 33,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "superpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "azumarill",
+        "level": 18
+      }
+    ]
+  },
+  "azumarill": {
+    "id": "azumarill",
+    "dex": 184,
+    "name": "Azumarill",
+    "primaryType": "Water",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 100,
+      "atk": 50,
+      "def": 80,
+      "spa": 60,
+      "spd": 80,
+      "spe": 50
+    },
+    "catchRate": 75,
+    "baseExp": 210,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.2
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "rollout"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 6,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 9,
+        "moveId": "charm"
+      },
+      {
+        "level": 12,
+        "moveId": "slam"
+      },
+      {
+        "level": 15,
+        "moveId": "bounce"
+      },
+      {
+        "level": 21,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 25,
+        "moveId": "playrough"
+      },
+      {
+        "level": 30,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 35,
+        "moveId": "raindance"
+      },
+      {
+        "level": 40,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 45,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 50,
+        "moveId": "superpower"
+      }
+    ],
+    "evolutions": []
+  },
+  "sudowoodo": {
+    "id": "sudowoodo",
+    "dex": 185,
+    "name": "Sudowoodo",
+    "primaryType": "Rock",
+    "baseStats": {
+      "hp": 70,
+      "atk": 100,
+      "def": 115,
+      "spa": 30,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 65,
+    "baseExp": 144,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2.3
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "woodhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "slam"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 1,
+        "moveId": "faketears"
+      },
+      {
+        "level": 12,
+        "moveId": "block"
+      },
+      {
+        "level": 16,
+        "moveId": "mimic"
+      },
+      {
+        "level": 20,
+        "moveId": "rocktomb"
+      },
+      {
+        "level": 24,
+        "moveId": "tearfullook"
+      },
+      {
+        "level": 28,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 32,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 36,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 40,
+        "moveId": "counter"
+      },
+      {
+        "level": 44,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 48,
+        "moveId": "headsmash"
+      }
+    ],
+    "evolutions": []
+  },
+  "politoed": {
+    "id": "politoed",
+    "dex": 186,
+    "name": "Politoed",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 90,
+      "atk": 75,
+      "def": 75,
+      "spa": 90,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 250,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.65,
+      "height": 1.35
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 1,
+        "moveId": "bounce"
+      },
+      {
+        "level": 1,
+        "moveId": "hypervoice"
+      },
+      {
+        "level": 1,
+        "moveId": "raindance"
+      },
+      {
+        "level": 1,
+        "moveId": "swagger"
+      },
+      {
+        "level": 1,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 1,
+        "moveId": "bellydrum"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      }
+    ],
+    "evolutions": []
+  },
+  "hoppip": {
+    "id": "hoppip",
+    "dex": 187,
+    "name": "Hoppip",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 35,
+      "atk": 35,
+      "def": 40,
+      "spa": 35,
+      "spd": 55,
+      "spe": 50
+    },
+    "catchRate": 255,
+    "baseExp": 50,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.7
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 6,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 10,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 10,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 10,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 12,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 15,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 19,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 22,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 24,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 27,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 29,
+        "moveId": "uturn"
+      },
+      {
+        "level": 32,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 35,
+        "moveId": "bounce"
+      },
+      {
+        "level": 38,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "skiploom",
+        "level": 18
+      }
+    ]
+  },
+  "skiploom": {
+    "id": "skiploom",
+    "dex": 188,
+    "name": "Skiploom",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 55,
+      "atk": 45,
+      "def": 50,
+      "spa": 45,
+      "spd": 65,
+      "spe": 80
+    },
+    "catchRate": 120,
+    "baseExp": 119,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 1.05,
+      "height": 0.7
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 34,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "tackle"
+      },
+      {
+        "level": 10,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 12,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 12,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 20,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 24,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 28,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 31,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 34,
+        "moveId": "uturn"
+      },
+      {
+        "level": 37,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 41,
+        "moveId": "bounce"
+      },
+      {
+        "level": 44,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "jumpluff",
+        "level": 27
+      }
+    ]
+  },
+  "jumpluff": {
+    "id": "jumpluff",
+    "dex": 189,
+    "name": "Jumpluff",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 75,
+      "atk": 55,
+      "def": 70,
+      "spa": 55,
+      "spd": 95,
+      "spe": 110
+    },
+    "catchRate": 45,
+    "baseExp": 230,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 27,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 8,
+        "moveId": "tackle"
+      },
+      {
+        "level": 10,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 12,
+        "moveId": "poisonpowder"
+      },
+      {
+        "level": 12,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 12,
+        "moveId": "sleeppowder"
+      },
+      {
+        "level": 15,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 20,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 24,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 30,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 35,
+        "moveId": "cottonspore"
+      },
+      {
+        "level": 39,
+        "moveId": "uturn"
+      },
+      {
+        "level": 43,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 49,
+        "moveId": "bounce"
+      },
+      {
+        "level": 55,
+        "moveId": "memento"
+      }
+    ],
+    "evolutions": []
+  },
+  "aipom": {
+    "id": "aipom",
+    "dex": 190,
+    "name": "Aipom",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 55,
+      "atk": 70,
+      "def": 55,
+      "spa": 40,
+      "spd": 55,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 72,
+    "baseScale": 0.68,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.4
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 4,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 8,
+        "moveId": "astonish"
+      },
+      {
+        "level": 11,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 15,
+        "moveId": "tickle"
+      },
+      {
+        "level": 18,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 22,
+        "moveId": "swift"
+      },
+      {
+        "level": 25,
+        "moveId": "screech"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "fling"
+      },
+      {
+        "level": 39,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 43,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ambipom",
+        "level": 36
+      }
+    ]
+  },
+  "sunkern": {
+    "id": "sunkern",
+    "dex": 191,
+    "name": "Sunkern",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 30,
+      "atk": 30,
+      "def": 30,
+      "spa": 30,
+      "spd": 30,
+      "spe": 30
+    },
+    "catchRate": 235,
+    "baseExp": 36,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.4,
+      "height": 0.5
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 7,
+        "moveId": "absorb"
+      },
+      {
+        "level": 10,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 16,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 19,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 22,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 25,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 28,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 31,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 34,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 36,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 39,
+        "moveId": "seedbomb"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "sunflora",
+        "item": "livingrealms:sun_stone"
+      }
+    ]
+  },
+  "sunflora": {
+    "id": "sunflora",
+    "dex": 192,
+    "name": "Sunflora",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 75,
+      "atk": 75,
+      "def": 55,
+      "spa": 105,
+      "spd": 85,
+      "spe": 30
+    },
+    "catchRate": 120,
+    "baseExp": 149,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.75,
+      "height": 1.38
+    },
+    "spawnLevelMin": 13,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "flowershield"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 4,
+        "moveId": "ingrain"
+      },
+      {
+        "level": 7,
+        "moveId": "absorb"
+      },
+      {
+        "level": 10,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 13,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 16,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 19,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 22,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 25,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 28,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 31,
+        "moveId": "solarbeam"
+      },
+      {
+        "level": 34,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 39,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 43,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 50,
+        "moveId": "petalblizzard"
+      }
+    ],
+    "evolutions": []
+  },
+  "yanma": {
+    "id": "yanma",
+    "dex": 193,
+    "name": "Yanma",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 65,
+      "def": 45,
+      "spa": 75,
+      "spd": 45,
+      "spe": 95
+    },
+    "catchRate": 75,
+    "baseExp": 78,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.99,
+      "height": 0.75
+    },
+    "spawnLevelMin": 14,
+    "spawnLevelMax": 39,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 6,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 11,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 14,
+        "moveId": "aircutter"
+      },
+      {
+        "level": 17,
+        "moveId": "detect"
+      },
+      {
+        "level": 22,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 33,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 38,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 43,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 46,
+        "moveId": "screech"
+      },
+      {
+        "level": 49,
+        "moveId": "uturn"
+      },
+      {
+        "level": 54,
+        "moveId": "airslash"
+      },
+      {
+        "level": 57,
+        "moveId": "bugbuzz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "yanmega",
+        "level": 36
+      }
+    ]
+  },
+  "wooper": {
+    "id": "wooper",
+    "dex": 194,
+    "name": "Wooper",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 55,
+      "atk": 45,
+      "def": 45,
+      "spa": 25,
+      "spd": 25,
+      "spe": 15
+    },
+    "catchRate": 255,
+    "baseExp": 42,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 4,
+        "moveId": "raindance"
+      },
+      {
+        "level": 8,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 12,
+        "moveId": "mist"
+      },
+      {
+        "level": 12,
+        "moveId": "haze"
+      },
+      {
+        "level": 16,
+        "moveId": "slam"
+      },
+      {
+        "level": 21,
+        "moveId": "yawn"
+      },
+      {
+        "level": 24,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 28,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 32,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 36,
+        "moveId": "toxic"
+      },
+      {
+        "level": 40,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "quagsire",
+        "level": 20
+      }
+    ]
+  },
+  "quagsire": {
+    "id": "quagsire",
+    "dex": 195,
+    "name": "Quagsire",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 95,
+      "atk": 85,
+      "def": 85,
+      "spa": 65,
+      "spd": 65,
+      "spe": 35
+    },
+    "catchRate": 90,
+    "baseExp": 151,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.45
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "raindance"
+      },
+      {
+        "level": 12,
+        "moveId": "mist"
+      },
+      {
+        "level": 12,
+        "moveId": "haze"
+      },
+      {
+        "level": 16,
+        "moveId": "slam"
+      },
+      {
+        "level": 23,
+        "moveId": "yawn"
+      },
+      {
+        "level": 28,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 34,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 40,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 46,
+        "moveId": "toxic"
+      },
+      {
+        "level": 52,
+        "moveId": "earthquake"
+      }
+    ],
+    "evolutions": []
+  },
   "espeon": {
     "id": "espeon",
     "dex": 196,
@@ -8200,6 +49055,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1.35
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -8324,6 +49181,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1.3
     },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -8440,121 +49299,899 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
-  "wooper": {
-    "id": "wooper",
-    "dex": 194,
-    "name": "Wooper",
-    "primaryType": "Water",
-    "secondaryType": "Ground",
+  "murkrow": {
+    "id": "murkrow",
+    "dex": 198,
+    "name": "Murkrow",
+    "primaryType": "Dark",
+    "secondaryType": "Flying",
     "baseStats": {
-      "hp": 55,
-      "atk": 45,
-      "def": 45,
-      "spa": 25,
-      "spd": 25,
-      "spe": 15
+      "hp": 60,
+      "atk": 85,
+      "def": 42,
+      "spa": 85,
+      "spd": 42,
+      "spe": 91
     },
-    "catchRate": 255,
-    "baseExp": 42,
-    "baseScale": 0.5,
+    "catchRate": 30,
+    "baseExp": 81,
+    "baseScale": 0.65,
     "hitbox": {
-      "width": 0.8,
+      "width": 0.65,
       "height": 1
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
-        "moveId": "watergun"
+        "moveId": "peck"
       },
       {
         "level": 1,
-        "moveId": "tailwhip"
+        "moveId": "astonish"
       },
       {
         "level": 1,
-        "moveId": "mudsport"
+        "moveId": "pursuit"
       },
       {
-        "level": 4,
-        "moveId": "raindance"
+        "level": 5,
+        "moveId": "gust"
       },
       {
-        "level": 8,
-        "moveId": "mudshot"
-      },
-      {
-        "level": 12,
-        "moveId": "mist"
-      },
-      {
-        "level": 12,
+        "level": 11,
         "moveId": "haze"
       },
       {
-        "level": 16,
-        "moveId": "slam"
+        "level": 15,
+        "moveId": "wingattack"
       },
       {
         "level": 21,
-        "moveId": "yawn"
+        "moveId": "nightshade"
       },
       {
-        "level": 24,
-        "moveId": "aquatail"
+        "level": 25,
+        "moveId": "assurance"
       },
       {
-        "level": 28,
-        "moveId": "muddywater"
+        "level": 31,
+        "moveId": "taunt"
       },
       {
-        "level": 32,
-        "moveId": "amnesia"
-      },
-      {
-        "level": 36,
-        "moveId": "toxic"
+        "level": 35,
+        "moveId": "feintattack"
       },
       {
         "level": 40,
-        "moveId": "earthquake"
+        "moveId": "foulplay"
+      },
+      {
+        "level": 50,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 55,
+        "moveId": "torment"
+      },
+      {
+        "level": 60,
+        "moveId": "quash"
       }
     ],
     "evolutions": [
       {
-        "targetId": "quagsire",
-        "level": 20
+        "targetId": "honchkrow",
+        "item": "livingrealms:dusk_stone"
       }
     ]
   },
-  "quagsire": {
-    "id": "quagsire",
-    "dex": 195,
-    "name": "Quagsire",
+  "slowking": {
+    "id": "slowking",
+    "dex": 199,
+    "name": "Slowking",
     "primaryType": "Water",
-    "secondaryType": "Ground",
+    "secondaryType": "Psychic",
     "baseStats": {
       "hp": 95,
-      "atk": 85,
-      "def": 85,
-      "spa": 65,
-      "spd": 65,
-      "spe": 35
+      "atk": 75,
+      "def": 80,
+      "spa": 100,
+      "spd": 110,
+      "spe": 30
     },
-    "catchRate": 90,
-    "baseExp": 151,
-    "baseScale": 1.1,
+    "catchRate": 70,
+    "baseExp": 172,
+    "baseScale": 1.2,
     "hitbox": {
       "width": 0.8,
-      "height": 1.45
+      "height": 1.6
     },
+    "spawnLevelMin": 37,
+    "spawnLevelMax": 49,
     "learnset": [
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "curse"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
       {
         "level": 1,
         "moveId": "watergun"
       },
       {
         "level": 1,
-        "moveId": "tailwhip"
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 1,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "swagger"
+      },
+      {
+        "level": 1,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 1,
+        "moveId": "chillyreception"
+      },
+      {
+        "level": 9,
+        "moveId": "yawn"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 15,
+        "moveId": "disable"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "slackoff"
+      },
+      {
+        "level": 36,
+        "moveId": "psychic"
+      },
+      {
+        "level": 39,
+        "moveId": "psychup"
+      },
+      {
+        "level": 42,
+        "moveId": "raindance"
+      },
+      {
+        "level": 45,
+        "moveId": "healpulse"
+      }
+    ],
+    "evolutions": []
+  },
+  "misdreavus": {
+    "id": "misdreavus",
+    "dex": 200,
+    "name": "Misdreavus",
+    "primaryType": "Ghost",
+    "baseStats": {
+      "hp": 60,
+      "atk": 60,
+      "def": 60,
+      "spa": 85,
+      "spd": 85,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 87,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 19,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 10,
+        "moveId": "astonish"
+      },
+      {
+        "level": 14,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 19,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 23,
+        "moveId": "hex"
+      },
+      {
+        "level": 28,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 32,
+        "moveId": "painsplit"
+      },
+      {
+        "level": 37,
+        "moveId": "payback"
+      },
+      {
+        "level": 41,
+        "moveId": "shadowball"
+      },
+      {
+        "level": 46,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 50,
+        "moveId": "powergem"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "mismagius",
+        "item": "livingrealms:dusk_stone"
+      }
+    ]
+  },
+  "unown": {
+    "id": "unown",
+    "dex": 201,
+    "name": "Unown",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 48,
+      "atk": 72,
+      "def": 48,
+      "spa": 72,
+      "spd": 48,
+      "spe": 48
+    },
+    "catchRate": 225,
+    "baseExp": 118,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "hiddenpower"
+      }
+    ],
+    "evolutions": []
+  },
+  "wobbuffet": {
+    "id": "wobbuffet",
+    "dex": 202,
+    "name": "Wobbuffet",
+    "primaryType": "Psychic",
+    "baseStats": {
+      "hp": 190,
+      "atk": 33,
+      "def": 58,
+      "spa": 33,
+      "spd": 58,
+      "spe": 33
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.75,
+      "height": 1.55
+    },
+    "spawnLevelMin": 15,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "counter"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorcoat"
+      },
+      {
+        "level": 1,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 1,
+        "moveId": "destinybond"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "encore"
+      },
+      {
+        "level": 1,
+        "moveId": "amnesia"
+      }
+    ],
+    "evolutions": []
+  },
+  "girafarig": {
+    "id": "girafarig",
+    "dex": 203,
+    "name": "Girafarig",
+    "primaryType": "Normal",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 70,
+      "atk": 80,
+      "def": 65,
+      "spa": 90,
+      "spd": 65,
+      "spe": 85
+    },
+    "catchRate": 60,
+    "baseExp": 159,
+    "baseScale": 1.05,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.9
+    },
+    "spawnLevelMin": 21,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "powerswap"
+      },
+      {
+        "level": 1,
+        "moveId": "guardswap"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 5,
+        "moveId": "confusion"
+      },
+      {
+        "level": 10,
+        "moveId": "assurance"
+      },
+      {
+        "level": 14,
+        "moveId": "stomp"
+      },
+      {
+        "level": 19,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 23,
+        "moveId": "agility"
+      },
+      {
+        "level": 28,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 32,
+        "moveId": "twinbeam"
+      },
+      {
+        "level": 37,
+        "moveId": "crunch"
+      },
+      {
+        "level": 41,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 46,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 50,
+        "moveId": "psychic"
+      }
+    ],
+    "evolutions": []
+  },
+  "pineco": {
+    "id": "pineco",
+    "dex": 204,
+    "name": "Pineco",
+    "primaryType": "Bug",
+    "baseStats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 90,
+      "spa": 35,
+      "spd": 35,
+      "spe": 15
+    },
+    "catchRate": 190,
+    "baseExp": 58,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.95
+    },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "protect"
+      },
+      {
+        "level": 6,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 9,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 12,
+        "moveId": "takedown"
+      },
+      {
+        "level": 17,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 20,
+        "moveId": "bide"
+      },
+      {
+        "level": 23,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 28,
+        "moveId": "spikes"
+      },
+      {
+        "level": 31,
+        "moveId": "payback"
+      },
+      {
+        "level": 34,
+        "moveId": "explosion"
+      },
+      {
+        "level": 39,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 42,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 45,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "forretress",
+        "level": 31
+      }
+    ]
+  },
+  "forretress": {
+    "id": "forretress",
+    "dex": 205,
+    "name": "Forretress",
+    "primaryType": "Bug",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 75,
+      "atk": 90,
+      "def": 140,
+      "spa": 60,
+      "spd": 60,
+      "spe": 40
+    },
+    "catchRate": 75,
+    "baseExp": 163,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.25,
+      "height": 1.7
+    },
+    "spawnLevelMin": 31,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "protect"
+      },
+      {
+        "level": 1,
+        "moveId": "selfdestruct"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorshot"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 1,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 1,
+        "moveId": "autotomize"
+      },
+      {
+        "level": 1,
+        "moveId": "heavyslam"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 12,
+        "moveId": "takedown"
+      },
+      {
+        "level": 17,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 20,
+        "moveId": "rollout"
+      },
+      {
+        "level": 23,
+        "moveId": "curse"
+      },
+      {
+        "level": 28,
+        "moveId": "spikes"
+      },
+      {
+        "level": 32,
+        "moveId": "payback"
+      },
+      {
+        "level": 36,
+        "moveId": "explosion"
+      },
+      {
+        "level": 42,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 46,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "dunsparce": {
+    "id": "dunsparce",
+    "dex": 206,
+    "name": "Dunsparce",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 100,
+      "atk": 70,
+      "def": 70,
+      "spa": 65,
+      "spd": 65,
+      "spe": 45
+    },
+    "catchRate": 190,
+    "baseExp": 145,
+    "baseScale": 1.25,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 4,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 8,
+        "moveId": "rollout"
+      },
+      {
+        "level": 12,
+        "moveId": "glare"
+      },
+      {
+        "level": 16,
+        "moveId": "screech"
+      },
+      {
+        "level": 20,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 24,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 28,
+        "moveId": "yawn"
+      },
+      {
+        "level": 32,
+        "moveId": "hyperdrill"
+      },
+      {
+        "level": 36,
+        "moveId": "roost"
+      },
+      {
+        "level": 40,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 44,
+        "moveId": "coil"
+      },
+      {
+        "level": 48,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 52,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": []
+  },
+  "gligar": {
+    "id": "gligar",
+    "dex": 207,
+    "name": "Gligar",
+    "primaryType": "Ground",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 75,
+      "def": 105,
+      "spa": 35,
+      "spd": 65,
+      "spe": 85
+    },
+    "catchRate": 60,
+    "baseExp": 86,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.9
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 4,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 7,
+        "moveId": "harden"
+      },
+      {
+        "level": 10,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 16,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 19,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 22,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 27,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "uturn"
+      },
+      {
+        "level": 35,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 45,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 50,
+        "moveId": "swordsdance"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "gliscor",
+        "item": "livingrealms:link_cable",
+        "timeOfDay": "night"
+      }
+    ]
+  },
+  "steelix": {
+    "id": "steelix",
+    "dex": 208,
+    "name": "Steelix",
+    "primaryType": "Steel",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 75,
+      "atk": 85,
+      "def": 200,
+      "spa": 55,
+      "spd": 65,
+      "spe": 30
+    },
+    "catchRate": 25,
+    "baseExp": 179,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 3.2
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
       },
       {
         "level": 1,
@@ -8562,51 +50199,1156 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       },
       {
         "level": 1,
-        "moveId": "mudshot"
+        "moveId": "tackle"
       },
       {
         "level": 1,
-        "moveId": "mudbomb"
+        "moveId": "harden"
       },
       {
         "level": 1,
-        "moveId": "raindance"
+        "moveId": "bind"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "rockpolish"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 4,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 8,
+        "moveId": "autotomize"
       },
       {
         "level": 12,
-        "moveId": "mist"
-      },
-      {
-        "level": 12,
-        "moveId": "haze"
+        "moveId": "dragonbreath"
       },
       {
         "level": 16,
-        "moveId": "slam"
+        "moveId": "curse"
       },
       {
-        "level": 23,
-        "moveId": "yawn"
+        "level": 20,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
       },
       {
         "level": 28,
-        "moveId": "aquatail"
+        "moveId": "sandtomb"
       },
       {
-        "level": 34,
-        "moveId": "muddywater"
+        "level": 32,
+        "moveId": "stealthrock"
+      },
+      {
+        "level": 36,
+        "moveId": "slam"
       },
       {
         "level": 40,
-        "moveId": "amnesia"
+        "moveId": "sandstorm"
       },
       {
-        "level": 46,
-        "moveId": "toxic"
+        "level": 44,
+        "moveId": "dig"
+      },
+      {
+        "level": 48,
+        "moveId": "irontail"
       },
       {
         "level": 52,
-        "moveId": "earthquake"
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 56,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 60,
+        "moveId": "magnetrise"
+      }
+    ],
+    "evolutions": []
+  },
+  "snubbull": {
+    "id": "snubbull",
+    "dex": 209,
+    "name": "Snubbull",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 50,
+      "spa": 40,
+      "spd": 40,
+      "spe": 30
+    },
+    "catchRate": 190,
+    "baseExp": 60,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 7,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "lick"
+      },
+      {
+        "level": 19,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 25,
+        "moveId": "roar"
+      },
+      {
+        "level": 31,
+        "moveId": "rage"
+      },
+      {
+        "level": 37,
+        "moveId": "playrough"
+      },
+      {
+        "level": 43,
+        "moveId": "payback"
+      },
+      {
+        "level": 49,
+        "moveId": "crunch"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "granbull",
+        "level": 23
+      }
+    ]
+  },
+  "granbull": {
+    "id": "granbull",
+    "dex": 210,
+    "name": "Granbull",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 90,
+      "atk": 120,
+      "def": 75,
+      "spa": 60,
+      "spd": 60,
+      "spe": 45
+    },
+    "catchRate": 75,
+    "baseExp": 158,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 2
+    },
+    "spawnLevelMin": 23,
+    "spawnLevelMax": 45,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "rage"
+      },
+      {
+        "level": 1,
+        "moveId": "outrage"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 7,
+        "moveId": "bite"
+      },
+      {
+        "level": 13,
+        "moveId": "lick"
+      },
+      {
+        "level": 19,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 27,
+        "moveId": "roar"
+      },
+      {
+        "level": 35,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 43,
+        "moveId": "playrough"
+      },
+      {
+        "level": 51,
+        "moveId": "payback"
+      },
+      {
+        "level": 59,
+        "moveId": "crunch"
+      }
+    ],
+    "evolutions": []
+  },
+  "qwilfish": {
+    "id": "qwilfish",
+    "dex": 211,
+    "name": "Qwilfish",
+    "primaryType": "Water",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 65,
+      "atk": 95,
+      "def": 85,
+      "spa": 55,
+      "spd": 55,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 88,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 0.8
+    },
+    "spawnLevelMin": 19,
+    "spawnLevelMax": 44,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 4,
+        "moveId": "harden"
+      },
+      {
+        "level": 8,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "fellstinger"
+      },
+      {
+        "level": 16,
+        "moveId": "minimize"
+      },
+      {
+        "level": 20,
+        "moveId": "spikes"
+      },
+      {
+        "level": 24,
+        "moveId": "brine"
+      },
+      {
+        "level": 28,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 32,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 36,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 40,
+        "moveId": "stockpile"
+      },
+      {
+        "level": 40,
+        "moveId": "spitup"
+      },
+      {
+        "level": 44,
+        "moveId": "toxic"
+      },
+      {
+        "level": 48,
+        "moveId": "aquatail"
+      },
+      {
+        "level": 52,
+        "moveId": "acupressure"
+      },
+      {
+        "level": 56,
+        "moveId": "destinybond"
+      }
+    ],
+    "evolutions": []
+  },
+  "scizor": {
+    "id": "scizor",
+    "dex": 212,
+    "name": "Scizor",
+    "primaryType": "Bug",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 70,
+      "atk": 130,
+      "def": 100,
+      "spa": 55,
+      "spd": 80,
+      "spe": 65
+    },
+    "catchRate": 25,
+    "baseExp": 175,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2.43
+    },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "bulletpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "razorwind"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 12,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 16,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 20,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 28,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 32,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 36,
+        "moveId": "ironhead"
+      },
+      {
+        "level": 40,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 44,
+        "moveId": "swordsdance"
+      }
+    ],
+    "evolutions": []
+  },
+  "shuckle": {
+    "id": "shuckle",
+    "dex": 213,
+    "name": "Shuckle",
+    "primaryType": "Bug",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 20,
+      "atk": 10,
+      "def": 230,
+      "spa": 10,
+      "spd": 230,
+      "spe": 5
+    },
+    "catchRate": 190,
+    "baseExp": 177,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 1,
+      "height": 1
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "withdraw"
+      },
+      {
+        "level": 1,
+        "moveId": "constrict"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 5,
+        "moveId": "rollout"
+      },
+      {
+        "level": 10,
+        "moveId": "strugglebug"
+      },
+      {
+        "level": 15,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 20,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 25,
+        "moveId": "rest"
+      },
+      {
+        "level": 30,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 35,
+        "moveId": "powersplit"
+      },
+      {
+        "level": 35,
+        "moveId": "guardsplit"
+      },
+      {
+        "level": 40,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 45,
+        "moveId": "gastroacid"
+      },
+      {
+        "level": 50,
+        "moveId": "stickyweb"
+      },
+      {
+        "level": 55,
+        "moveId": "powertrick"
+      },
+      {
+        "level": 60,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 65,
+        "moveId": "shellsmash"
+      }
+    ],
+    "evolutions": []
+  },
+  "heracross": {
+    "id": "heracross",
+    "dex": 214,
+    "name": "Heracross",
+    "primaryType": "Bug",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 80,
+      "atk": 125,
+      "def": 75,
+      "spa": 40,
+      "spd": 95,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 175,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.05,
+      "height": 1.55
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "armthrust"
+      },
+      {
+        "level": 5,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 10,
+        "moveId": "endure"
+      },
+      {
+        "level": 15,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 20,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 25,
+        "moveId": "counter"
+      },
+      {
+        "level": 30,
+        "moveId": "brickbreak"
+      },
+      {
+        "level": 35,
+        "moveId": "pinmissile"
+      },
+      {
+        "level": 40,
+        "moveId": "throatchop"
+      },
+      {
+        "level": 45,
+        "moveId": "thrash"
+      },
+      {
+        "level": 50,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 55,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 60,
+        "moveId": "closecombat"
+      }
+    ],
+    "evolutions": []
+  },
+  "sneasel": {
+    "id": "sneasel",
+    "dex": 215,
+    "name": "Sneasel",
+    "primaryType": "Dark",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 55,
+      "atk": 95,
+      "def": 55,
+      "spa": 35,
+      "spd": 75,
+      "spe": 115
+    },
+    "catchRate": 60,
+    "baseExp": 86,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.25
+    },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 6,
+        "moveId": "taunt"
+      },
+      {
+        "level": 12,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 18,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 24,
+        "moveId": "icywind"
+      },
+      {
+        "level": 30,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 36,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 42,
+        "moveId": "beatup"
+      },
+      {
+        "level": 48,
+        "moveId": "agility"
+      },
+      {
+        "level": 54,
+        "moveId": "screech"
+      },
+      {
+        "level": 60,
+        "moveId": "slash"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "weavile",
+        "item": "livingrealms:link_cable",
+        "timeOfDay": "night"
+      }
+    ]
+  },
+  "teddiursa": {
+    "id": "teddiursa",
+    "dex": 216,
+    "name": "Teddiursa",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 50,
+      "spa": 50,
+      "spd": 50,
+      "spe": 40
+    },
+    "catchRate": 120,
+    "baseExp": 66,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "fling"
+      },
+      {
+        "level": 1,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 13,
+        "moveId": "payback"
+      },
+      {
+        "level": 17,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 22,
+        "moveId": "slash"
+      },
+      {
+        "level": 25,
+        "moveId": "playnice"
+      },
+      {
+        "level": 29,
+        "moveId": "playrough"
+      },
+      {
+        "level": 33,
+        "moveId": "charm"
+      },
+      {
+        "level": 37,
+        "moveId": "rest"
+      },
+      {
+        "level": 37,
+        "moveId": "snore"
+      },
+      {
+        "level": 41,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "ursaring",
+        "level": 30
+      }
+    ]
+  },
+  "ursaring": {
+    "id": "ursaring",
+    "dex": 217,
+    "name": "Ursaring",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 90,
+      "atk": 130,
+      "def": 75,
+      "spa": 75,
+      "spd": 75,
+      "spe": 55
+    },
+    "catchRate": 60,
+    "baseExp": 175,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 2.14
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 1,
+        "moveId": "faketears"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 8,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 13,
+        "moveId": "payback"
+      },
+      {
+        "level": 17,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 22,
+        "moveId": "slash"
+      },
+      {
+        "level": 25,
+        "moveId": "playnice"
+      },
+      {
+        "level": 29,
+        "moveId": "playrough"
+      },
+      {
+        "level": 35,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 41,
+        "moveId": "rest"
+      },
+      {
+        "level": 41,
+        "moveId": "snore"
+      },
+      {
+        "level": 48,
+        "moveId": "highhorsepower"
+      },
+      {
+        "level": 56,
+        "moveId": "thrash"
+      },
+      {
+        "level": 64,
+        "moveId": "hammerarm"
+      }
+    ],
+    "evolutions": []
+  },
+  "slugma": {
+    "id": "slugma",
+    "dex": 218,
+    "name": "Slugma",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 40,
+      "atk": 40,
+      "def": 40,
+      "spa": 70,
+      "spd": 40,
+      "spe": 20
+    },
+    "catchRate": 190,
+    "baseExp": 50,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 6,
+        "moveId": "ember"
+      },
+      {
+        "level": 8,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 13,
+        "moveId": "harden"
+      },
+      {
+        "level": 20,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 22,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 27,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 29,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 41,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 43,
+        "moveId": "recover"
+      },
+      {
+        "level": 48,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 50,
+        "moveId": "earthpower"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magcargo",
+        "level": 38
+      }
+    ]
+  },
+  "magcargo": {
+    "id": "magcargo",
+    "dex": 219,
+    "name": "Magcargo",
+    "primaryType": "Fire",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 120,
+      "spa": 90,
+      "spd": 80,
+      "spe": 30
+    },
+    "catchRate": 75,
+    "baseExp": 151,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 1,
+      "height": 1.3
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 43,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 1,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 1,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 1,
+        "moveId": "shellsmash"
+      },
+      {
+        "level": 13,
+        "moveId": "harden"
+      },
+      {
+        "level": 20,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 22,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 27,
+        "moveId": "incinerate"
+      },
+      {
+        "level": 29,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 36,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 43,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 47,
+        "moveId": "recover"
+      },
+      {
+        "level": 54,
+        "moveId": "flamethrower"
       }
     ],
     "evolutions": []
@@ -8632,6 +51374,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 0.4
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
     "learnset": [
       {
         "level": 1,
@@ -8718,6 +51462,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1,
       "height": 1.2
     },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 45,
     "learnset": [
       {
         "level": 1,
@@ -8803,71 +51549,368 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     "evolutions": [
       {
         "targetId": "mamoswine",
-        "level": 42
+        "level": 36
       }
     ]
   },
-  "mamoswine": {
-    "id": "mamoswine",
-    "dex": 473,
-    "name": "Mamoswine",
-    "primaryType": "Ice",
-    "secondaryType": "Ground",
+  "corsola": {
+    "id": "corsola",
+    "dex": 222,
+    "name": "Corsola",
+    "primaryType": "Water",
+    "secondaryType": "Rock",
     "baseStats": {
-      "hp": 110,
-      "atk": 130,
-      "def": 80,
-      "spa": 70,
-      "spd": 60,
-      "spe": 80
+      "hp": 65,
+      "atk": 55,
+      "def": 95,
+      "spa": 65,
+      "spd": 95,
+      "spe": 35
     },
-    "catchRate": 50,
-    "baseExp": 265,
-    "baseScale": 1,
+    "catchRate": 60,
+    "baseExp": 144,
+    "baseScale": 0.9,
     "hitbox": {
-      "width": 2.7,
-      "height": 3.5
+      "width": 0.65,
+      "height": 0.8
     },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
     "learnset": [
       {
         "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "spikecannon"
+      },
+      {
+        "level": 5,
+        "moveId": "watergun"
+      },
+      {
+        "level": 10,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 15,
+        "moveId": "endure"
+      },
+      {
+        "level": 20,
         "moveId": "ancientpower"
       },
       {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "flail"
+      },
+      {
+        "level": 35,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 40,
+        "moveId": "powergem"
+      },
+      {
+        "level": 45,
+        "moveId": "earthpower"
+      },
+      {
+        "level": 50,
+        "moveId": "recover"
+      },
+      {
+        "level": 55,
+        "moveId": "mirrorcoat"
+      }
+    ],
+    "evolutions": []
+  },
+  "remoraid": {
+    "id": "remoraid",
+    "dex": 223,
+    "name": "Remoraid",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 35,
+      "atk": 65,
+      "def": 35,
+      "spa": 65,
+      "spd": 35,
+      "spe": 65
+    },
+    "catchRate": 190,
+    "baseExp": 60,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 0.6
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
         "level": 1,
-        "moveId": "peck"
+        "moveId": "watergun"
       },
       {
         "level": 1,
-        "moveId": "odorsleuth"
+        "moveId": "bubble"
       },
       {
         "level": 1,
-        "moveId": "mudsport"
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 4,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 8,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 12,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 16,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "lockon"
+      },
+      {
+        "level": 28,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 32,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 36,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 40,
+        "moveId": "soak"
+      },
+      {
+        "level": 44,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "octillery",
+        "level": 25
+      }
+    ]
+  },
+  "octillery": {
+    "id": "octillery",
+    "dex": 224,
+    "name": "Octillery",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 75,
+      "atk": 105,
+      "def": 75,
+      "spa": 105,
+      "spd": 75,
+      "spe": 45
+    },
+    "catchRate": 75,
+    "baseExp": 168,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.35
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gunkshot"
       },
       {
         "level": 1,
-        "moveId": "powdersnow"
+        "moveId": "rockblast"
       },
       {
         "level": 1,
-        "moveId": "mudslap"
+        "moveId": "watergun"
       },
       {
         "level": 1,
-        "moveId": "mudbomb"
+        "moveId": "constrict"
       },
       {
         "level": 1,
-        "moveId": "icefang"
+        "moveId": "focusenergy"
       },
       {
         "level": 1,
-        "moveId": "doublehit"
+        "moveId": "octazooka"
       },
       {
         "level": 1,
-        "moveId": "furyattack"
+        "moveId": "wringout"
+      },
+      {
+        "level": 1,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "wrap"
+      },
+      {
+        "level": 12,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 16,
+        "moveId": "aurorabeam"
+      },
+      {
+        "level": 20,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 24,
+        "moveId": "lockon"
+      },
+      {
+        "level": 30,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 36,
+        "moveId": "icebeam"
+      },
+      {
+        "level": 42,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 48,
+        "moveId": "soak"
+      },
+      {
+        "level": 54,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  "delibird": {
+    "id": "delibird",
+    "dex": 225,
+    "name": "Delibird",
+    "primaryType": "Ice",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 45,
+      "atk": 55,
+      "def": 45,
+      "spa": 65,
+      "spd": 45,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseExp": 116,
+    "baseScale": 0.63,
+    "hitbox": {
+      "width": 1.15,
+      "height": 1.65
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "present"
+      },
+      {
+        "level": 25,
+        "moveId": "drillpeck"
+      }
+    ],
+    "evolutions": []
+  },
+  "mantine": {
+    "id": "mantine",
+    "dex": 226,
+    "name": "Mantine",
+    "primaryType": "Water",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 85,
+      "atk": 40,
+      "def": 70,
+      "spa": 80,
+      "spd": 140,
+      "spe": 70
+    },
+    "catchRate": 25,
+    "baseExp": 170,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 2.2,
+      "height": 0.9
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 1,
+        "moveId": "bulletseed"
+      },
+      {
+        "level": 1,
+        "moveId": "signalbeam"
       },
       {
         "level": 1,
@@ -8875,43 +51918,1523 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       },
       {
         "level": 1,
-        "moveId": "flail"
+        "moveId": "bubble"
       },
       {
-        "level": 15,
-        "moveId": "iceshard"
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "roost"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 12,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 16,
+        "moveId": "wideguard"
       },
       {
         "level": 20,
-        "moveId": "mist"
+        "moveId": "agility"
       },
       {
-        "level": 25,
-        "moveId": "endure"
+        "level": 24,
+        "moveId": "bubblebeam"
       },
       {
-        "level": 30,
-        "moveId": "icywind"
+        "level": 28,
+        "moveId": "headbutt"
       },
       {
-        "level": 37,
-        "moveId": "amnesia"
+        "level": 32,
+        "moveId": "airslash"
+      },
+      {
+        "level": 36,
+        "moveId": "aquaring"
+      },
+      {
+        "level": 40,
+        "moveId": "bounce"
       },
       {
         "level": 44,
         "moveId": "takedown"
       },
       {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  "skarmory": {
+    "id": "skarmory",
+    "dex": 227,
+    "name": "Skarmory",
+    "primaryType": "Steel",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 65,
+      "atk": 80,
+      "def": 140,
+      "spa": 40,
+      "spd": 70,
+      "spe": 70
+    },
+    "catchRate": 25,
+    "baseExp": 163,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.8
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "autotomize"
+      },
+      {
+        "level": 4,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 8,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 12,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 16,
+        "moveId": "agility"
+      },
+      {
+        "level": 20,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 24,
+        "moveId": "slash"
+      },
+      {
+        "level": 28,
+        "moveId": "steelwing"
+      },
+      {
+        "level": 32,
+        "moveId": "payback"
+      },
+      {
+        "level": 36,
+        "moveId": "drillpeck"
+      },
+      {
+        "level": 40,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 44,
+        "moveId": "spikes"
+      },
+      {
+        "level": 48,
+        "moveId": "irondefense"
+      },
+      {
+        "level": 52,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  "houndour": {
+    "id": "houndour",
+    "dex": 228,
+    "name": "Houndour",
+    "primaryType": "Dark",
+    "secondaryType": "Fire",
+    "baseStats": {
+      "hp": 45,
+      "atk": 60,
+      "def": 30,
+      "spa": 80,
+      "spd": 50,
+      "spe": 65
+    },
+    "catchRate": 120,
+    "baseExp": 66,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1,
+      "height": 1.2
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 4,
+        "moveId": "howl"
+      },
+      {
+        "level": 8,
+        "moveId": "smog"
+      },
+      {
+        "level": 13,
+        "moveId": "roar"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 25,
+        "moveId": "beatup"
+      },
+      {
+        "level": 28,
+        "moveId": "firefang"
+      },
+      {
+        "level": 32,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 37,
+        "moveId": "comeuppance"
+      },
+      {
+        "level": 40,
+        "moveId": "foulplay"
+      },
+      {
+        "level": 44,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 49,
+        "moveId": "crunch"
+      },
+      {
+        "level": 52,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 56,
+        "moveId": "inferno"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "houndoom",
+        "level": 24
+      }
+    ]
+  },
+  "houndoom": {
+    "id": "houndoom",
+    "dex": 229,
+    "name": "Houndoom",
+    "primaryType": "Dark",
+    "secondaryType": "Fire",
+    "baseStats": {
+      "hp": 75,
+      "atk": 90,
+      "def": 50,
+      "spa": 110,
+      "spd": 80,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 175,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.3
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "howl"
+      },
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 13,
+        "moveId": "roar"
+      },
+      {
+        "level": 16,
+        "moveId": "bite"
+      },
+      {
+        "level": 20,
+        "moveId": "incinerate"
+      },
+      {
+        "level": 26,
+        "moveId": "beatup"
+      },
+      {
+        "level": 30,
+        "moveId": "firefang"
+      },
+      {
+        "level": 35,
+        "moveId": "torment"
+      },
+      {
+        "level": 41,
+        "moveId": "comeuppance"
+      },
+      {
+        "level": 45,
+        "moveId": "foulplay"
+      },
+      {
+        "level": 50,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 56,
+        "moveId": "crunch"
+      },
+      {
+        "level": 62,
+        "moveId": "inferno"
+      }
+    ],
+    "evolutions": []
+  },
+  "kingdra": {
+    "id": "kingdra",
+    "dex": 230,
+    "name": "Kingdra",
+    "primaryType": "Water",
+    "secondaryType": "Dragon",
+    "baseStats": {
+      "hp": 75,
+      "atk": 95,
+      "def": 95,
+      "spa": 95,
+      "spd": 95,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 270,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 3
+    },
+    "spawnLevelMin": 39,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "twister"
+      },
+      {
+        "level": 1,
+        "moveId": "whirlpool"
+      },
+      {
+        "level": 15,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 20,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 25,
+        "moveId": "bubblebeam"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 37,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 44,
+        "moveId": "dragonpulse"
+      },
+      {
         "level": 51,
-        "moveId": "earthquake"
+        "moveId": "hydropump"
       },
       {
         "level": 58,
-        "moveId": "blizzard"
+        "moveId": "dragondance"
       },
       {
         "level": 65,
-        "moveId": "thrash"
+        "moveId": "raindance"
+      },
+      {
+        "level": 72,
+        "moveId": "wavecrash"
+      }
+    ],
+    "evolutions": []
+  },
+  "phanpy": {
+    "id": "phanpy",
+    "dex": 231,
+    "name": "Phanpy",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 90,
+      "atk": 60,
+      "def": 60,
+      "spa": 40,
+      "spd": 40,
+      "spe": 40
+    },
+    "catchRate": 120,
+    "baseExp": 66,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 0.9
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 6,
+        "moveId": "flail"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 15,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 19,
+        "moveId": "endure"
+      },
+      {
+        "level": 24,
+        "moveId": "slam"
+      },
+      {
+        "level": 28,
+        "moveId": "takedown"
+      },
+      {
+        "level": 33,
+        "moveId": "charm"
+      },
+      {
+        "level": 37,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 42,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "donphan",
+        "level": 25
+      }
+    ]
+  },
+  "donphan": {
+    "id": "donphan",
+    "dex": 232,
+    "name": "Donphan",
+    "primaryType": "Ground",
+    "baseStats": {
+      "hp": 90,
+      "atk": 120,
+      "def": 120,
+      "spa": 60,
+      "spd": 60,
+      "spe": 50
+    },
+    "catchRate": 60,
+    "baseExp": 175,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.5
+    },
+    "spawnLevelMin": 25,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 1,
+        "moveId": "magnitude"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 6,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 10,
+        "moveId": "rollout"
+      },
+      {
+        "level": 15,
+        "moveId": "assurance"
+      },
+      {
+        "level": 19,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 24,
+        "moveId": "slam"
+      },
+      {
+        "level": 30,
+        "moveId": "stompingtantrum"
+      },
+      {
+        "level": 37,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 43,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 50,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  "porygon2": {
+    "id": "porygon2",
+    "dex": 233,
+    "name": "Porygon2",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 85,
+      "atk": 80,
+      "def": 90,
+      "spa": 105,
+      "spd": 95,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 180,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.4
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "conversion"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 1,
+        "moveId": "recycle"
+      },
+      {
+        "level": 1,
+        "moveId": "magiccoat"
+      },
+      {
+        "level": 1,
+        "moveId": "sharpen"
+      },
+      {
+        "level": 15,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 20,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "conversion2"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "recover"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 45,
+        "moveId": "triattack"
+      },
+      {
+        "level": 50,
+        "moveId": "lockon"
+      },
+      {
+        "level": 55,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 60,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "porygonz",
+        "item": "livingrealms:link_cable"
+      }
+    ]
+  },
+  "stantler": {
+    "id": "stantler",
+    "dex": 234,
+    "name": "Stantler",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 73,
+      "atk": 95,
+      "def": 62,
+      "spa": 85,
+      "spd": 65,
+      "spe": 85
+    },
+    "catchRate": 45,
+    "baseExp": 163,
+    "baseScale": 1.2,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.65
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 1,
+        "moveId": "jumpkick"
+      },
+      {
+        "level": 1,
+        "moveId": "captivate"
+      },
+      {
+        "level": 3,
+        "moveId": "leer"
+      },
+      {
+        "level": 7,
+        "moveId": "astonish"
+      },
+      {
+        "level": 10,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 13,
+        "moveId": "stomp"
+      },
+      {
+        "level": 16,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 21,
+        "moveId": "psyshieldbash"
+      },
+      {
+        "level": 23,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 27,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 32,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 37,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 49,
+        "moveId": "imprison"
+      },
+      {
+        "level": 55,
+        "moveId": "doubleedge"
+      }
+    ],
+    "evolutions": []
+  },
+  "smeargle": {
+    "id": "smeargle",
+    "dex": 235,
+    "name": "Smeargle",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 55,
+      "atk": 20,
+      "def": 35,
+      "spa": 20,
+      "spd": 45,
+      "spe": 75
+    },
+    "catchRate": 45,
+    "baseExp": 88,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.8
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "sketch"
+      }
+    ],
+    "evolutions": []
+  },
+  "tyrogue": {
+    "id": "tyrogue",
+    "dex": 236,
+    "name": "Tyrogue",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 35,
+      "atk": 35,
+      "def": 35,
+      "spa": 35,
+      "spd": 35,
+      "spe": 35
+    },
+    "catchRate": 75,
+    "baseExp": 42,
+    "baseScale": 0.5,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.45
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 21,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "hitmonchan",
+        "level": 20
+      },
+      {
+        "targetId": "hitmonlee",
+        "level": 20
+      },
+      {
+        "targetId": "hitmontop",
+        "level": 20
+      }
+    ]
+  },
+  "hitmontop": {
+    "id": "hitmontop",
+    "dex": 237,
+    "name": "Hitmontop",
+    "primaryType": "Fighting",
+    "baseStats": {
+      "hp": 50,
+      "atk": 95,
+      "def": 95,
+      "spa": 35,
+      "spd": 110,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 159,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.4
+    },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 46,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "rollingkick"
+      },
+      {
+        "level": 1,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "triplekick"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 4,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 8,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 16,
+        "moveId": "rapidspin"
+      },
+      {
+        "level": 21,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 21,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 24,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 28,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "dig"
+      },
+      {
+        "level": 36,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 40,
+        "moveId": "counter"
+      },
+      {
+        "level": 44,
+        "moveId": "endeavor"
+      }
+    ],
+    "evolutions": []
+  },
+  "smoochum": {
+    "id": "smoochum",
+    "dex": 238,
+    "name": "Smoochum",
+    "primaryType": "Ice",
+    "secondaryType": "Psychic",
+    "baseStats": {
+      "hp": 45,
+      "atk": 30,
+      "def": 15,
+      "spa": 85,
+      "spd": 65,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseExp": 61,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.2
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "lick"
+      },
+      {
+        "level": 4,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 8,
+        "moveId": "copycat"
+      },
+      {
+        "level": 12,
+        "moveId": "confusion"
+      },
+      {
+        "level": 16,
+        "moveId": "covet"
+      },
+      {
+        "level": 20,
+        "moveId": "sing"
+      },
+      {
+        "level": 24,
+        "moveId": "faketears"
+      },
+      {
+        "level": 28,
+        "moveId": "icepunch"
+      },
+      {
+        "level": 32,
+        "moveId": "psychic"
+      },
+      {
+        "level": 36,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 40,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 44,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 48,
+        "moveId": "blizzard"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "jynx",
+        "level": 30
+      }
+    ]
+  },
+  "elekid": {
+    "id": "elekid",
+    "dex": 239,
+    "name": "Elekid",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 45,
+      "atk": 63,
+      "def": 37,
+      "spa": 65,
+      "spd": 55,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 72,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.5,
+      "height": 0.7
+    },
+    "spawnLevelMin": 11,
+    "spawnLevelMax": 36,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 4,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 8,
+        "moveId": "charge"
+      },
+      {
+        "level": 12,
+        "moveId": "swift"
+      },
+      {
+        "level": 16,
+        "moveId": "shockwave"
+      },
+      {
+        "level": 20,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 32,
+        "moveId": "discharge"
+      },
+      {
+        "level": 36,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 40,
+        "moveId": "thunderbolt"
+      },
+      {
+        "level": 44,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 48,
+        "moveId": "thunder"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "electabuzz",
+        "level": 30
+      }
+    ]
+  },
+  "magby": {
+    "id": "magby",
+    "dex": 240,
+    "name": "Magby",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 45,
+      "atk": 75,
+      "def": 37,
+      "spa": 70,
+      "spd": 55,
+      "spe": 83
+    },
+    "catchRate": 45,
+    "baseExp": 73,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.2
+    },
+    "spawnLevelMin": 12,
+    "spawnLevelMax": 37,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 4,
+        "moveId": "ember"
+      },
+      {
+        "level": 8,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 20,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 24,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 28,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 32,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 36,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 40,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 44,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 48,
+        "moveId": "fireblast"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "magmar",
+        "level": 30
+      }
+    ]
+  },
+  "miltank": {
+    "id": "miltank",
+    "dex": 241,
+    "name": "Miltank",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 95,
+      "atk": 80,
+      "def": 105,
+      "spa": 40,
+      "spd": 70,
+      "spe": 100
+    },
+    "catchRate": 45,
+    "baseExp": 172,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 1.1,
+      "height": 2
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "wakeupslap"
+      },
+      {
+        "level": 5,
+        "moveId": "rollout"
+      },
+      {
+        "level": 10,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 15,
+        "moveId": "stomp"
+      },
+      {
+        "level": 20,
+        "moveId": "healbell"
+      },
+      {
+        "level": 25,
+        "moveId": "headbutt"
+      },
+      {
+        "level": 30,
+        "moveId": "zenheadbutt"
+      },
+      {
+        "level": 35,
+        "moveId": "milkdrink"
+      },
+      {
+        "level": 40,
+        "moveId": "bodyslam"
+      },
+      {
+        "level": 45,
+        "moveId": "playrough"
+      },
+      {
+        "level": 50,
+        "moveId": "charm"
+      },
+      {
+        "level": 55,
+        "moveId": "highhorsepower"
+      }
+    ],
+    "evolutions": []
+  },
+  "blissey": {
+    "id": "blissey",
+    "dex": 242,
+    "name": "Blissey",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 255,
+      "atk": 10,
+      "def": 10,
+      "spa": 75,
+      "spd": 135,
+      "spe": 55
+    },
+    "catchRate": 30,
+    "baseExp": 635,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.3,
+      "height": 1.7
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleslap"
+      },
+      {
+        "level": 1,
+        "moveId": "minimize"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "eggbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 4,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 8,
+        "moveId": "echoedvoice"
+      },
+      {
+        "level": 12,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 16,
+        "moveId": "sing"
+      },
+      {
+        "level": 20,
+        "moveId": "fling"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 28,
+        "moveId": "healpulse"
+      },
+      {
+        "level": 32,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 36,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 40,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 44,
+        "moveId": "softboiled"
+      },
+      {
+        "level": 48,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 52,
+        "moveId": "healingwish"
       }
     ],
     "evolutions": []
@@ -8937,6 +53460,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 0.95
     },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
     "learnset": [
       {
         "level": 1,
@@ -9035,6 +53560,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1,
       "height": 1.65
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -9137,6 +53664,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 2,
       "height": 3.16
     },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -9233,6 +53762,1208 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "lugia": {
+    "id": "lugia",
+    "dex": 249,
+    "name": "Lugia",
+    "primaryType": "Psychic",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 106,
+      "atk": 90,
+      "def": 130,
+      "spa": 90,
+      "spd": 154,
+      "spe": 110
+    },
+    "catchRate": 3,
+    "baseExp": 340,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 4.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 1,
+        "moveId": "weatherball"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 9,
+        "moveId": "mist"
+      },
+      {
+        "level": 18,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 27,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 36,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 45,
+        "moveId": "recover"
+      },
+      {
+        "level": 54,
+        "moveId": "aeroblast"
+      },
+      {
+        "level": 63,
+        "moveId": "raindance"
+      },
+      {
+        "level": 72,
+        "moveId": "hydropump"
+      },
+      {
+        "level": 81,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 90,
+        "moveId": "skyattack"
+      }
+    ],
+    "evolutions": []
+  },
+  "hooh": {
+    "id": "hooh",
+    "dex": 250,
+    "name": "Ho-Oh",
+    "primaryType": "Fire",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 106,
+      "atk": 130,
+      "def": 90,
+      "spa": 110,
+      "spd": 154,
+      "spe": 90
+    },
+    "catchRate": 3,
+    "baseExp": 340,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.75,
+      "height": 3.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 18,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "whirlwind"
+      },
+      {
+        "level": 1,
+        "moveId": "weatherball"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "naturalgift"
+      },
+      {
+        "level": 9,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 18,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 27,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 36,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 45,
+        "moveId": "recover"
+      },
+      {
+        "level": 54,
+        "moveId": "sacredfire"
+      },
+      {
+        "level": 63,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 72,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 81,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 90,
+        "moveId": "skyattack"
+      },
+      {
+        "level": 99,
+        "moveId": "burnup"
+      }
+    ],
+    "evolutions": []
+  },
+  "treecko": {
+    "id": "treecko",
+    "dex": 252,
+    "name": "Treecko",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 65,
+      "spd": 55,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.72,
+      "height": 1.5
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 3,
+        "moveId": "leafage"
+      },
+      {
+        "level": 6,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 9,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 18,
+        "moveId": "assurance"
+      },
+      {
+        "level": 21,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 24,
+        "moveId": "slam"
+      },
+      {
+        "level": 27,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 30,
+        "moveId": "energyball"
+      },
+      {
+        "level": 33,
+        "moveId": "screech"
+      },
+      {
+        "level": 36,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 39,
+        "moveId": "leafstorm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "grovyle",
+        "level": 16
+      }
+    ]
+  },
+  "grovyle": {
+    "id": "grovyle",
+    "dex": 253,
+    "name": "Grovyle",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 45,
+      "spa": 85,
+      "spd": 65,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 1,
+      "height": 1.6
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 1,
+        "moveId": "energyball"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 9,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 20,
+        "moveId": "assurance"
+      },
+      {
+        "level": 25,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 30,
+        "moveId": "slam"
+      },
+      {
+        "level": 35,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 40,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 45,
+        "moveId": "screech"
+      },
+      {
+        "level": 50,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 55,
+        "moveId": "leafstorm"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "sceptile",
+        "level": 36
+      }
+    ]
+  },
+  "sceptile": {
+    "id": "sceptile",
+    "dex": 254,
+    "name": "Sceptile",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 70,
+      "atk": 85,
+      "def": 65,
+      "spa": 105,
+      "spd": 85,
+      "spe": 120
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1,
+      "height": 2.2
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "energyball"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 1,
+        "moveId": "shedtail"
+      },
+      {
+        "level": 5,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 20,
+        "moveId": "assurance"
+      },
+      {
+        "level": 25,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 30,
+        "moveId": "slam"
+      },
+      {
+        "level": 35,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 42,
+        "moveId": "screech"
+      },
+      {
+        "level": 49,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 56,
+        "moveId": "leafstorm"
+      }
+    ],
+    "evolutions": []
+  },
+  "torchic": {
+    "id": "torchic",
+    "dex": 255,
+    "name": "Torchic",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 45,
+      "atk": 60,
+      "def": 40,
+      "spa": 70,
+      "spd": 50,
+      "spe": 45
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 3,
+        "moveId": "ember"
+      },
+      {
+        "level": 6,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 9,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 18,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 21,
+        "moveId": "slash"
+      },
+      {
+        "level": 24,
+        "moveId": "bounce"
+      },
+      {
+        "level": 27,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 30,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 33,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 36,
+        "moveId": "reversal"
+      },
+      {
+        "level": 39,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "combusken",
+        "level": 16
+      }
+    ]
+  },
+  "combusken": {
+    "id": "combusken",
+    "dex": 256,
+    "name": "Combusken",
+    "primaryType": "Fire",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 60,
+      "atk": 85,
+      "def": 60,
+      "spa": 85,
+      "spd": 60,
+      "spe": 55
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.8,
+      "height": 1.65
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 1,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 9,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 20,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 25,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "bounce"
+      },
+      {
+        "level": 35,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 40,
+        "moveId": "blazekick"
+      },
+      {
+        "level": 45,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 50,
+        "moveId": "reversal"
+      },
+      {
+        "level": 55,
+        "moveId": "flareblitz"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "blaziken",
+        "level": 36
+      }
+    ]
+  },
+  "blaziken": {
+    "id": "blaziken",
+    "dex": 257,
+    "name": "Blaziken",
+    "primaryType": "Fire",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 70,
+      "spa": 110,
+      "spd": 70,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.4,
+      "height": 3.25
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "doublekick"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "blazekick"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 1,
+        "moveId": "highjumpkick"
+      },
+      {
+        "level": 1,
+        "moveId": "closecombat"
+      },
+      {
+        "level": 1,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrormove"
+      },
+      {
+        "level": 9,
+        "moveId": "flamecharge"
+      },
+      {
+        "level": 12,
+        "moveId": "detect"
+      },
+      {
+        "level": 15,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 20,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 25,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "bounce"
+      },
+      {
+        "level": 35,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 42,
+        "moveId": "bulkup"
+      },
+      {
+        "level": 49,
+        "moveId": "reversal"
+      },
+      {
+        "level": 56,
+        "moveId": "flareblitz"
+      },
+      {
+        "level": 63,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  "mudkip": {
+    "id": "mudkip",
+    "dex": 258,
+    "name": "Mudkip",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 50,
+      "atk": 70,
+      "def": 50,
+      "spa": 50,
+      "spd": 50,
+      "spe": 40
+    },
+    "catchRate": 45,
+    "baseExp": 62,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 0.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 3,
+        "moveId": "watergun"
+      },
+      {
+        "level": 6,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 9,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 12,
+        "moveId": "protect"
+      },
+      {
+        "level": 15,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 18,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 21,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 24,
+        "moveId": "takedown"
+      },
+      {
+        "level": 27,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 30,
+        "moveId": "surf"
+      },
+      {
+        "level": 33,
+        "moveId": "screech"
+      },
+      {
+        "level": 36,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 39,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "marshtomp",
+        "level": 16
+      }
+    ]
+  },
+  "marshtomp": {
+    "id": "marshtomp",
+    "dex": 259,
+    "name": "Marshtomp",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 70,
+      "atk": 85,
+      "def": 70,
+      "spa": 60,
+      "spd": 70,
+      "spe": 50
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.4
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 1,
+        "moveId": "surf"
+      },
+      {
+        "level": 1,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 9,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 12,
+        "moveId": "protect"
+      },
+      {
+        "level": 15,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 20,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 25,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 30,
+        "moveId": "takedown"
+      },
+      {
+        "level": 35,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 40,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 45,
+        "moveId": "screech"
+      },
+      {
+        "level": 50,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 55,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "swampert",
+        "level": 36
+      }
+    ]
+  },
+  "swampert": {
+    "id": "swampert",
+    "dex": 260,
+    "name": "Swampert",
+    "primaryType": "Water",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 100,
+      "atk": 110,
+      "def": 90,
+      "spa": 85,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 268,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.6,
+      "height": 2
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "bide"
+      },
+      {
+        "level": 1,
+        "moveId": "mudshot"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "surf"
+      },
+      {
+        "level": 1,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 9,
+        "moveId": "rockthrow"
+      },
+      {
+        "level": 12,
+        "moveId": "protect"
+      },
+      {
+        "level": 15,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 20,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 25,
+        "moveId": "rockslide"
+      },
+      {
+        "level": 30,
+        "moveId": "takedown"
+      },
+      {
+        "level": 35,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 42,
+        "moveId": "muddywater"
+      },
+      {
+        "level": 49,
+        "moveId": "screech"
+      },
+      {
+        "level": 56,
+        "moveId": "endeavor"
+      },
+      {
+        "level": 63,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
   "ralts": {
     "id": "ralts",
     "dex": 280,
@@ -9254,6 +54985,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.5,
       "height": 0.9
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 20,
     "learnset": [
       {
         "level": 1,
@@ -9348,6 +55081,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.5,
       "height": 1.4
     },
+    "spawnLevelMin": 20,
+    "spawnLevelMax": 29,
     "learnset": [
       {
         "level": 1,
@@ -9418,6 +55153,10 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       {
         "targetId": "gardevoir",
         "level": 30
+      },
+      {
+        "targetId": "gallade",
+        "item": "livingrealms:dawn_stone"
       }
     ]
   },
@@ -9442,6 +55181,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.6,
       "height": 2.2
     },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -9559,6 +55300,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.5,
       "height": 0.7
     },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
     "learnset": [
       {
         "level": 1,
@@ -9657,6 +55400,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.1,
       "height": 0.7
     },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 43,
     "learnset": [
       {
         "level": 1,
@@ -9755,6 +55500,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.4,
       "height": 3.1
     },
+    "spawnLevelMin": 42,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -9847,6 +55594,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.8,
       "height": 0.9
     },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
     "learnset": [
       {
         "level": 1,
@@ -9937,6 +55686,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.7,
       "height": 0.8
     },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 40,
     "learnset": [
       {
         "level": 1,
@@ -10075,6 +55826,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.85,
       "height": 3.2
     },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -10203,6 +55956,1976 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "absol": {
+    "id": "absol",
+    "dex": 359,
+    "name": "Absol",
+    "primaryType": "Dark",
+    "baseStats": {
+      "hp": 65,
+      "atk": 130,
+      "def": 60,
+      "spa": 75,
+      "spd": 60,
+      "spe": 75
+    },
+    "catchRate": 30,
+    "baseExp": 163,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.2,
+      "height": 2.1
+    },
+    "spawnLevelMin": 22,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "feint"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "razorwind"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "mefirst"
+      },
+      {
+        "level": 5,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 10,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 15,
+        "moveId": "detect"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 25,
+        "moveId": "slash"
+      },
+      {
+        "level": 30,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 35,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 40,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 45,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 50,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 55,
+        "moveId": "perishsong"
+      }
+    ],
+    "evolutions": []
+  },
+  "roserade": {
+    "id": "roserade",
+    "dex": 407,
+    "name": "Roserade",
+    "primaryType": "Grass",
+    "secondaryType": "Poison",
+    "baseStats": {
+      "hp": 60,
+      "atk": 70,
+      "def": 65,
+      "spa": 125,
+      "spd": 105,
+      "spe": 90
+    },
+    "catchRate": 75,
+    "baseExp": 258,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1.75
+    },
+    "spawnLevelMin": 35,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "megadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetscent"
+      },
+      {
+        "level": 1,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 1,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 1,
+        "moveId": "worryseed"
+      },
+      {
+        "level": 1,
+        "moveId": "venomdrench"
+      },
+      {
+        "level": 1,
+        "moveId": "grassyterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 1,
+        "moveId": "toxicspikes"
+      },
+      {
+        "level": 1,
+        "moveId": "toxic"
+      },
+      {
+        "level": 1,
+        "moveId": "petalblizzard"
+      },
+      {
+        "level": 1,
+        "moveId": "aromatherapy"
+      },
+      {
+        "level": 1,
+        "moveId": "ingrain"
+      },
+      {
+        "level": 1,
+        "moveId": "petaldance"
+      },
+      {
+        "level": 1,
+        "moveId": "absorb"
+      },
+      {
+        "level": 1,
+        "moveId": "growth"
+      },
+      {
+        "level": 1,
+        "moveId": "stunspore"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "watersport"
+      }
+    ],
+    "evolutions": []
+  },
+  "ambipom": {
+    "id": "ambipom",
+    "dex": 424,
+    "name": "Ambipom",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 66,
+      "spa": 60,
+      "spd": 66,
+      "spe": 115
+    },
+    "catchRate": 45,
+    "baseExp": 169,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2
+    },
+    "spawnLevelMin": 32,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 11,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 15,
+        "moveId": "tickle"
+      },
+      {
+        "level": 18,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 22,
+        "moveId": "swift"
+      },
+      {
+        "level": 25,
+        "moveId": "screech"
+      },
+      {
+        "level": 29,
+        "moveId": "agility"
+      },
+      {
+        "level": 32,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "fling"
+      },
+      {
+        "level": 39,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 43,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "mismagius": {
+    "id": "mismagius",
+    "dex": 429,
+    "name": "Mismagius",
+    "primaryType": "Ghost",
+    "baseStats": {
+      "hp": 60,
+      "atk": 60,
+      "def": 60,
+      "spa": 105,
+      "spd": 105,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseExp": 173,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1,
+      "height": 2.2
+    },
+    "spawnLevelMin": 39,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 1,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "psywave"
+      },
+      {
+        "level": 1,
+        "moveId": "spite"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "mysticalfire"
+      },
+      {
+        "level": 1,
+        "moveId": "powergem"
+      },
+      {
+        "level": 1,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 1,
+        "moveId": "meanlook"
+      },
+      {
+        "level": 1,
+        "moveId": "perishsong"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      }
+    ],
+    "evolutions": []
+  },
+  "honchkrow": {
+    "id": "honchkrow",
+    "dex": 430,
+    "name": "Honchkrow",
+    "primaryType": "Dark",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 100,
+      "atk": 125,
+      "def": 52,
+      "spa": 105,
+      "spd": 52,
+      "spe": 71
+    },
+    "catchRate": 30,
+    "baseExp": 177,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.1,
+      "height": 1.55
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "haze"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 1,
+        "moveId": "quash"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 25,
+        "moveId": "swagger"
+      },
+      {
+        "level": 35,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 45,
+        "moveId": "foulplay"
+      },
+      {
+        "level": 55,
+        "moveId": "darkpulse"
+      },
+      {
+        "level": 65,
+        "moveId": "comeuppance"
+      }
+    ],
+    "evolutions": []
+  },
+  "weavile": {
+    "id": "weavile",
+    "dex": 461,
+    "name": "Weavile",
+    "primaryType": "Dark",
+    "secondaryType": "Ice",
+    "baseStats": {
+      "hp": 70,
+      "atk": 120,
+      "def": 65,
+      "spa": 45,
+      "spd": 85,
+      "spe": 125
+    },
+    "catchRate": 45,
+    "baseExp": 179,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.55,
+      "height": 1.35
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "embargo"
+      },
+      {
+        "level": 1,
+        "moveId": "revenge"
+      },
+      {
+        "level": 1,
+        "moveId": "assurance"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "taunt"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 1,
+        "moveId": "beatup"
+      },
+      {
+        "level": 1,
+        "moveId": "agility"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 1,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 18,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 24,
+        "moveId": "icywind"
+      },
+      {
+        "level": 30,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 36,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 42,
+        "moveId": "fling"
+      },
+      {
+        "level": 48,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 54,
+        "moveId": "screech"
+      },
+      {
+        "level": 60,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 66,
+        "moveId": "darkpulse"
+      }
+    ],
+    "evolutions": []
+  },
+  "magnezone": {
+    "id": "magnezone",
+    "dex": 462,
+    "name": "Magnezone",
+    "primaryType": "Electric",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 115,
+      "spa": 130,
+      "spd": 90,
+      "spe": 60
+    },
+    "catchRate": 30,
+    "baseExp": 268,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.5,
+      "height": 1.6
+    },
+    "spawnLevelMin": 42,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "mirrorcoat"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "mirrorshot"
+      },
+      {
+        "level": 1,
+        "moveId": "magneticflux"
+      },
+      {
+        "level": 1,
+        "moveId": "electricterrain"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 12,
+        "moveId": "electroball"
+      },
+      {
+        "level": 16,
+        "moveId": "gyroball"
+      },
+      {
+        "level": 20,
+        "moveId": "spark"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 34,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 46,
+        "moveId": "metalsound"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "lockon"
+      },
+      {
+        "level": 64,
+        "moveId": "zapcannon"
+      }
+    ],
+    "evolutions": []
+  },
+  "rhyperior": {
+    "id": "rhyperior",
+    "dex": 464,
+    "name": "Rhyperior",
+    "primaryType": "Ground",
+    "secondaryType": "Rock",
+    "baseStats": {
+      "hp": 115,
+      "atk": 140,
+      "def": 130,
+      "spa": 55,
+      "spd": 55,
+      "spe": 40
+    },
+    "catchRate": 30,
+    "baseExp": 268,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.8,
+      "height": 2.5
+    },
+    "spawnLevelMin": 44,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "hammerarm"
+      },
+      {
+        "level": 1,
+        "moveId": "chipaway"
+      },
+      {
+        "level": 1,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 1,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 15,
+        "moveId": "hornattack"
+      },
+      {
+        "level": 20,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 25,
+        "moveId": "stomp"
+      },
+      {
+        "level": 30,
+        "moveId": "rockblast"
+      },
+      {
+        "level": 35,
+        "moveId": "drillrun"
+      },
+      {
+        "level": 40,
+        "moveId": "takedown"
+      },
+      {
+        "level": 47,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 54,
+        "moveId": "stoneedge"
+      },
+      {
+        "level": 61,
+        "moveId": "megahorn"
+      },
+      {
+        "level": 68,
+        "moveId": "horndrill"
+      },
+      {
+        "level": 75,
+        "moveId": "rockwrecker"
+      }
+    ],
+    "evolutions": []
+  },
+  "electivire": {
+    "id": "electivire",
+    "dex": 466,
+    "name": "Electivire",
+    "primaryType": "Electric",
+    "baseStats": {
+      "hp": 75,
+      "atk": 123,
+      "def": 67,
+      "spa": 95,
+      "spd": 85,
+      "spe": 95
+    },
+    "catchRate": 30,
+    "baseExp": 270,
+    "baseScale": 1.35,
+    "hitbox": {
+      "width": 1,
+      "height": 2.1
+    },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 1,
+        "moveId": "iondeluge"
+      },
+      {
+        "level": 1,
+        "moveId": "charge"
+      },
+      {
+        "level": 12,
+        "moveId": "swift"
+      },
+      {
+        "level": 16,
+        "moveId": "shockwave"
+      },
+      {
+        "level": 20,
+        "moveId": "thunderwave"
+      },
+      {
+        "level": 24,
+        "moveId": "screech"
+      },
+      {
+        "level": 28,
+        "moveId": "thunderpunch"
+      },
+      {
+        "level": 34,
+        "moveId": "discharge"
+      },
+      {
+        "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "thunderbolt"
+      },
+      {
+        "level": 52,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 58,
+        "moveId": "thunder"
+      },
+      {
+        "level": 64,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  "magmortar": {
+    "id": "magmortar",
+    "dex": 467,
+    "name": "Magmortar",
+    "primaryType": "Fire",
+    "baseStats": {
+      "hp": 75,
+      "atk": 95,
+      "def": 67,
+      "spa": 125,
+      "spd": 95,
+      "spe": 83
+    },
+    "catchRate": 30,
+    "baseExp": 270,
+    "baseScale": 1.175,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.1
+    },
+    "spawnLevelMin": 45,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "smog"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "ember"
+      },
+      {
+        "level": 1,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "flameburst"
+      },
+      {
+        "level": 12,
+        "moveId": "clearsmog"
+      },
+      {
+        "level": 16,
+        "moveId": "flamewheel"
+      },
+      {
+        "level": 20,
+        "moveId": "confuseray"
+      },
+      {
+        "level": 24,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 28,
+        "moveId": "firepunch"
+      },
+      {
+        "level": 34,
+        "moveId": "lavaplume"
+      },
+      {
+        "level": 40,
+        "moveId": "lowkick"
+      },
+      {
+        "level": 46,
+        "moveId": "flamethrower"
+      },
+      {
+        "level": 52,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 58,
+        "moveId": "fireblast"
+      },
+      {
+        "level": 64,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  "togekiss": {
+    "id": "togekiss",
+    "dex": 468,
+    "name": "Togekiss",
+    "primaryType": "Fairy",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 85,
+      "atk": 50,
+      "def": 95,
+      "spa": 120,
+      "spd": 115,
+      "spe": 80
+    },
+    "catchRate": 30,
+    "baseExp": 273,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.7,
+      "height": 1.7
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "skyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "extremespeed"
+      },
+      {
+        "level": 1,
+        "moveId": "aurasphere"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 1,
+        "moveId": "safeguard"
+      },
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "lastresort"
+      },
+      {
+        "level": 1,
+        "moveId": "afteryou"
+      },
+      {
+        "level": 1,
+        "moveId": "triattack"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "yawn"
+      },
+      {
+        "level": 1,
+        "moveId": "metronome"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "followme"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "wish"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 1,
+        "moveId": "bestow"
+      }
+    ],
+    "evolutions": []
+  },
+  "yanmega": {
+    "id": "yanmega",
+    "dex": 469,
+    "name": "Yanmega",
+    "primaryType": "Bug",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 86,
+      "atk": 76,
+      "def": 86,
+      "spa": 116,
+      "spd": 56,
+      "spe": 95
+    },
+    "catchRate": 30,
+    "baseExp": 180,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1.4,
+      "height": 0.6
+    },
+    "spawnLevelMin": 33,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 1,
+        "moveId": "sonicboom"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "airslash"
+      },
+      {
+        "level": 1,
+        "moveId": "bugbuzz"
+      },
+      {
+        "level": 1,
+        "moveId": "silverwind"
+      },
+      {
+        "level": 1,
+        "moveId": "gust"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "wingattack"
+      },
+      {
+        "level": 14,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 17,
+        "moveId": "detect"
+      },
+      {
+        "level": 22,
+        "moveId": "supersonic"
+      },
+      {
+        "level": 27,
+        "moveId": "uproar"
+      },
+      {
+        "level": 30,
+        "moveId": "bugbite"
+      },
+      {
+        "level": 33,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 38,
+        "moveId": "feint"
+      },
+      {
+        "level": 43,
+        "moveId": "slash"
+      },
+      {
+        "level": 46,
+        "moveId": "screech"
+      },
+      {
+        "level": 49,
+        "moveId": "uturn"
+      }
+    ],
+    "evolutions": []
+  },
+  "leafeon": {
+    "id": "leafeon",
+    "dex": 470,
+    "name": "Leafeon",
+    "primaryType": "Grass",
+    "baseStats": {
+      "hp": 65,
+      "atk": 110,
+      "def": 130,
+      "spa": 60,
+      "spd": 65,
+      "spe": 95
+    },
+    "catchRate": 45,
+    "baseExp": 184,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 1,
+        "moveId": "grasswhistle"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "takedown"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 10,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 15,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 20,
+        "moveId": "leechseed"
+      },
+      {
+        "level": 25,
+        "moveId": "magicalleaf"
+      },
+      {
+        "level": 30,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 35,
+        "moveId": "sunnyday"
+      },
+      {
+        "level": 40,
+        "moveId": "gigadrain"
+      },
+      {
+        "level": 45,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 50,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 55,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "glaceon": {
+    "id": "glaceon",
+    "dex": 471,
+    "name": "Glaceon",
+    "primaryType": "Ice",
+    "baseStats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 110,
+      "spa": 130,
+      "spd": 95,
+      "spe": 65
+    },
+    "catchRate": 45,
+    "baseExp": 184,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.3
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "icywind"
+      },
+      {
+        "level": 1,
+        "moveId": "barrier"
+      },
+      {
+        "level": 1,
+        "moveId": "swift"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "takedown"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 10,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 15,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 20,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 25,
+        "moveId": "bite"
+      },
+      {
+        "level": 30,
+        "moveId": "icefang"
+      },
+      {
+        "level": 35,
+        "moveId": "snowscape"
+      },
+      {
+        "level": 40,
+        "moveId": "freezedry"
+      },
+      {
+        "level": 45,
+        "moveId": "mirrorcoat"
+      },
+      {
+        "level": 50,
+        "moveId": "blizzard"
+      },
+      {
+        "level": 55,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "gliscor": {
+    "id": "gliscor",
+    "dex": 472,
+    "name": "Gliscor",
+    "primaryType": "Ground",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 75,
+      "atk": 95,
+      "def": 125,
+      "spa": 45,
+      "spd": 75,
+      "spe": 95
+    },
+    "catchRate": 30,
+    "baseExp": 179,
+    "baseScale": 0.9,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.5
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "thunderfang"
+      },
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "firefang"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonjab"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "harden"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 1,
+        "moveId": "skyuppercut"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "poisonsting"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 13,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 16,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 19,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 22,
+        "moveId": "acrobatics"
+      },
+      {
+        "level": 27,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 30,
+        "moveId": "uturn"
+      },
+      {
+        "level": 35,
+        "moveId": "screech"
+      },
+      {
+        "level": 40,
+        "moveId": "xscissor"
+      },
+      {
+        "level": 45,
+        "moveId": "crabhammer"
+      },
+      {
+        "level": 50,
+        "moveId": "swordsdance"
+      }
+    ],
+    "evolutions": []
+  },
+  "mamoswine": {
+    "id": "mamoswine",
+    "dex": 473,
+    "name": "Mamoswine",
+    "primaryType": "Ice",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 110,
+      "atk": 130,
+      "def": 80,
+      "spa": 70,
+      "spd": 60,
+      "spe": 80
+    },
+    "catchRate": 50,
+    "baseExp": 265,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2.7,
+      "height": 3.5
+    },
+    "spawnLevelMin": 40,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "ancientpower"
+      },
+      {
+        "level": 1,
+        "moveId": "peck"
+      },
+      {
+        "level": 1,
+        "moveId": "odorsleuth"
+      },
+      {
+        "level": 1,
+        "moveId": "mudsport"
+      },
+      {
+        "level": 1,
+        "moveId": "powdersnow"
+      },
+      {
+        "level": 1,
+        "moveId": "mudslap"
+      },
+      {
+        "level": 1,
+        "moveId": "mudbomb"
+      },
+      {
+        "level": 1,
+        "moveId": "icefang"
+      },
+      {
+        "level": 1,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "flail"
+      },
+      {
+        "level": 15,
+        "moveId": "iceshard"
+      },
+      {
+        "level": 20,
+        "moveId": "mist"
+      },
+      {
+        "level": 25,
+        "moveId": "endure"
+      },
+      {
+        "level": 30,
+        "moveId": "icywind"
+      },
+      {
+        "level": 37,
+        "moveId": "amnesia"
+      },
+      {
+        "level": 44,
+        "moveId": "takedown"
+      },
+      {
+        "level": 51,
+        "moveId": "earthquake"
+      },
+      {
+        "level": 58,
+        "moveId": "blizzard"
+      },
+      {
+        "level": 65,
+        "moveId": "thrash"
+      }
+    ],
+    "evolutions": []
+  },
+  "porygonz": {
+    "id": "porygonz",
+    "dex": 474,
+    "name": "Porygon-Z",
+    "primaryType": "Normal",
+    "baseStats": {
+      "hp": 85,
+      "atk": 80,
+      "def": 70,
+      "spa": 135,
+      "spd": 75,
+      "spe": 90
+    },
+    "catchRate": 30,
+    "baseExp": 268,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.85
+    },
+    "spawnLevelMin": 47,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "trickroom"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "conversion"
+      },
+      {
+        "level": 1,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 1,
+        "moveId": "magnetrise"
+      },
+      {
+        "level": 1,
+        "moveId": "magiccoat"
+      },
+      {
+        "level": 1,
+        "moveId": "recycle"
+      },
+      {
+        "level": 1,
+        "moveId": "defensecurl"
+      },
+      {
+        "level": 1,
+        "moveId": "sharpen"
+      },
+      {
+        "level": 15,
+        "moveId": "thundershock"
+      },
+      {
+        "level": 20,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 25,
+        "moveId": "conversion2"
+      },
+      {
+        "level": 30,
+        "moveId": "agility"
+      },
+      {
+        "level": 35,
+        "moveId": "recover"
+      },
+      {
+        "level": 40,
+        "moveId": "discharge"
+      },
+      {
+        "level": 45,
+        "moveId": "triattack"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 55,
+        "moveId": "lockon"
+      },
+      {
+        "level": 60,
+        "moveId": "zapcannon"
+      },
+      {
+        "level": 65,
+        "moveId": "hyperbeam"
+      }
+    ],
+    "evolutions": []
+  },
+  "gallade": {
+    "id": "gallade",
+    "dex": 475,
+    "name": "Gallade",
+    "primaryType": "Psychic",
+    "secondaryType": "Fighting",
+    "baseStats": {
+      "hp": 68,
+      "atk": 125,
+      "def": 65,
+      "spa": 65,
+      "spd": 115,
+      "spe": 80
+    },
+    "catchRate": 45,
+    "baseExp": 259,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.6,
+      "height": 2.25
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "confusion"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 1,
+        "moveId": "furycutter"
+      },
+      {
+        "level": 1,
+        "moveId": "slash"
+      },
+      {
+        "level": 1,
+        "moveId": "psychic"
+      },
+      {
+        "level": 1,
+        "moveId": "dreameater"
+      },
+      {
+        "level": 1,
+        "moveId": "calmmind"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "hypnosis"
+      },
+      {
+        "level": 1,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 1,
+        "moveId": "imprison"
+      },
+      {
+        "level": 1,
+        "moveId": "psybeam"
+      },
+      {
+        "level": 1,
+        "moveId": "lifedew"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "futuresight"
+      },
+      {
+        "level": 1,
+        "moveId": "sacredsword"
+      },
+      {
+        "level": 1,
+        "moveId": "aquacutter"
+      },
+      {
+        "level": 1,
+        "moveId": "luckychant"
+      },
+      {
+        "level": 9,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 12,
+        "moveId": "feint"
+      },
+      {
+        "level": 15,
+        "moveId": "teleport"
+      },
+      {
+        "level": 18,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 23,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 28,
+        "moveId": "protect"
+      },
+      {
+        "level": 35,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 42,
+        "moveId": "psychocut"
+      },
+      {
+        "level": 49,
+        "moveId": "healpulse"
+      },
+      {
+        "level": 56,
+        "moveId": "quickguard"
+      },
+      {
+        "level": 56,
+        "moveId": "wideguard"
+      },
+      {
+        "level": 63,
+        "moveId": "closecombat"
+      }
+    ],
+    "evolutions": []
+  },
   "riolu": {
     "id": "riolu",
     "dex": 447,
@@ -10223,6 +57946,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.7,
       "height": 1.5
     },
+    "spawnLevelMin": 4,
+    "spawnLevelMax": 29,
     "learnset": [
       {
         "level": 1,
@@ -10322,6 +58047,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.2,
       "height": 2.9
     },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -10442,6 +58169,454 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "gible": {
+    "id": "gible",
+    "dex": 443,
+    "name": "Gible",
+    "primaryType": "Dragon",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 58,
+      "atk": 70,
+      "def": 45,
+      "spa": 40,
+      "spd": 45,
+      "spe": 42
+    },
+    "catchRate": 45,
+    "baseExp": 60,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.93,
+      "height": 0.93
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 6,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 12,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 25,
+        "moveId": "bite"
+      },
+      {
+        "level": 30,
+        "moveId": "slash"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 42,
+        "moveId": "dig"
+      },
+      {
+        "level": 48,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 54,
+        "moveId": "takedown"
+      },
+      {
+        "level": 60,
+        "moveId": "dragonrush"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "gabite",
+        "level": 24
+      }
+    ]
+  },
+  "gabite": {
+    "id": "gabite",
+    "dex": 444,
+    "name": "Gabite",
+    "primaryType": "Dragon",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 68,
+      "atk": 90,
+      "def": 65,
+      "spa": 50,
+      "spd": 55,
+      "spe": 82
+    },
+    "catchRate": 45,
+    "baseExp": 144,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 1,
+      "height": 1.5
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 47,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 27,
+        "moveId": "bite"
+      },
+      {
+        "level": 34,
+        "moveId": "slash"
+      },
+      {
+        "level": 42,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 50,
+        "moveId": "dig"
+      },
+      {
+        "level": 58,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 66,
+        "moveId": "takedown"
+      },
+      {
+        "level": 74,
+        "moveId": "dragonrush"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "garchomp",
+        "level": 48
+      }
+    ]
+  },
+  "garchomp": {
+    "id": "garchomp",
+    "dex": 445,
+    "name": "Garchomp",
+    "primaryType": "Dragon",
+    "secondaryType": "Ground",
+    "baseStats": {
+      "hp": 108,
+      "atk": 130,
+      "def": 95,
+      "spa": 80,
+      "spd": 85,
+      "spe": 102
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 1.1,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.3
+    },
+    "spawnLevelMin": 48,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "sandtomb"
+      },
+      {
+        "level": 1,
+        "moveId": "crunch"
+      },
+      {
+        "level": 1,
+        "moveId": "dualchop"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 18,
+        "moveId": "bulldoze"
+      },
+      {
+        "level": 27,
+        "moveId": "bite"
+      },
+      {
+        "level": 34,
+        "moveId": "slash"
+      },
+      {
+        "level": 42,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 52,
+        "moveId": "dig"
+      },
+      {
+        "level": 62,
+        "moveId": "sandstorm"
+      },
+      {
+        "level": 72,
+        "moveId": "takedown"
+      },
+      {
+        "level": 82,
+        "moveId": "dragonrush"
+      }
+    ],
+    "evolutions": []
+  },
+  "zorua": {
+    "id": "zorua",
+    "dex": 570,
+    "name": "Zorua",
+    "primaryType": "Dark",
+    "baseStats": {
+      "hp": 40,
+      "atk": 65,
+      "def": 40,
+      "spa": 80,
+      "spd": 40,
+      "spe": 65
+    },
+    "catchRate": 75,
+    "baseExp": 66,
+    "baseScale": 0.75,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 8,
+    "spawnLevelMax": 33,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 4,
+        "moveId": "torment"
+      },
+      {
+        "level": 8,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 12,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 16,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 28,
+        "moveId": "faketears"
+      },
+      {
+        "level": 32,
+        "moveId": "agility"
+      },
+      {
+        "level": 36,
+        "moveId": "imprison"
+      },
+      {
+        "level": 40,
+        "moveId": "nightdaze"
+      },
+      {
+        "level": 44,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 48,
+        "moveId": "foulplay"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "zoroark",
+        "level": 30
+      }
+    ]
+  },
+  "zoroark": {
+    "id": "zoroark",
+    "dex": 571,
+    "name": "Zoroark",
+    "primaryType": "Dark",
+    "baseStats": {
+      "hp": 60,
+      "atk": 105,
+      "def": 60,
+      "spa": 120,
+      "spd": 60,
+      "spe": 105
+    },
+    "catchRate": 45,
+    "baseExp": 179,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 1.3,
+      "height": 2.9
+    },
+    "spawnLevelMin": 30,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "uturn"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "pursuit"
+      },
+      {
+        "level": 1,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "torment"
+      },
+      {
+        "level": 1,
+        "moveId": "punishment"
+      },
+      {
+        "level": 12,
+        "moveId": "furyswipes"
+      },
+      {
+        "level": 20,
+        "moveId": "taunt"
+      },
+      {
+        "level": 24,
+        "moveId": "knockoff"
+      },
+      {
+        "level": 28,
+        "moveId": "faketears"
+      },
+      {
+        "level": 34,
+        "moveId": "agility"
+      },
+      {
+        "level": 40,
+        "moveId": "imprison"
+      },
+      {
+        "level": 46,
+        "moveId": "nightdaze"
+      },
+      {
+        "level": 52,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 58,
+        "moveId": "foulplay"
+      }
+    ],
+    "evolutions": []
+  },
   "litwick": {
     "id": "litwick",
     "dex": 607,
@@ -10463,6 +58638,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.6,
       "height": 0.65
     },
+    "spawnLevelMin": 3,
+    "spawnLevelMax": 28,
     "learnset": [
       {
         "level": 1,
@@ -10557,6 +58734,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.1,
       "height": 1.3
     },
+    "spawnLevelMin": 41,
+    "spawnLevelMax": 46,
     "learnset": [
       {
         "level": 1,
@@ -10651,6 +58830,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1.2,
       "height": 1.5
     },
+    "spawnLevelMin": 41,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -10723,6 +58904,1135 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
     ],
     "evolutions": []
   },
+  "axew": {
+    "id": "axew",
+    "dex": 610,
+    "name": "Axew",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 46,
+      "atk": 87,
+      "def": 60,
+      "spa": 30,
+      "spd": 40,
+      "spe": 57
+    },
+    "catchRate": 75,
+    "baseExp": 64,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1
+    },
+    "spawnLevelMin": 7,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 3,
+        "moveId": "bite"
+      },
+      {
+        "level": 6,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 9,
+        "moveId": "assurance"
+      },
+      {
+        "level": 12,
+        "moveId": "taunt"
+      },
+      {
+        "level": 15,
+        "moveId": "slash"
+      },
+      {
+        "level": 18,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 21,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 27,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 30,
+        "moveId": "breakingswipe"
+      },
+      {
+        "level": 33,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 39,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 42,
+        "moveId": "outrage"
+      },
+      {
+        "level": 45,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 48,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "fraxure",
+        "level": 38
+      }
+    ]
+  },
+  "fraxure": {
+    "id": "fraxure",
+    "dex": 611,
+    "name": "Fraxure",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 66,
+      "atk": 117,
+      "def": 70,
+      "spa": 40,
+      "spd": 50,
+      "spe": 67
+    },
+    "catchRate": 60,
+    "baseExp": 144,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 1.2,
+      "height": 1.9
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 9,
+        "moveId": "assurance"
+      },
+      {
+        "level": 12,
+        "moveId": "taunt"
+      },
+      {
+        "level": 15,
+        "moveId": "slash"
+      },
+      {
+        "level": 18,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 21,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 27,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 30,
+        "moveId": "breakingswipe"
+      },
+      {
+        "level": 33,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 41,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 46,
+        "moveId": "outrage"
+      },
+      {
+        "level": 51,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 56,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "haxorus",
+        "level": 48
+      }
+    ]
+  },
+  "haxorus": {
+    "id": "haxorus",
+    "dex": 612,
+    "name": "Haxorus",
+    "primaryType": "Dragon",
+    "baseStats": {
+      "hp": 76,
+      "atk": 147,
+      "def": 90,
+      "spa": 60,
+      "spd": 70,
+      "spe": 97
+    },
+    "catchRate": 45,
+    "baseExp": 270,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 2,
+      "height": 2.9
+    },
+    "spawnLevelMin": 48,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "leer"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonrage"
+      },
+      {
+        "level": 1,
+        "moveId": "falseswipe"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 9,
+        "moveId": "assurance"
+      },
+      {
+        "level": 12,
+        "moveId": "taunt"
+      },
+      {
+        "level": 15,
+        "moveId": "slash"
+      },
+      {
+        "level": 18,
+        "moveId": "dragonclaw"
+      },
+      {
+        "level": 21,
+        "moveId": "scaryface"
+      },
+      {
+        "level": 24,
+        "moveId": "crunch"
+      },
+      {
+        "level": 27,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 30,
+        "moveId": "breakingswipe"
+      },
+      {
+        "level": 33,
+        "moveId": "focusenergy"
+      },
+      {
+        "level": 36,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 41,
+        "moveId": "swordsdance"
+      },
+      {
+        "level": 46,
+        "moveId": "outrage"
+      },
+      {
+        "level": 53,
+        "moveId": "guillotine"
+      },
+      {
+        "level": 60,
+        "moveId": "gigaimpact"
+      }
+    ],
+    "evolutions": []
+  },
+  "froakie": {
+    "id": "froakie",
+    "dex": 656,
+    "name": "Froakie",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 41,
+      "atk": 56,
+      "def": 40,
+      "spa": 62,
+      "spd": 44,
+      "spe": 71
+    },
+    "catchRate": 45,
+    "baseExp": 63,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 31,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 5,
+        "moveId": "watergun"
+      },
+      {
+        "level": 8,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 10,
+        "moveId": "lick"
+      },
+      {
+        "level": 14,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 18,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 21,
+        "moveId": "round"
+      },
+      {
+        "level": 25,
+        "moveId": "fling"
+      },
+      {
+        "level": 29,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 35,
+        "moveId": "substitute"
+      },
+      {
+        "level": 39,
+        "moveId": "bounce"
+      },
+      {
+        "level": 43,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 48,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "frogadier",
+        "level": 16
+      }
+    ]
+  },
+  "frogadier": {
+    "id": "frogadier",
+    "dex": 657,
+    "name": "Frogadier",
+    "primaryType": "Water",
+    "baseStats": {
+      "hp": 54,
+      "atk": 63,
+      "def": 52,
+      "spa": 83,
+      "spd": 56,
+      "spe": 97
+    },
+    "catchRate": 45,
+    "baseExp": 142,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.9,
+      "height": 2
+    },
+    "spawnLevelMin": 16,
+    "spawnLevelMax": 41,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 8,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 10,
+        "moveId": "lick"
+      },
+      {
+        "level": 14,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 19,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 23,
+        "moveId": "round"
+      },
+      {
+        "level": 28,
+        "moveId": "fling"
+      },
+      {
+        "level": 33,
+        "moveId": "smackdown"
+      },
+      {
+        "level": 40,
+        "moveId": "substitute"
+      },
+      {
+        "level": 45,
+        "moveId": "bounce"
+      },
+      {
+        "level": 50,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 56,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "greninja",
+        "level": 36
+      }
+    ]
+  },
+  "greninja": {
+    "id": "greninja",
+    "dex": 658,
+    "name": "Greninja",
+    "primaryType": "Water",
+    "secondaryType": "Dark",
+    "baseStats": {
+      "hp": 72,
+      "atk": 95,
+      "def": 67,
+      "spa": 103,
+      "spd": 71,
+      "spe": 122
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1.5,
+      "height": 3
+    },
+    "spawnLevelMin": 36,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "nightslash"
+      },
+      {
+        "level": 1,
+        "moveId": "roleplay"
+      },
+      {
+        "level": 1,
+        "moveId": "matblock"
+      },
+      {
+        "level": 1,
+        "moveId": "pound"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "bubble"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 1,
+        "moveId": "watershuriken"
+      },
+      {
+        "level": 1,
+        "moveId": "haze"
+      },
+      {
+        "level": 1,
+        "moveId": "watergun"
+      },
+      {
+        "level": 1,
+        "moveId": "round"
+      },
+      {
+        "level": 10,
+        "moveId": "lick"
+      },
+      {
+        "level": 14,
+        "moveId": "waterpulse"
+      },
+      {
+        "level": 19,
+        "moveId": "smokescreen"
+      },
+      {
+        "level": 23,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 28,
+        "moveId": "spikes"
+      },
+      {
+        "level": 33,
+        "moveId": "aerialace"
+      },
+      {
+        "level": 42,
+        "moveId": "substitute"
+      },
+      {
+        "level": 49,
+        "moveId": "extrasensory"
+      },
+      {
+        "level": 56,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 68,
+        "moveId": "hydropump"
+      }
+    ],
+    "evolutions": []
+  },
+  "sylveon": {
+    "id": "sylveon",
+    "dex": 700,
+    "name": "Sylveon",
+    "primaryType": "Fairy",
+    "baseStats": {
+      "hp": 95,
+      "atk": 65,
+      "def": 65,
+      "spa": 110,
+      "spd": 130,
+      "spe": 60
+    },
+    "catchRate": 45,
+    "baseExp": 184,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.35
+    },
+    "spawnLevelMin": 28,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "disarmingvoice"
+      },
+      {
+        "level": 1,
+        "moveId": "tailwhip"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "helpinghand"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "covet"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "batonpass"
+      },
+      {
+        "level": 1,
+        "moveId": "takedown"
+      },
+      {
+        "level": 1,
+        "moveId": "charm"
+      },
+      {
+        "level": 1,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "trumpcard"
+      },
+      {
+        "level": 1,
+        "moveId": "refresh"
+      },
+      {
+        "level": 5,
+        "moveId": "sandattack"
+      },
+      {
+        "level": 10,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 15,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 20,
+        "moveId": "swift"
+      },
+      {
+        "level": 25,
+        "moveId": "lightscreen"
+      },
+      {
+        "level": 30,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 35,
+        "moveId": "mistyterrain"
+      },
+      {
+        "level": 40,
+        "moveId": "skillswap"
+      },
+      {
+        "level": 45,
+        "moveId": "psychup"
+      },
+      {
+        "level": 50,
+        "moveId": "moonblast"
+      },
+      {
+        "level": 55,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "rowlet": {
+    "id": "rowlet",
+    "dex": 722,
+    "name": "Rowlet",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 68,
+      "atk": 55,
+      "def": 55,
+      "spa": 50,
+      "spd": 50,
+      "spe": 42
+    },
+    "catchRate": 45,
+    "baseExp": 64,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 0.95,
+      "height": 0.8
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 32,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 3,
+        "moveId": "leafage"
+      },
+      {
+        "level": 6,
+        "moveId": "astonish"
+      },
+      {
+        "level": 9,
+        "moveId": "peck"
+      },
+      {
+        "level": 12,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 15,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 18,
+        "moveId": "foresight"
+      },
+      {
+        "level": 21,
+        "moveId": "pluck"
+      },
+      {
+        "level": 24,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 27,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 30,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 33,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 36,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dartrix",
+        "level": 17
+      }
+    ]
+  },
+  "dartrix": {
+    "id": "dartrix",
+    "dex": 723,
+    "name": "Dartrix",
+    "primaryType": "Grass",
+    "secondaryType": "Flying",
+    "baseStats": {
+      "hp": 78,
+      "atk": 75,
+      "def": 75,
+      "spa": 70,
+      "spd": 70,
+      "spe": 52
+    },
+    "catchRate": 45,
+    "baseExp": 147,
+    "baseScale": 0.6,
+    "hitbox": {
+      "width": 1,
+      "height": 2
+    },
+    "spawnLevelMin": 17,
+    "spawnLevelMax": 42,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 9,
+        "moveId": "peck"
+      },
+      {
+        "level": 12,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 15,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 20,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 25,
+        "moveId": "pluck"
+      },
+      {
+        "level": 30,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 35,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 40,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 45,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 50,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "decidueye",
+        "level": 34
+      }
+    ]
+  },
+  "decidueye": {
+    "id": "decidueye",
+    "dex": 724,
+    "name": "Decidueye",
+    "primaryType": "Grass",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 78,
+      "atk": 107,
+      "def": 75,
+      "spa": 100,
+      "spd": 100,
+      "spe": 70
+    },
+    "catchRate": 45,
+    "baseExp": 265,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.9,
+      "height": 3
+    },
+    "spawnLevelMin": 34,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "spiritshackle"
+      },
+      {
+        "level": 1,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 1,
+        "moveId": "leafstorm"
+      },
+      {
+        "level": 1,
+        "moveId": "uturn"
+      },
+      {
+        "level": 1,
+        "moveId": "tackle"
+      },
+      {
+        "level": 1,
+        "moveId": "leafage"
+      },
+      {
+        "level": 1,
+        "moveId": "growl"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "foresight"
+      },
+      {
+        "level": 1,
+        "moveId": "furyattack"
+      },
+      {
+        "level": 1,
+        "moveId": "spite"
+      },
+      {
+        "level": 9,
+        "moveId": "peck"
+      },
+      {
+        "level": 12,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 15,
+        "moveId": "razorleaf"
+      },
+      {
+        "level": 20,
+        "moveId": "synthesis"
+      },
+      {
+        "level": 25,
+        "moveId": "pluck"
+      },
+      {
+        "level": 30,
+        "moveId": "nastyplot"
+      },
+      {
+        "level": 37,
+        "moveId": "suckerpunch"
+      },
+      {
+        "level": 44,
+        "moveId": "leafblade"
+      },
+      {
+        "level": 51,
+        "moveId": "featherdance"
+      },
+      {
+        "level": 58,
+        "moveId": "bravebird"
+      }
+    ],
+    "evolutions": []
+  },
+  "mimikyu": {
+    "id": "mimikyu",
+    "dex": 778,
+    "name": "Mimikyu",
+    "primaryType": "Ghost",
+    "secondaryType": "Fairy",
+    "baseStats": {
+      "hp": 55,
+      "atk": 90,
+      "def": 80,
+      "spa": 50,
+      "spd": 105,
+      "spe": 96
+    },
+    "catchRate": 45,
+    "baseExp": 167,
+    "baseScale": 0.7,
+    "hitbox": {
+      "width": 0.7,
+      "height": 1
+    },
+    "spawnLevelMin": 23,
+    "spawnLevelMax": 48,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "woodhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "splash"
+      },
+      {
+        "level": 1,
+        "moveId": "scratch"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "copycat"
+      },
+      {
+        "level": 1,
+        "moveId": "feintattack"
+      },
+      {
+        "level": 6,
+        "moveId": "shadowsneak"
+      },
+      {
+        "level": 12,
+        "moveId": "doubleteam"
+      },
+      {
+        "level": 18,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 24,
+        "moveId": "mimic"
+      },
+      {
+        "level": 30,
+        "moveId": "honeclaws"
+      },
+      {
+        "level": 36,
+        "moveId": "slash"
+      },
+      {
+        "level": 42,
+        "moveId": "shadowclaw"
+      },
+      {
+        "level": 48,
+        "moveId": "charm"
+      },
+      {
+        "level": 54,
+        "moveId": "playrough"
+      },
+      {
+        "level": 60,
+        "moveId": "painsplit"
+      }
+    ],
+    "evolutions": []
+  },
   "rookidee": {
     "id": "rookidee",
     "dex": 821,
@@ -10743,6 +60053,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.5,
       "height": 0.6
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 25,
     "learnset": [
       {
         "level": 1,
@@ -10816,6 +60128,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.65,
       "height": 1.1
     },
+    "spawnLevelMin": 18,
+    "spawnLevelMax": 37,
     "learnset": [
       {
         "level": 1,
@@ -10890,6 +60204,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 2,
       "height": 4.4
     },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
     "learnset": [
       {
         "level": 1,
@@ -10974,6 +60290,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 0.9,
       "height": 1
     },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
     "learnset": [
       {
         "level": 1,
@@ -11051,6 +60369,8 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       "width": 1,
       "height": 1.3
     },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 49,
     "learnset": [
       {
         "level": 1,
@@ -11103,6 +60423,540 @@ export const SPECIES_BY_ID: Record<string, SpeciesDef> = {
       {
         "level": 56,
         "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "dreepy": {
+    "id": "dreepy",
+    "dex": 885,
+    "name": "Dreepy",
+    "primaryType": "Dragon",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 28,
+      "atk": 60,
+      "def": 30,
+      "spa": 40,
+      "spd": 30,
+      "spe": 82
+    },
+    "catchRate": 45,
+    "baseExp": 54,
+    "baseScale": 0.55,
+    "hitbox": {
+      "width": 0.75,
+      "height": 0.5
+    },
+    "spawnLevelMin": 2,
+    "spawnLevelMax": 27,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "infestation"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "drakloak",
+        "level": 50
+      }
+    ]
+  },
+  "drakloak": {
+    "id": "drakloak",
+    "dex": 886,
+    "name": "Drakloak",
+    "primaryType": "Dragon",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 68,
+      "atk": 80,
+      "def": 50,
+      "spa": 60,
+      "spd": 50,
+      "spe": 102
+    },
+    "catchRate": 45,
+    "baseExp": 144,
+    "baseScale": 0.65,
+    "hitbox": {
+      "width": 0.9,
+      "height": 1.55
+    },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "dragonpulse"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "infestation"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 6,
+        "moveId": "lockon"
+      },
+      {
+        "level": 12,
+        "moveId": "assurance"
+      },
+      {
+        "level": 18,
+        "moveId": "hex"
+      },
+      {
+        "level": 24,
+        "moveId": "agility"
+      },
+      {
+        "level": 30,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "uturn"
+      },
+      {
+        "level": 42,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 48,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 54,
+        "moveId": "takedown"
+      },
+      {
+        "level": 61,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 66,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 72,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "dragapult",
+        "level": 60
+      }
+    ]
+  },
+  "dragapult": {
+    "id": "dragapult",
+    "dex": 887,
+    "name": "Dragapult",
+    "primaryType": "Dragon",
+    "secondaryType": "Ghost",
+    "baseStats": {
+      "hp": 88,
+      "atk": 120,
+      "def": 75,
+      "spa": 100,
+      "spd": 75,
+      "spe": 142
+    },
+    "catchRate": 45,
+    "baseExp": 300,
+    "baseScale": 0.8,
+    "hitbox": {
+      "width": 1.2,
+      "height": 3
+    },
+    "spawnLevelMin": 50,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "dragondarts"
+      },
+      {
+        "level": 1,
+        "moveId": "dragonbreath"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "infestation"
+      },
+      {
+        "level": 1,
+        "moveId": "quickattack"
+      },
+      {
+        "level": 1,
+        "moveId": "bite"
+      },
+      {
+        "level": 6,
+        "moveId": "lockon"
+      },
+      {
+        "level": 12,
+        "moveId": "assurance"
+      },
+      {
+        "level": 18,
+        "moveId": "hex"
+      },
+      {
+        "level": 24,
+        "moveId": "agility"
+      },
+      {
+        "level": 30,
+        "moveId": "doublehit"
+      },
+      {
+        "level": 36,
+        "moveId": "uturn"
+      },
+      {
+        "level": 42,
+        "moveId": "dragondance"
+      },
+      {
+        "level": 48,
+        "moveId": "phantomforce"
+      },
+      {
+        "level": 54,
+        "moveId": "takedown"
+      },
+      {
+        "level": 63,
+        "moveId": "dragonrush"
+      },
+      {
+        "level": 70,
+        "moveId": "doubleedge"
+      },
+      {
+        "level": 78,
+        "moveId": "lastresort"
+      }
+    ],
+    "evolutions": []
+  },
+  "tinkatink": {
+    "id": "tinkatink",
+    "dex": 957,
+    "name": "Tinkatink",
+    "primaryType": "Fairy",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 50,
+      "atk": 45,
+      "def": 45,
+      "spa": 35,
+      "spd": 64,
+      "spe": 58
+    },
+    "catchRate": 190,
+    "baseExp": 59,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.45,
+      "height": 0.65
+    },
+    "spawnLevelMin": 5,
+    "spawnLevelMax": 30,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 5,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 11,
+        "moveId": "covet"
+      },
+      {
+        "level": 14,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 17,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 21,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 24,
+        "moveId": "brutalswing"
+      },
+      {
+        "level": 27,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 35,
+        "moveId": "playrough"
+      },
+      {
+        "level": 39,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 43,
+        "moveId": "flatter"
+      },
+      {
+        "level": 47,
+        "moveId": "skittersmack"
+      },
+      {
+        "level": 52,
+        "moveId": "knockoff"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "tinkatuff",
+        "level": 24
+      }
+    ]
+  },
+  "tinkatuff": {
+    "id": "tinkatuff",
+    "dex": 958,
+    "name": "Tinkatuff",
+    "primaryType": "Fairy",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 65,
+      "atk": 55,
+      "def": 55,
+      "spa": 45,
+      "spd": 82,
+      "spe": 78
+    },
+    "catchRate": 90,
+    "baseExp": 133,
+    "baseScale": 0.85,
+    "hitbox": {
+      "width": 0.6,
+      "height": 1.2
+    },
+    "spawnLevelMin": 24,
+    "spawnLevelMax": 38,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 5,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 11,
+        "moveId": "covet"
+      },
+      {
+        "level": 14,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 17,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 21,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 24,
+        "moveId": "brutalswing"
+      },
+      {
+        "level": 27,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 35,
+        "moveId": "playrough"
+      },
+      {
+        "level": 39,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 43,
+        "moveId": "flatter"
+      },
+      {
+        "level": 47,
+        "moveId": "skittersmack"
+      },
+      {
+        "level": 52,
+        "moveId": "knockoff"
+      }
+    ],
+    "evolutions": [
+      {
+        "targetId": "tinkaton",
+        "level": 38
+      }
+    ]
+  },
+  "tinkaton": {
+    "id": "tinkaton",
+    "dex": 959,
+    "name": "Tinkaton",
+    "primaryType": "Fairy",
+    "secondaryType": "Steel",
+    "baseStats": {
+      "hp": 85,
+      "atk": 75,
+      "def": 77,
+      "spa": 70,
+      "spd": 105,
+      "spe": 94
+    },
+    "catchRate": 45,
+    "baseExp": 253,
+    "baseScale": 1,
+    "hitbox": {
+      "width": 0.85,
+      "height": 1.2
+    },
+    "spawnLevelMin": 38,
+    "spawnLevelMax": 50,
+    "learnset": [
+      {
+        "level": 1,
+        "moveId": "gigatonhammer"
+      },
+      {
+        "level": 1,
+        "moveId": "fairywind"
+      },
+      {
+        "level": 1,
+        "moveId": "astonish"
+      },
+      {
+        "level": 5,
+        "moveId": "babydolleyes"
+      },
+      {
+        "level": 8,
+        "moveId": "metalclaw"
+      },
+      {
+        "level": 11,
+        "moveId": "covet"
+      },
+      {
+        "level": 14,
+        "moveId": "rocksmash"
+      },
+      {
+        "level": 17,
+        "moveId": "drainingkiss"
+      },
+      {
+        "level": 21,
+        "moveId": "sweetkiss"
+      },
+      {
+        "level": 24,
+        "moveId": "brutalswing"
+      },
+      {
+        "level": 27,
+        "moveId": "slam"
+      },
+      {
+        "level": 31,
+        "moveId": "flashcannon"
+      },
+      {
+        "level": 35,
+        "moveId": "playrough"
+      },
+      {
+        "level": 39,
+        "moveId": "fakeout"
+      },
+      {
+        "level": 43,
+        "moveId": "flatter"
+      },
+      {
+        "level": 47,
+        "moveId": "skittersmack"
+      },
+      {
+        "level": 52,
+        "moveId": "knockoff"
       }
     ],
     "evolutions": []

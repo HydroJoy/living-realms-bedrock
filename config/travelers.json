@@ -14,6 +14,126 @@
           "costAmount": 2
         },
         {
+          "id": "great_balls",
+          "displayName": "Great Balls",
+          "itemId": "livingrealms:great_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 4
+        },
+        {
+          "id": "ultra_balls",
+          "displayName": "Ultra Balls",
+          "itemId": "livingrealms:ultra_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
+          "id": "nest_balls",
+          "displayName": "Nest Balls",
+          "itemId": "livingrealms:nest_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 4
+        },
+        {
+          "id": "dusk_balls",
+          "displayName": "Dusk Balls",
+          "itemId": "livingrealms:dusk_ball",
+          "quantity": 4,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 5
+        },
+        {
+          "id": "fire_stone",
+          "displayName": "Fire Stone",
+          "itemId": "livingrealms:fire_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "water_stone",
+          "displayName": "Water Stone",
+          "itemId": "livingrealms:water_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "thunder_stone",
+          "displayName": "Thunder Stone",
+          "itemId": "livingrealms:thunder_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "leaf_stone",
+          "displayName": "Leaf Stone",
+          "itemId": "livingrealms:leaf_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "moon_stone",
+          "displayName": "Moon Stone",
+          "itemId": "livingrealms:moon_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "sun_stone",
+          "displayName": "Sun Stone",
+          "itemId": "livingrealms:sun_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "dusk_stone",
+          "displayName": "Dusk Stone",
+          "itemId": "livingrealms:dusk_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "shiny_stone",
+          "displayName": "Shiny Stone",
+          "itemId": "livingrealms:shiny_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "dawn_stone",
+          "displayName": "Dawn Stone",
+          "itemId": "livingrealms:dawn_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "ice_stone",
+          "displayName": "Ice Stone",
+          "itemId": "livingrealms:ice_stone",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 6
+        },
+        {
+          "id": "link_cable",
+          "displayName": "Link Cable",
+          "itemId": "livingrealms:link_cable",
+          "quantity": 1,
+          "costItemId": "minecraft:emerald",
+          "costAmount": 8
+        },
+        {
           "id": "magnet_chip",
           "displayName": "Magnet Chip",
           "itemId": "livingrealms:magnet_chip",
@@ -43,20 +163,40 @@
   },
   "mysteryEggPools": {
     "livingrealms:autumn_maple_grove": [
-      "pikachu",
-      "eevee",
       "bulbasaur",
       "charmander",
-      "wooloo",
-      "squirtle"
+      "squirtle",
+      "pikachu",
+      "eevee",
+      "chikorita",
+      "cyndaquil",
+      "totodile",
+      "dratini",
+      "larvitar",
+      "ralts",
+      "riolu",
+      "gible",
+      "froakie",
+      "dreepy",
+      "wooloo"
     ],
     "default": [
-      "pikachu",
-      "eevee",
       "bulbasaur",
       "charmander",
-      "wooloo",
-      "squirtle"
+      "squirtle",
+      "pikachu",
+      "eevee",
+      "chikorita",
+      "cyndaquil",
+      "totodile",
+      "dratini",
+      "larvitar",
+      "ralts",
+      "riolu",
+      "gible",
+      "froakie",
+      "dreepy",
+      "wooloo"
     ]
   }
 }

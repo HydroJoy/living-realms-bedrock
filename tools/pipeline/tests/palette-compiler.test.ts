@@ -196,6 +196,11 @@ describe("palette-compiler", () => {
       { slug: "thunder_stone", maxStack: 16 },
       { slug: "leaf_stone", maxStack: 16 },
       { slug: "moon_stone", maxStack: 16 },
+      { slug: "sun_stone", maxStack: 16 },
+      { slug: "dusk_stone", maxStack: 16 },
+      { slug: "shiny_stone", maxStack: 16 },
+      { slug: "dawn_stone", maxStack: 16 },
+      { slug: "ice_stone", maxStack: 16 },
       { slug: "link_cable", maxStack: 16 }
     ];
     for (const item of expectedItems) {
@@ -256,6 +261,11 @@ describe("palette-compiler", () => {
       "thunder_stone",
       "leaf_stone",
       "moon_stone",
+      "sun_stone",
+      "dusk_stone",
+      "shiny_stone",
+      "dawn_stone",
+      "ice_stone",
       "link_cable"
     ]) {
       const recipeJson = JSON.parse(
@@ -263,6 +273,12 @@ describe("palette-compiler", () => {
       );
       expect(recipeJson.format_version).toBeDefined();
     }
+
+    // Ensure Thunder Stone does not collide with vanilla minecraft:clock recipe ([" G ", "GRG", " G "])
+    const thunderRecipe = JSON.parse(
+      await fs.readFile(path.join(bpOutDir, "recipes/thunder_stone.json"), "utf8")
+    );
+    expect(thunderRecipe["minecraft:recipe_shaped"].pattern).not.toEqual([" G ", "GRG", " G "]);
 
     // 8. terrain_texture.json & item_texture.json resolve to real PNGs on disk
     const terrainTex = JSON.parse(

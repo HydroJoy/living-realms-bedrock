@@ -280,6 +280,32 @@ export async function validatePacks(opts: {
         }
       }
     }
+    if (rel.startsWith("animations/") && rel.endsWith(".animation.json")) {
+      if ("geckolib_format_version" in json) {
+        errors.push(`Invalid root key 'geckolib_format_version' in ${rel}`);
+      }
+      const anims = json["animations"] as Record<string, unknown> | undefined;
+      if (anims && typeof anims === "object") {
+        for (const [animKey, animBody] of Object.entries(anims)) {
+          if (!animKey.startsWith("animation.")) {
+            errors.push(`Invalid animation key '${animKey}' (must start with 'animation.') in ${rel}`);
+          }
+          if (animBody && typeof animBody === "object" && !Array.isArray(animBody)) {
+            const bones = (animBody as Record<string, unknown>)["bones"];
+            const molangVals: string[] = [];
+            collectStrings(bones, molangVals);
+            for (const expr of molangVals) {
+              if (/\b(?:NaN|Infinity)\b/i.test(expr)) {
+                errors.push(`Non-finite Molang literal in ${rel} (${animKey}): ${expr}`);
+              }
+              if (/^\s*\+/.test(expr) || /[(*\/,?:=+\-]\s*\+/.test(expr)) {
+                errors.push(`Illegal unary '+' in Molang in ${rel} (${animKey}): ${expr}`);
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   const soundDefs = parsedJson.get(path.join(opts.rpDir, "sounds/sound_definitions.json"));

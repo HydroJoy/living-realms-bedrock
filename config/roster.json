@@ -1,79 +1,1584 @@
 {
   "species": [
-    { "id": "bulbasaur", "dex": 1, "generation": 1, "starter": true, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 8 },
-    { "id": "ivysaur", "dex": 2, "generation": 1, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 3 },
-    { "id": "venusaur", "dex": 3, "generation": 1, "biomes": ["forest"], "weight": 1 },
-
-    { "id": "charmander", "dex": 4, "generation": 1, "starter": true, "biomes": ["hills", "savanna", "livingrealms:autumn_maple_grove"], "weight": 8 },
-    { "id": "charmeleon", "dex": 5, "generation": 1, "biomes": ["hills", "savanna"], "weight": 3 },
-    { "id": "charizard", "dex": 6, "generation": 1, "biomes": ["mountains", "savanna"], "weight": 1 },
-
-    { "id": "squirtle", "dex": 7, "generation": 1, "starter": true, "biomes": ["river", "beach"], "weight": 8 },
-    { "id": "wartortle", "dex": 8, "generation": 1, "biomes": ["river", "beach"], "weight": 3 },
-    { "id": "blastoise", "dex": 9, "generation": 1, "biomes": ["ocean", "beach"], "weight": 1 },
-
-    { "id": "pikachu", "dex": 25, "generation": 1, "starter": true, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 10 },
-    { "id": "raichu", "dex": 26, "generation": 1, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 2 },
-
-    { "id": "vulpix", "dex": 37, "generation": 1, "biomes": ["forest", "taiga", "livingrealms:autumn_maple_grove"], "weight": 10 },
-    { "id": "ninetales", "dex": 38, "generation": 1, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 2 },
-
-    { "id": "growlithe", "dex": 58, "generation": 1, "biomes": ["plains", "savanna"], "weight": 10 },
-    { "id": "arcanine", "dex": 59, "generation": 1, "biomes": ["savanna"], "weight": 2 },
-
-    { "id": "gastly", "dex": 92, "generation": 1, "biomes": ["swamp", "monster"], "weight": 10 },
-    { "id": "haunter", "dex": 93, "generation": 1, "biomes": ["swamp", "monster"], "weight": 4 },
-    { "id": "gengar", "dex": 94, "generation": 1, "biomes": ["monster"], "weight": 1 },
-
-    { "id": "scyther", "dex": 123, "generation": 1, "biomes": ["forest", "plains"], "weight": 6 },
-    { "id": "scizor", "dex": 212, "generation": 2, "biomes": ["forest"], "weight": 1 },
-
-    { "id": "magikarp", "dex": 129, "generation": 1, "biomes": ["river", "ocean"], "weight": 16 },
-    { "id": "gyarados", "dex": 130, "generation": 1, "biomes": ["ocean"], "weight": 2 },
-    { "id": "lapras", "dex": 131, "generation": 1, "biomes": ["ocean", "frozen_ocean"], "weight": 3 },
-
-    { "id": "eevee", "dex": 133, "generation": 1, "starter": true, "biomes": ["plains", "livingrealms:autumn_maple_grove"], "weight": 10 },
-    { "id": "vaporeon", "dex": 134, "generation": 1, "biomes": ["river", "ocean"], "weight": 1 },
-    { "id": "jolteon", "dex": 135, "generation": 1, "biomes": ["plains"], "weight": 1 },
-    { "id": "flareon", "dex": 136, "generation": 1, "biomes": ["savanna", "desert"], "weight": 1 },
-    { "id": "espeon", "dex": 196, "generation": 2, "biomes": ["plains", "livingrealms:autumn_maple_grove"], "weight": 1 },
-    { "id": "umbreon", "dex": 197, "generation": 2, "biomes": ["forest", "swamp"], "weight": 1 },
-
-    { "id": "wooper", "dex": 194, "generation": 2, "biomes": ["swamp", "river"], "weight": 14 },
-    { "id": "quagsire", "dex": 195, "generation": 2, "biomes": ["swamp", "river"], "weight": 4 },
-
-    { "id": "swinub", "dex": 220, "generation": 2, "biomes": ["taiga", "cold"], "weight": 12 },
-    { "id": "piloswine", "dex": 221, "generation": 2, "biomes": ["taiga", "cold"], "weight": 4 },
-    { "id": "mamoswine", "dex": 473, "generation": 4, "biomes": ["cold"], "weight": 1 },
-
-    { "id": "larvitar", "dex": 246, "generation": 2, "biomes": ["mountains", "hills"], "weight": 6 },
-    { "id": "pupitar", "dex": 247, "generation": 2, "biomes": ["mountains"], "weight": 2 },
-    { "id": "tyranitar", "dex": 248, "generation": 2, "biomes": ["mountains"], "weight": 1 },
-
-    { "id": "ralts", "dex": 280, "generation": 3, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 8 },
-    { "id": "kirlia", "dex": 281, "generation": 3, "biomes": ["forest"], "weight": 3 },
-    { "id": "gardevoir", "dex": 282, "generation": 3, "biomes": ["forest"], "weight": 1 },
-
-    { "id": "aron", "dex": 304, "generation": 3, "biomes": ["mountains", "hills"], "weight": 10 },
-    { "id": "lairon", "dex": 305, "generation": 3, "biomes": ["mountains"], "weight": 3 },
-    { "id": "aggron", "dex": 306, "generation": 3, "biomes": ["mountains"], "weight": 1 },
-
-    { "id": "trapinch", "dex": 328, "generation": 3, "biomes": ["desert", "savanna"], "weight": 10 },
-    { "id": "vibrava", "dex": 329, "generation": 3, "biomes": ["desert"], "weight": 3 },
-    { "id": "flygon", "dex": 330, "generation": 3, "biomes": ["desert"], "weight": 1 },
-
-    { "id": "riolu", "dex": 447, "generation": 4, "biomes": ["mountains", "taiga"], "weight": 5 },
-    { "id": "lucario", "dex": 448, "generation": 4, "biomes": ["mountains"], "weight": 1 },
-
-    { "id": "litwick", "dex": 607, "generation": 5, "biomes": ["nether", "swamp"], "weight": 8 },
-    { "id": "lampent", "dex": 608, "generation": 5, "biomes": ["nether"], "weight": 3 },
-    { "id": "chandelure", "dex": 609, "generation": 5, "biomes": ["nether"], "weight": 1 },
-
-    { "id": "rookidee", "dex": 821, "generation": 8, "biomes": ["plains", "forest", "livingrealms:autumn_maple_grove"], "weight": 14 },
-    { "id": "corvisquire", "dex": 822, "generation": 8, "biomes": ["forest", "hills"], "weight": 5 },
-    { "id": "corviknight", "dex": 823, "generation": 8, "biomes": ["mountains", "hills"], "weight": 1 },
-
-    { "id": "wooloo", "dex": 831, "generation": 8, "biomes": ["plains", "livingrealms:autumn_maple_grove"], "weight": 16 },
-    { "id": "dubwool", "dex": 832, "generation": 8, "biomes": ["plains"], "weight": 4 }
+    {
+      "id": "bulbasaur",
+      "dex": 1,
+      "generation": 1,
+      "starter": true
+    },
+    {
+      "id": "ivysaur",
+      "dex": 2,
+      "generation": 1
+    },
+    {
+      "id": "venusaur",
+      "dex": 3,
+      "generation": 1
+    },
+    {
+      "id": "charmander",
+      "dex": 4,
+      "generation": 1,
+      "starter": true
+    },
+    {
+      "id": "charmeleon",
+      "dex": 5,
+      "generation": 1
+    },
+    {
+      "id": "charizard",
+      "dex": 6,
+      "generation": 1
+    },
+    {
+      "id": "squirtle",
+      "dex": 7,
+      "generation": 1,
+      "starter": true
+    },
+    {
+      "id": "wartortle",
+      "dex": 8,
+      "generation": 1
+    },
+    {
+      "id": "blastoise",
+      "dex": 9,
+      "generation": 1
+    },
+    {
+      "id": "caterpie",
+      "dex": 10,
+      "generation": 1
+    },
+    {
+      "id": "metapod",
+      "dex": 11,
+      "generation": 1
+    },
+    {
+      "id": "butterfree",
+      "dex": 12,
+      "generation": 1
+    },
+    {
+      "id": "weedle",
+      "dex": 13,
+      "generation": 1
+    },
+    {
+      "id": "kakuna",
+      "dex": 14,
+      "generation": 1
+    },
+    {
+      "id": "beedrill",
+      "dex": 15,
+      "generation": 1
+    },
+    {
+      "id": "pidgey",
+      "dex": 16,
+      "generation": 1
+    },
+    {
+      "id": "pidgeotto",
+      "dex": 17,
+      "generation": 1
+    },
+    {
+      "id": "pidgeot",
+      "dex": 18,
+      "generation": 1
+    },
+    {
+      "id": "rattata",
+      "dex": 19,
+      "generation": 1
+    },
+    {
+      "id": "raticate",
+      "dex": 20,
+      "generation": 1
+    },
+    {
+      "id": "spearow",
+      "dex": 21,
+      "generation": 1
+    },
+    {
+      "id": "fearow",
+      "dex": 22,
+      "generation": 1
+    },
+    {
+      "id": "ekans",
+      "dex": 23,
+      "generation": 1
+    },
+    {
+      "id": "arbok",
+      "dex": 24,
+      "generation": 1
+    },
+    {
+      "id": "pikachu",
+      "dex": 25,
+      "generation": 1,
+      "starter": true
+    },
+    {
+      "id": "raichu",
+      "dex": 26,
+      "generation": 1
+    },
+    {
+      "id": "sandshrew",
+      "dex": 27,
+      "generation": 1
+    },
+    {
+      "id": "sandslash",
+      "dex": 28,
+      "generation": 1
+    },
+    {
+      "id": "nidoranf",
+      "dex": 29,
+      "generation": 1
+    },
+    {
+      "id": "nidorina",
+      "dex": 30,
+      "generation": 1
+    },
+    {
+      "id": "nidoqueen",
+      "dex": 31,
+      "generation": 1
+    },
+    {
+      "id": "nidoranm",
+      "dex": 32,
+      "generation": 1
+    },
+    {
+      "id": "nidorino",
+      "dex": 33,
+      "generation": 1
+    },
+    {
+      "id": "nidoking",
+      "dex": 34,
+      "generation": 1
+    },
+    {
+      "id": "clefairy",
+      "dex": 35,
+      "generation": 1
+    },
+    {
+      "id": "clefable",
+      "dex": 36,
+      "generation": 1
+    },
+    {
+      "id": "vulpix",
+      "dex": 37,
+      "generation": 1
+    },
+    {
+      "id": "ninetales",
+      "dex": 38,
+      "generation": 1
+    },
+    {
+      "id": "jigglypuff",
+      "dex": 39,
+      "generation": 1
+    },
+    {
+      "id": "wigglytuff",
+      "dex": 40,
+      "generation": 1
+    },
+    {
+      "id": "zubat",
+      "dex": 41,
+      "generation": 1
+    },
+    {
+      "id": "golbat",
+      "dex": 42,
+      "generation": 1
+    },
+    {
+      "id": "oddish",
+      "dex": 43,
+      "generation": 1
+    },
+    {
+      "id": "gloom",
+      "dex": 44,
+      "generation": 1
+    },
+    {
+      "id": "vileplume",
+      "dex": 45,
+      "generation": 1
+    },
+    {
+      "id": "paras",
+      "dex": 46,
+      "generation": 1
+    },
+    {
+      "id": "parasect",
+      "dex": 47,
+      "generation": 1
+    },
+    {
+      "id": "venonat",
+      "dex": 48,
+      "generation": 1
+    },
+    {
+      "id": "venomoth",
+      "dex": 49,
+      "generation": 1
+    },
+    {
+      "id": "diglett",
+      "dex": 50,
+      "generation": 1
+    },
+    {
+      "id": "dugtrio",
+      "dex": 51,
+      "generation": 1
+    },
+    {
+      "id": "meowth",
+      "dex": 52,
+      "generation": 1
+    },
+    {
+      "id": "persian",
+      "dex": 53,
+      "generation": 1
+    },
+    {
+      "id": "psyduck",
+      "dex": 54,
+      "generation": 1
+    },
+    {
+      "id": "golduck",
+      "dex": 55,
+      "generation": 1
+    },
+    {
+      "id": "mankey",
+      "dex": 56,
+      "generation": 1
+    },
+    {
+      "id": "primeape",
+      "dex": 57,
+      "generation": 1
+    },
+    {
+      "id": "growlithe",
+      "dex": 58,
+      "generation": 1
+    },
+    {
+      "id": "arcanine",
+      "dex": 59,
+      "generation": 1
+    },
+    {
+      "id": "poliwag",
+      "dex": 60,
+      "generation": 1
+    },
+    {
+      "id": "poliwhirl",
+      "dex": 61,
+      "generation": 1
+    },
+    {
+      "id": "poliwrath",
+      "dex": 62,
+      "generation": 1
+    },
+    {
+      "id": "abra",
+      "dex": 63,
+      "generation": 1
+    },
+    {
+      "id": "kadabra",
+      "dex": 64,
+      "generation": 1
+    },
+    {
+      "id": "alakazam",
+      "dex": 65,
+      "generation": 1
+    },
+    {
+      "id": "machop",
+      "dex": 66,
+      "generation": 1
+    },
+    {
+      "id": "machoke",
+      "dex": 67,
+      "generation": 1
+    },
+    {
+      "id": "machamp",
+      "dex": 68,
+      "generation": 1
+    },
+    {
+      "id": "bellsprout",
+      "dex": 69,
+      "generation": 1
+    },
+    {
+      "id": "weepinbell",
+      "dex": 70,
+      "generation": 1
+    },
+    {
+      "id": "victreebel",
+      "dex": 71,
+      "generation": 1
+    },
+    {
+      "id": "tentacool",
+      "dex": 72,
+      "generation": 1
+    },
+    {
+      "id": "tentacruel",
+      "dex": 73,
+      "generation": 1
+    },
+    {
+      "id": "geodude",
+      "dex": 74,
+      "generation": 1
+    },
+    {
+      "id": "graveler",
+      "dex": 75,
+      "generation": 1
+    },
+    {
+      "id": "golem",
+      "dex": 76,
+      "generation": 1
+    },
+    {
+      "id": "ponyta",
+      "dex": 77,
+      "generation": 1
+    },
+    {
+      "id": "rapidash",
+      "dex": 78,
+      "generation": 1
+    },
+    {
+      "id": "slowpoke",
+      "dex": 79,
+      "generation": 1
+    },
+    {
+      "id": "slowbro",
+      "dex": 80,
+      "generation": 1
+    },
+    {
+      "id": "magnemite",
+      "dex": 81,
+      "generation": 1
+    },
+    {
+      "id": "magneton",
+      "dex": 82,
+      "generation": 1
+    },
+    {
+      "id": "farfetchd",
+      "dex": 83,
+      "generation": 1
+    },
+    {
+      "id": "doduo",
+      "dex": 84,
+      "generation": 1
+    },
+    {
+      "id": "dodrio",
+      "dex": 85,
+      "generation": 1
+    },
+    {
+      "id": "seel",
+      "dex": 86,
+      "generation": 1
+    },
+    {
+      "id": "dewgong",
+      "dex": 87,
+      "generation": 1
+    },
+    {
+      "id": "grimer",
+      "dex": 88,
+      "generation": 1
+    },
+    {
+      "id": "muk",
+      "dex": 89,
+      "generation": 1
+    },
+    {
+      "id": "shellder",
+      "dex": 90,
+      "generation": 1
+    },
+    {
+      "id": "cloyster",
+      "dex": 91,
+      "generation": 1
+    },
+    {
+      "id": "gastly",
+      "dex": 92,
+      "generation": 1
+    },
+    {
+      "id": "haunter",
+      "dex": 93,
+      "generation": 1
+    },
+    {
+      "id": "gengar",
+      "dex": 94,
+      "generation": 1
+    },
+    {
+      "id": "onix",
+      "dex": 95,
+      "generation": 1
+    },
+    {
+      "id": "drowzee",
+      "dex": 96,
+      "generation": 1
+    },
+    {
+      "id": "hypno",
+      "dex": 97,
+      "generation": 1
+    },
+    {
+      "id": "krabby",
+      "dex": 98,
+      "generation": 1
+    },
+    {
+      "id": "kingler",
+      "dex": 99,
+      "generation": 1
+    },
+    {
+      "id": "voltorb",
+      "dex": 100,
+      "generation": 1
+    },
+    {
+      "id": "electrode",
+      "dex": 101,
+      "generation": 1
+    },
+    {
+      "id": "exeggcute",
+      "dex": 102,
+      "generation": 1
+    },
+    {
+      "id": "exeggutor",
+      "dex": 103,
+      "generation": 1
+    },
+    {
+      "id": "cubone",
+      "dex": 104,
+      "generation": 1
+    },
+    {
+      "id": "marowak",
+      "dex": 105,
+      "generation": 1
+    },
+    {
+      "id": "hitmonlee",
+      "dex": 106,
+      "generation": 1
+    },
+    {
+      "id": "hitmonchan",
+      "dex": 107,
+      "generation": 1
+    },
+    {
+      "id": "lickitung",
+      "dex": 108,
+      "generation": 1
+    },
+    {
+      "id": "koffing",
+      "dex": 109,
+      "generation": 1
+    },
+    {
+      "id": "weezing",
+      "dex": 110,
+      "generation": 1
+    },
+    {
+      "id": "rhyhorn",
+      "dex": 111,
+      "generation": 1
+    },
+    {
+      "id": "rhydon",
+      "dex": 112,
+      "generation": 1
+    },
+    {
+      "id": "chansey",
+      "dex": 113,
+      "generation": 1
+    },
+    {
+      "id": "tangela",
+      "dex": 114,
+      "generation": 1
+    },
+    {
+      "id": "kangaskhan",
+      "dex": 115,
+      "generation": 1
+    },
+    {
+      "id": "horsea",
+      "dex": 116,
+      "generation": 1
+    },
+    {
+      "id": "seadra",
+      "dex": 117,
+      "generation": 1
+    },
+    {
+      "id": "goldeen",
+      "dex": 118,
+      "generation": 1
+    },
+    {
+      "id": "seaking",
+      "dex": 119,
+      "generation": 1
+    },
+    {
+      "id": "staryu",
+      "dex": 120,
+      "generation": 1
+    },
+    {
+      "id": "starmie",
+      "dex": 121,
+      "generation": 1
+    },
+    {
+      "id": "mrmime",
+      "dex": 122,
+      "generation": 1
+    },
+    {
+      "id": "scyther",
+      "dex": 123,
+      "generation": 1
+    },
+    {
+      "id": "jynx",
+      "dex": 124,
+      "generation": 1
+    },
+    {
+      "id": "electabuzz",
+      "dex": 125,
+      "generation": 1
+    },
+    {
+      "id": "magmar",
+      "dex": 126,
+      "generation": 1
+    },
+    {
+      "id": "pinsir",
+      "dex": 127,
+      "generation": 1
+    },
+    {
+      "id": "tauros",
+      "dex": 128,
+      "generation": 1
+    },
+    {
+      "id": "magikarp",
+      "dex": 129,
+      "generation": 1
+    },
+    {
+      "id": "gyarados",
+      "dex": 130,
+      "generation": 1
+    },
+    {
+      "id": "lapras",
+      "dex": 131,
+      "generation": 1
+    },
+    {
+      "id": "ditto",
+      "dex": 132,
+      "generation": 1
+    },
+    {
+      "id": "eevee",
+      "dex": 133,
+      "generation": 1,
+      "starter": true
+    },
+    {
+      "id": "vaporeon",
+      "dex": 134,
+      "generation": 1
+    },
+    {
+      "id": "jolteon",
+      "dex": 135,
+      "generation": 1
+    },
+    {
+      "id": "flareon",
+      "dex": 136,
+      "generation": 1
+    },
+    {
+      "id": "porygon",
+      "dex": 137,
+      "generation": 1
+    },
+    {
+      "id": "omanyte",
+      "dex": 138,
+      "generation": 1
+    },
+    {
+      "id": "omastar",
+      "dex": 139,
+      "generation": 1
+    },
+    {
+      "id": "kabuto",
+      "dex": 140,
+      "generation": 1
+    },
+    {
+      "id": "kabutops",
+      "dex": 141,
+      "generation": 1
+    },
+    {
+      "id": "aerodactyl",
+      "dex": 142,
+      "generation": 1
+    },
+    {
+      "id": "snorlax",
+      "dex": 143,
+      "generation": 1
+    },
+    {
+      "id": "articuno",
+      "dex": 144,
+      "generation": 1
+    },
+    {
+      "id": "zapdos",
+      "dex": 145,
+      "generation": 1
+    },
+    {
+      "id": "moltres",
+      "dex": 146,
+      "generation": 1
+    },
+    {
+      "id": "dratini",
+      "dex": 147,
+      "generation": 1
+    },
+    {
+      "id": "dragonair",
+      "dex": 148,
+      "generation": 1
+    },
+    {
+      "id": "dragonite",
+      "dex": 149,
+      "generation": 1
+    },
+    {
+      "id": "mewtwo",
+      "dex": 150,
+      "generation": 1
+    },
+    {
+      "id": "mew",
+      "dex": 151,
+      "generation": 1
+    },
+    {
+      "id": "chikorita",
+      "dex": 152,
+      "generation": 2
+    },
+    {
+      "id": "bayleef",
+      "dex": 153,
+      "generation": 2
+    },
+    {
+      "id": "meganium",
+      "dex": 154,
+      "generation": 2
+    },
+    {
+      "id": "cyndaquil",
+      "dex": 155,
+      "generation": 2
+    },
+    {
+      "id": "quilava",
+      "dex": 156,
+      "generation": 2
+    },
+    {
+      "id": "typhlosion",
+      "dex": 157,
+      "generation": 2
+    },
+    {
+      "id": "totodile",
+      "dex": 158,
+      "generation": 2
+    },
+    {
+      "id": "croconaw",
+      "dex": 159,
+      "generation": 2
+    },
+    {
+      "id": "feraligatr",
+      "dex": 160,
+      "generation": 2
+    },
+    {
+      "id": "sentret",
+      "dex": 161,
+      "generation": 2
+    },
+    {
+      "id": "furret",
+      "dex": 162,
+      "generation": 2
+    },
+    {
+      "id": "hoothoot",
+      "dex": 163,
+      "generation": 2
+    },
+    {
+      "id": "noctowl",
+      "dex": 164,
+      "generation": 2
+    },
+    {
+      "id": "ledyba",
+      "dex": 165,
+      "generation": 2
+    },
+    {
+      "id": "ledian",
+      "dex": 166,
+      "generation": 2
+    },
+    {
+      "id": "spinarak",
+      "dex": 167,
+      "generation": 2
+    },
+    {
+      "id": "ariados",
+      "dex": 168,
+      "generation": 2
+    },
+    {
+      "id": "crobat",
+      "dex": 169,
+      "generation": 2
+    },
+    {
+      "id": "chinchou",
+      "dex": 170,
+      "generation": 2
+    },
+    {
+      "id": "lanturn",
+      "dex": 171,
+      "generation": 2
+    },
+    {
+      "id": "pichu",
+      "dex": 172,
+      "generation": 2
+    },
+    {
+      "id": "cleffa",
+      "dex": 173,
+      "generation": 2
+    },
+    {
+      "id": "igglybuff",
+      "dex": 174,
+      "generation": 2
+    },
+    {
+      "id": "togepi",
+      "dex": 175,
+      "generation": 2
+    },
+    {
+      "id": "togetic",
+      "dex": 176,
+      "generation": 2
+    },
+    {
+      "id": "natu",
+      "dex": 177,
+      "generation": 2
+    },
+    {
+      "id": "xatu",
+      "dex": 178,
+      "generation": 2
+    },
+    {
+      "id": "mareep",
+      "dex": 179,
+      "generation": 2
+    },
+    {
+      "id": "flaaffy",
+      "dex": 180,
+      "generation": 2
+    },
+    {
+      "id": "ampharos",
+      "dex": 181,
+      "generation": 2
+    },
+    {
+      "id": "bellossom",
+      "dex": 182,
+      "generation": 2
+    },
+    {
+      "id": "marill",
+      "dex": 183,
+      "generation": 2
+    },
+    {
+      "id": "azumarill",
+      "dex": 184,
+      "generation": 2
+    },
+    {
+      "id": "sudowoodo",
+      "dex": 185,
+      "generation": 2
+    },
+    {
+      "id": "politoed",
+      "dex": 186,
+      "generation": 2
+    },
+    {
+      "id": "hoppip",
+      "dex": 187,
+      "generation": 2
+    },
+    {
+      "id": "skiploom",
+      "dex": 188,
+      "generation": 2
+    },
+    {
+      "id": "jumpluff",
+      "dex": 189,
+      "generation": 2
+    },
+    {
+      "id": "aipom",
+      "dex": 190,
+      "generation": 2
+    },
+    {
+      "id": "sunkern",
+      "dex": 191,
+      "generation": 2
+    },
+    {
+      "id": "sunflora",
+      "dex": 192,
+      "generation": 2
+    },
+    {
+      "id": "yanma",
+      "dex": 193,
+      "generation": 2
+    },
+    {
+      "id": "wooper",
+      "dex": 194,
+      "generation": 2
+    },
+    {
+      "id": "quagsire",
+      "dex": 195,
+      "generation": 2
+    },
+    {
+      "id": "espeon",
+      "dex": 196,
+      "generation": 2
+    },
+    {
+      "id": "umbreon",
+      "dex": 197,
+      "generation": 2
+    },
+    {
+      "id": "murkrow",
+      "dex": 198,
+      "generation": 2
+    },
+    {
+      "id": "slowking",
+      "dex": 199,
+      "generation": 2
+    },
+    {
+      "id": "misdreavus",
+      "dex": 200,
+      "generation": 2
+    },
+    {
+      "id": "unown",
+      "dex": 201,
+      "generation": 2
+    },
+    {
+      "id": "wobbuffet",
+      "dex": 202,
+      "generation": 2
+    },
+    {
+      "id": "girafarig",
+      "dex": 203,
+      "generation": 2
+    },
+    {
+      "id": "pineco",
+      "dex": 204,
+      "generation": 2
+    },
+    {
+      "id": "forretress",
+      "dex": 205,
+      "generation": 2
+    },
+    {
+      "id": "dunsparce",
+      "dex": 206,
+      "generation": 2
+    },
+    {
+      "id": "gligar",
+      "dex": 207,
+      "generation": 2
+    },
+    {
+      "id": "steelix",
+      "dex": 208,
+      "generation": 2
+    },
+    {
+      "id": "snubbull",
+      "dex": 209,
+      "generation": 2
+    },
+    {
+      "id": "granbull",
+      "dex": 210,
+      "generation": 2
+    },
+    {
+      "id": "qwilfish",
+      "dex": 211,
+      "generation": 2
+    },
+    {
+      "id": "scizor",
+      "dex": 212,
+      "generation": 2
+    },
+    {
+      "id": "shuckle",
+      "dex": 213,
+      "generation": 2
+    },
+    {
+      "id": "heracross",
+      "dex": 214,
+      "generation": 2
+    },
+    {
+      "id": "sneasel",
+      "dex": 215,
+      "generation": 2
+    },
+    {
+      "id": "teddiursa",
+      "dex": 216,
+      "generation": 2
+    },
+    {
+      "id": "ursaring",
+      "dex": 217,
+      "generation": 2
+    },
+    {
+      "id": "slugma",
+      "dex": 218,
+      "generation": 2
+    },
+    {
+      "id": "magcargo",
+      "dex": 219,
+      "generation": 2
+    },
+    {
+      "id": "swinub",
+      "dex": 220,
+      "generation": 2
+    },
+    {
+      "id": "piloswine",
+      "dex": 221,
+      "generation": 2
+    },
+    {
+      "id": "corsola",
+      "dex": 222,
+      "generation": 2
+    },
+    {
+      "id": "remoraid",
+      "dex": 223,
+      "generation": 2
+    },
+    {
+      "id": "octillery",
+      "dex": 224,
+      "generation": 2
+    },
+    {
+      "id": "delibird",
+      "dex": 225,
+      "generation": 2
+    },
+    {
+      "id": "mantine",
+      "dex": 226,
+      "generation": 2
+    },
+    {
+      "id": "skarmory",
+      "dex": 227,
+      "generation": 2
+    },
+    {
+      "id": "houndour",
+      "dex": 228,
+      "generation": 2
+    },
+    {
+      "id": "houndoom",
+      "dex": 229,
+      "generation": 2
+    },
+    {
+      "id": "kingdra",
+      "dex": 230,
+      "generation": 2
+    },
+    {
+      "id": "phanpy",
+      "dex": 231,
+      "generation": 2
+    },
+    {
+      "id": "donphan",
+      "dex": 232,
+      "generation": 2
+    },
+    {
+      "id": "porygon2",
+      "dex": 233,
+      "generation": 2
+    },
+    {
+      "id": "stantler",
+      "dex": 234,
+      "generation": 2
+    },
+    {
+      "id": "smeargle",
+      "dex": 235,
+      "generation": 2
+    },
+    {
+      "id": "tyrogue",
+      "dex": 236,
+      "generation": 2
+    },
+    {
+      "id": "hitmontop",
+      "dex": 237,
+      "generation": 2
+    },
+    {
+      "id": "smoochum",
+      "dex": 238,
+      "generation": 2
+    },
+    {
+      "id": "elekid",
+      "dex": 239,
+      "generation": 2
+    },
+    {
+      "id": "magby",
+      "dex": 240,
+      "generation": 2
+    },
+    {
+      "id": "miltank",
+      "dex": 241,
+      "generation": 2
+    },
+    {
+      "id": "blissey",
+      "dex": 242,
+      "generation": 2
+    },
+    {
+      "id": "larvitar",
+      "dex": 246,
+      "generation": 2
+    },
+    {
+      "id": "pupitar",
+      "dex": 247,
+      "generation": 2
+    },
+    {
+      "id": "tyranitar",
+      "dex": 248,
+      "generation": 2
+    },
+    {
+      "id": "lugia",
+      "dex": 249,
+      "generation": 2
+    },
+    {
+      "id": "hooh",
+      "dex": 250,
+      "generation": 2
+    },
+    {
+      "id": "treecko",
+      "dex": 252,
+      "generation": 3
+    },
+    {
+      "id": "grovyle",
+      "dex": 253,
+      "generation": 3
+    },
+    {
+      "id": "sceptile",
+      "dex": 254,
+      "generation": 3
+    },
+    {
+      "id": "torchic",
+      "dex": 255,
+      "generation": 3
+    },
+    {
+      "id": "combusken",
+      "dex": 256,
+      "generation": 3
+    },
+    {
+      "id": "blaziken",
+      "dex": 257,
+      "generation": 3
+    },
+    {
+      "id": "mudkip",
+      "dex": 258,
+      "generation": 3
+    },
+    {
+      "id": "marshtomp",
+      "dex": 259,
+      "generation": 3
+    },
+    {
+      "id": "swampert",
+      "dex": 260,
+      "generation": 3
+    },
+    {
+      "id": "ralts",
+      "dex": 280,
+      "generation": 3
+    },
+    {
+      "id": "kirlia",
+      "dex": 281,
+      "generation": 3
+    },
+    {
+      "id": "gardevoir",
+      "dex": 282,
+      "generation": 3
+    },
+    {
+      "id": "aron",
+      "dex": 304,
+      "generation": 3
+    },
+    {
+      "id": "lairon",
+      "dex": 305,
+      "generation": 3
+    },
+    {
+      "id": "aggron",
+      "dex": 306,
+      "generation": 3
+    },
+    {
+      "id": "trapinch",
+      "dex": 328,
+      "generation": 3
+    },
+    {
+      "id": "vibrava",
+      "dex": 329,
+      "generation": 3
+    },
+    {
+      "id": "flygon",
+      "dex": 330,
+      "generation": 3
+    },
+    {
+      "id": "absol",
+      "dex": 359,
+      "generation": 3
+    },
+    {
+      "id": "roserade",
+      "dex": 407,
+      "generation": 4
+    },
+    {
+      "id": "ambipom",
+      "dex": 424,
+      "generation": 4
+    },
+    {
+      "id": "mismagius",
+      "dex": 429,
+      "generation": 4
+    },
+    {
+      "id": "honchkrow",
+      "dex": 430,
+      "generation": 4
+    },
+    {
+      "id": "weavile",
+      "dex": 461,
+      "generation": 4
+    },
+    {
+      "id": "magnezone",
+      "dex": 462,
+      "generation": 4
+    },
+    {
+      "id": "rhyperior",
+      "dex": 464,
+      "generation": 4
+    },
+    {
+      "id": "electivire",
+      "dex": 466,
+      "generation": 4
+    },
+    {
+      "id": "magmortar",
+      "dex": 467,
+      "generation": 4
+    },
+    {
+      "id": "togekiss",
+      "dex": 468,
+      "generation": 4
+    },
+    {
+      "id": "yanmega",
+      "dex": 469,
+      "generation": 4
+    },
+    {
+      "id": "leafeon",
+      "dex": 470,
+      "generation": 4
+    },
+    {
+      "id": "glaceon",
+      "dex": 471,
+      "generation": 4
+    },
+    {
+      "id": "gliscor",
+      "dex": 472,
+      "generation": 4
+    },
+    {
+      "id": "mamoswine",
+      "dex": 473,
+      "generation": 4
+    },
+    {
+      "id": "porygonz",
+      "dex": 474,
+      "generation": 4
+    },
+    {
+      "id": "gallade",
+      "dex": 475,
+      "generation": 4
+    },
+    {
+      "id": "riolu",
+      "dex": 447,
+      "generation": 4
+    },
+    {
+      "id": "lucario",
+      "dex": 448,
+      "generation": 4
+    },
+    {
+      "id": "gible",
+      "dex": 443,
+      "generation": 4
+    },
+    {
+      "id": "gabite",
+      "dex": 444,
+      "generation": 4
+    },
+    {
+      "id": "garchomp",
+      "dex": 445,
+      "generation": 4
+    },
+    {
+      "id": "zorua",
+      "dex": 570,
+      "generation": 5
+    },
+    {
+      "id": "zoroark",
+      "dex": 571,
+      "generation": 5
+    },
+    {
+      "id": "litwick",
+      "dex": 607,
+      "generation": 5
+    },
+    {
+      "id": "lampent",
+      "dex": 608,
+      "generation": 5
+    },
+    {
+      "id": "chandelure",
+      "dex": 609,
+      "generation": 5
+    },
+    {
+      "id": "axew",
+      "dex": 610,
+      "generation": 5
+    },
+    {
+      "id": "fraxure",
+      "dex": 611,
+      "generation": 5
+    },
+    {
+      "id": "haxorus",
+      "dex": 612,
+      "generation": 5
+    },
+    {
+      "id": "froakie",
+      "dex": 656,
+      "generation": 6
+    },
+    {
+      "id": "frogadier",
+      "dex": 657,
+      "generation": 6
+    },
+    {
+      "id": "greninja",
+      "dex": 658,
+      "generation": 6
+    },
+    {
+      "id": "sylveon",
+      "dex": 700,
+      "generation": 6
+    },
+    {
+      "id": "rowlet",
+      "dex": 722,
+      "generation": 7
+    },
+    {
+      "id": "dartrix",
+      "dex": 723,
+      "generation": 7
+    },
+    {
+      "id": "decidueye",
+      "dex": 724,
+      "generation": 7
+    },
+    {
+      "id": "mimikyu",
+      "dex": 778,
+      "generation": 7
+    },
+    {
+      "id": "rookidee",
+      "dex": 821,
+      "generation": 8
+    },
+    {
+      "id": "corvisquire",
+      "dex": 822,
+      "generation": 8
+    },
+    {
+      "id": "corviknight",
+      "dex": 823,
+      "generation": 8
+    },
+    {
+      "id": "wooloo",
+      "dex": 831,
+      "generation": 8
+    },
+    {
+      "id": "dubwool",
+      "dex": 832,
+      "generation": 8
+    },
+    {
+      "id": "dreepy",
+      "dex": 885,
+      "generation": 8
+    },
+    {
+      "id": "drakloak",
+      "dex": 886,
+      "generation": 8
+    },
+    {
+      "id": "dragapult",
+      "dex": 887,
+      "generation": 8
+    },
+    {
+      "id": "tinkatink",
+      "dex": 957,
+      "generation": 9
+    },
+    {
+      "id": "tinkatuff",
+      "dex": 958,
+      "generation": 9
+    },
+    {
+      "id": "tinkaton",
+      "dex": 959,
+      "generation": 9
+    }
   ]
 }

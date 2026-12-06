@@ -78,10 +78,26 @@ describe("sanitizeCobblemonMolang", () => {
       sanitizeCobblemonMolang("q.has_entity ? { if (v.a) { q.sound('foo'); } }; v.x = 1;")
     ).toBe("v.x = 1;");
   });
+
+  it("replaces NaN/Infinity with 0 and strips Bedrock-illegal unary '+' operators", () => {
+    expect(sanitizeCobblemonMolang("NaN-math.sin(q.anim_time*90*1-45)*0.05")).toBe(
+      "0-math.sin(q.anim_time*90*1-45)*0.05"
+    );
+    expect(sanitizeCobblemonMolang("Infinity + math.cos(0)")).toBe("0 + math.cos(0)");
+    expect(sanitizeCobblemonMolang("+math.clamp(0*-2.6, -2.6, 0)")).toBe(
+      "math.clamp(0*-2.6, -2.6, 0)"
+    );
+    expect(sanitizeCobblemonMolang("math.sin(q.anim_time*90*2)*+1")).toBe(
+      "math.sin(q.anim_time*90*2)*1"
+    );
+    expect(sanitizeCobblemonMolang("q.anim_time > 0 ? +5 : -+2")).toBe(
+      "q.anim_time > 0 ? 5 : -2"
+    );
+  });
 });
 
 describe("importCobblemonRoster", () => {
-  it("imports all 6 M1 species from the Cobblemon JAR into temp output dirs", async () => {
+  it("imports the full curated roster from the Cobblemon JAR with biome spawns and pruned animations", async () => {
     const outRoot = createTempDir("living-realms-importer-");
     const bpOutDir = path.join(outRoot, "bp");
     const rpOutDir = path.join(outRoot, "rp");
@@ -95,8 +111,8 @@ describe("importCobblemonRoster", () => {
       coreGeneratedDir
     });
 
-    expect(result.speciesCount).toBe(56);
-    expect(result.moveCount).toBeGreaterThan(150);
+    expect(result.speciesCount).toBeGreaterThanOrEqual(290);
+    expect(result.moveCount).toBeGreaterThan(200);
     expect(result.maxBoneCount).toBeGreaterThanOrEqual(90);
     expect(result.fallbackPoserSpecies).toEqual(
       expect.arrayContaining(["squirtle", "gengar", "gardevoir", "wooloo"])
@@ -133,11 +149,13 @@ describe("importCobblemonRoster", () => {
         string,
         {
           id: string;
+          spawnLevelMin?: number;
+          spawnLevelMax?: number;
           evolutions: Array<{ targetId: string; level?: number; item?: string; friendship?: number; timeOfDay?: string }>;
         }
       >;
     };
-    expect(speciesModule.SPECIES).toHaveLength(56);
+    expect(speciesModule.SPECIES).toHaveLength(result.speciesCount);
     expect(speciesModule.SPECIES_BY_ID.pikachu.evolutions).toContainEqual(
       expect.objectContaining({ targetId: "raichu", item: "livingrealms:thunder_stone" })
     );
@@ -154,7 +172,11 @@ describe("importCobblemonRoster", () => {
       expect.objectContaining({ targetId: "umbreon", friendship: 160, timeOfDay: "night" })
     );
     expect(speciesModule.SPECIES_BY_ID.piloswine.evolutions).toContainEqual(
-      expect.objectContaining({ targetId: "mamoswine", level: 42 })
+      expect.objectContaining({ targetId: "mamoswine", level: 36 })
+    );
+    expect(speciesModule.SPECIES_BY_ID.magikarp.spawnLevelMin).toBeGreaterThanOrEqual(2);
+    expect(speciesModule.SPECIES_BY_ID.magikarp.spawnLevelMax).toBeGreaterThanOrEqual(
+      speciesModule.SPECIES_BY_ID.magikarp.spawnLevelMin ?? 2
     );
 
     const rosterJson = JSON.parse(fs.readFileSync(ROSTER_PATH, "utf8")) as
@@ -207,9 +229,17 @@ describe("importCobblemonRoster", () => {
 
       const animText = fs.readFileSync(animPath, "utf8");
       expect(animText).not.toMatch(/q\.r\.yaw_change|q\.limb_swing|q\.sound\(|q\.has_entity/);
+      expect(animText).not.toMatch(/\n/); // minified JSON
 
       // Cross-reference RP entity textures, geometry, animations, sound_effects, and render controllers
-      const animJson = JSON.parse(animText) as { animations: Record<string, unknown> };
+      const animJson = JSON.parse(animText) as {
+        geckolib_format_version?: unknown;
+        animations: Record<string, unknown>;
+      };
+      expect(animJson.geckolib_format_version).toBeUndefined();
+      for (const k of Object.keys(animJson.animations)) {
+        expect(k.startsWith("animation.")).toBe(true);
+      }
       const animCtrlJson = JSON.parse(fs.readFileSync(animCtrlPath, "utf8")) as {
         animation_controllers: Record<
           string,
@@ -308,7 +338,7 @@ describe("importCobblemonRoster", () => {
 
       const spawnRule = JSON.parse(fs.readFileSync(spawnRulePath, "utf8")) as {
         "minecraft:spawn_rules": {
-          description: { identifier: string };
+          description: { identifier: string; population_control: string };
           conditions: Array<{ "minecraft:biome_filter": unknown }>;
         };
       };
@@ -318,10 +348,28 @@ describe("importCobblemonRoster", () => {
       const biomeFilterStr = JSON.stringify(
         spawnRule["minecraft:spawn_rules"].conditions[0]["minecraft:biome_filter"]
       );
-      for (const biome of entry.biomes) {
+      expect(biomeFilterStr.length).toBeGreaterThan(2);
+      for (const biome of entry.biomes ?? []) {
         expect(biomeFilterStr).toContain(biome);
       }
     }
+
+    // Verify water spawn mapping on Magikarp & animation cleanup on Pupitar / Venusaur / Corviknight
+    const magikarpSpawn = JSON.parse(
+      fs.readFileSync(path.join(bpOutDir, "spawn_rules/mon_magikarp.json"), "utf8")
+    ) as {
+      "minecraft:spawn_rules": {
+        description: { population_control: string };
+        conditions: Array<Record<string, unknown>>;
+      };
+    };
+    expect(magikarpSpawn["minecraft:spawn_rules"].description.population_control).toBe("water_animal");
+    expect(magikarpSpawn["minecraft:spawn_rules"].conditions[0]["minecraft:spawns_underwater"]).toBeDefined();
+
+    const pupitarAnim = JSON.parse(
+      fs.readFileSync(path.join(rpOutDir, "animations/mon_pupitar.animation.json"), "utf8")
+    ) as { animations: Record<string, unknown> };
+    expect(pupitarAnim.animations.demopose).toBeUndefined();
 
     // Emissive texture & render controller checks for Charmander and Pikachu
     for (const emissiveId of ["charmander", "pikachu"]) {
