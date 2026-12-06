@@ -13,9 +13,14 @@ import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import {
   ChunkClaimService,
   QuestEngine,
+  SPECIES_BY_ID,
   TeamStore,
   TeleportService,
+  classifyTerrainBlock,
+  getBearingAndDistance,
+  getCompassDirection,
   planUltimineBlocks,
+  renderTerrainMinimap,
   toChunkCoords,
   type UltimineShape
 } from "@living-realms/core";
@@ -52,6 +57,8 @@ export function registerFtbRuntime(deps: {
   jade?: {
     isJadeEnabled: (playerId: string) => boolean;
     toggleJade: (player: Player) => boolean;
+    isJourneyMapEnabled: (playerId: string) => boolean;
+    toggleJourneyMap: (player: Player) => boolean;
   };
 }): void {
   const { teamStore, claimService, questEngine, teleportService, jade } = deps;
@@ -380,6 +387,111 @@ export function registerFtbRuntime(deps: {
     }
   }
 
+  async function openJourneyMapMenu(player: Player): Promise<void> {
+    const px = Math.floor(player.location.x);
+    const pz = Math.floor(player.location.z);
+    const grid: string[][] = [];
+    for (let gz = -5; gz <= 5; gz++) {
+      const row: string[] = [];
+      for (let gx = -5; gx <= 5; gx++) {
+        try {
+          const top = player.dimension.getTopmostBlock({ x: px + gx * 4, z: pz + gz * 4 });
+          row.push(top ? classifyTerrainBlock(top.typeId) : "§8+");
+        } catch {
+          row.push("§8+");
+        }
+      }
+      grid.push(row);
+    }
+
+    const minimap = renderTerrainMinimap(grid, getCompassDirection(player.getRotation().y));
+
+    const nearbyMons: Array<{ label: string; distance: number }> = [];
+    try {
+      for (const e of player.dimension.getEntities({ location: player.location, maxDistance: 48 })) {
+        if (!e.typeId.startsWith("livingrealms:mon_") || e.hasTag("lr_companion")) continue;
+        const speciesId = e.typeId.slice("livingrealms:mon_".length);
+        const name = SPECIES_BY_ID[speciesId]?.name ?? speciesId;
+        const { distance, dir } = getBearingAndDistance(
+          player.location.x,
+          player.location.z,
+          e.location.x,
+          e.location.z
+        );
+        const isShiny =
+          (e.getComponent(EntityComponentTypes.Variant) as { value?: number } | undefined)?.value === 1;
+        nearbyMons.push({
+          distance,
+          label: `${isShiny ? "[SHINY] " : ""}${name} (${distance}m ${dir})`
+        });
+      }
+    } catch {
+      // ignore entity radar exceptions
+    }
+    nearbyMons.sort((a, b) => a.distance - b.distance);
+    const top5 = nearbyMons.slice(0, 5).map((m) => `- ${m.label}`);
+
+    const deathLoc = teleportService.getDeath(player.id);
+    const deathLine = deathLoc
+      ? `Death Waypoint: ${Math.floor(deathLoc.x)}, ${Math.floor(deathLoc.y)}, ${Math.floor(deathLoc.z)} (${normalizeDimId(deathLoc.dimensionId)})`
+      : "No active Death Waypoint";
+
+    const jmOn = jade ? jade.isJourneyMapEnabled(player.id) : true;
+    const bodyParts = [
+      minimap,
+      "",
+      `§c${deathLine}§r`,
+      top5.length > 0 ? `§dNearby Pokemon (48m):§r\n${top5.join("\n")}` : "No wild Pokemon within 48m."
+    ];
+
+    const form = new ActionFormData()
+      .title("JourneyMap & PokeRadar")
+      .body(bodyParts.join("\n"));
+
+    const actions: Array<() => Promise<void> | void> = [];
+    if (jade) {
+      form.button(`JourneyMap HUD: ${jmOn ? "ON" : "OFF"}`);
+      actions.push(() => {
+        const next = jade.toggleJourneyMap(player);
+        player.sendMessage(`JourneyMap HUD is now ${next ? "ON" : "OFF"}.`);
+      });
+    }
+    if (deathLoc) {
+      form.button("Teleport to Death Waypoint");
+      actions.push(() => {
+        teleportService.recordBack(player.id, {
+          dimensionId: normalizeDimId(player.dimension.id),
+          x: player.location.x,
+          y: player.location.y,
+          z: player.location.z
+        });
+        player.teleport(
+          { x: deathLoc.x, y: deathLoc.y, z: deathLoc.z },
+          { dimension: world.getDimension(deathLoc.dimensionId) }
+        );
+        teleportService.clearDeath(player.id);
+        player.sendMessage("Teleported to your Death Waypoint.");
+      });
+      form.button("Clear Death Waypoint");
+      actions.push(() => {
+        teleportService.clearDeath(player.id);
+        player.sendMessage("Cleared active Death Waypoint.");
+      });
+    }
+    form.button("Manage Waypoints & Homes");
+    actions.push(() => openTeleportMenu(player));
+    form.button("Close");
+
+    const res = await form.show(player);
+    if (res.canceled || res.selection === undefined) {
+      return;
+    }
+    const handler = actions[res.selection];
+    if (handler) {
+      await handler();
+    }
+  }
+
   async function openGuidebook(player: Player): Promise<void> {
     const { cx, cz } = toChunkCoords(player.location.x, player.location.z);
     const jadeOn = jade ? jade.isJadeEnabled(player.id) : false;
@@ -388,6 +500,7 @@ export function registerFtbRuntime(deps: {
       .body("Select a co-op pillar:")
       .button("Teams")
       .button("Claimed Chunks (7x7 Map)")
+      .button("JourneyMap & Radar")
       .button("Ultimine Settings")
       .button("Quest Book")
       .button("Waypoints & Teleports");
@@ -404,12 +517,14 @@ export function registerFtbRuntime(deps: {
     } else if (res.selection === 1) {
       await openChunkMapMenu(player, cx, cz);
     } else if (res.selection === 2) {
-      await openUltimineMenu(player);
+      await openJourneyMapMenu(player);
     } else if (res.selection === 3) {
-      await openQuestBookMenu(player);
+      await openUltimineMenu(player);
     } else if (res.selection === 4) {
+      await openQuestBookMenu(player);
+    } else if (res.selection === 5) {
       await openTeleportMenu(player);
-    } else if (res.selection === 5 && jade) {
+    } else if (res.selection === 6 && jade) {
       const enabled = jade.toggleJade(player);
       player.sendMessage(`Jade HUD is now ${enabled ? "ON" : "OFF"}.`);
     }
@@ -536,15 +651,18 @@ export function registerFtbRuntime(deps: {
     }
   });
 
-  // Record death location for /back
+  // Record death location for /back and JourneyMap Death Waypoint
   world.afterEvents.entityDie.subscribe((ev) => {
     if (ev.deadEntity instanceof Player) {
-      teleportService.recordBack(ev.deadEntity.id, {
+      const loc = {
         dimensionId: normalizeDimId(ev.deadEntity.dimension.id),
         x: ev.deadEntity.location.x,
         y: ev.deadEntity.location.y,
         z: ev.deadEntity.location.z
-      });
+      };
+      teleportService.recordBack(ev.deadEntity.id, loc);
+      teleportService.recordDeath(ev.deadEntity.id, loc);
+      ev.deadEntity.sendMessage("Death waypoint recorded! Check your JourneyMap HUD or Co-op Guidebook.");
     }
   });
 }

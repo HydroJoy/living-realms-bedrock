@@ -15,6 +15,7 @@ interface PendingTpa {
 interface PersistedTeleportState {
   homesByPlayer: Record<string, Record<string, DimVec3>>;
   backByPlayer: Record<string, DimVec3>;
+  deathByPlayer?: Record<string, DimVec3>;
   tpaByTarget: Record<string, PendingTpa>;
 }
 
@@ -45,11 +46,13 @@ export class TeleportService {
       ? {
           homesByPlayer: loaded.homesByPlayer ? { ...loaded.homesByPlayer } : {},
           backByPlayer: loaded.backByPlayer ? { ...loaded.backByPlayer } : {},
+          deathByPlayer: loaded.deathByPlayer ? { ...loaded.deathByPlayer } : {},
           tpaByTarget: loaded.tpaByTarget ? { ...loaded.tpaByTarget } : {}
         }
       : {
           homesByPlayer: {},
           backByPlayer: {},
+          deathByPlayer: {},
           tpaByTarget: {}
         };
   }
@@ -167,6 +170,26 @@ export class TeleportService {
   getBack(playerId: string): DimVec3 | undefined {
     const loc = this.state.backByPlayer[playerId];
     return loc ? cloneVec(loc) : undefined;
+  }
+
+  recordDeath(playerId: string, loc: DimVec3): void {
+    if (!this.state.deathByPlayer) {
+      this.state.deathByPlayer = {};
+    }
+    this.state.deathByPlayer[playerId] = cloneVec(loc);
+    this.persist();
+  }
+
+  getDeath(playerId: string): DimVec3 | undefined {
+    const loc = this.state.deathByPlayer?.[playerId];
+    return loc ? cloneVec(loc) : undefined;
+  }
+
+  clearDeath(playerId: string): void {
+    if (this.state.deathByPlayer && playerId in this.state.deathByPlayer) {
+      delete this.state.deathByPlayer[playerId];
+      this.persist();
+    }
   }
 
   private persist(): void {

@@ -43,7 +43,7 @@ world.afterEvents.worldLoad.subscribe(() => {
     teamStore,
     questsConfig.quests as QuestDef[]
   );
-  const teleportService = new TeleportService(store);
+  const teleportService = new TeleportService(store, 8);
 
   const partyStore = new PartyStore(store, bus);
   const battleEngine = new PokemonBattleEngine(bus);
@@ -52,7 +52,7 @@ world.afterEvents.worldLoad.subscribe(() => {
   const architectService = new ArchitectWorkbenchService(store, bus, teamStore);
   const villagerService = new VillagerService(store, bus, travelersConfig.mysteryEggPools);
 
-  const jade = registerJadeRuntime({ claimService, teamStore, villagerService });
+  const jade = registerJadeRuntime({ claimService, teamStore, villagerService, teleportService });
   registerPokemonRuntime({ partyStore, battleEngine, pvpEngine });
   registerBackpackRuntime({ backpackStore });
   registerFtbRuntime({ teamStore, claimService, questEngine, teleportService, jade });
