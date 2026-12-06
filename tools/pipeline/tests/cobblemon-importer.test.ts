@@ -95,10 +95,12 @@ describe("importCobblemonRoster", () => {
       coreGeneratedDir
     });
 
-    expect(result.speciesCount).toBe(6);
-    expect(result.moveCount).toBeGreaterThan(50);
+    expect(result.speciesCount).toBe(56);
+    expect(result.moveCount).toBeGreaterThan(150);
     expect(result.maxBoneCount).toBeGreaterThanOrEqual(90);
-    expect(result.fallbackPoserSpecies).toEqual(expect.arrayContaining(["squirtle", "wooloo"]));
+    expect(result.fallbackPoserSpecies).toEqual(
+      expect.arrayContaining(["squirtle", "gengar", "gardevoir", "wooloo"])
+    );
     expect(result.fallbackPoserSpecies).not.toContain("bulbasaur");
     expect(result.fallbackPoserSpecies).not.toContain("charmander");
     expect(result.fallbackPoserSpecies).not.toContain("pikachu");
@@ -121,19 +123,44 @@ describe("importCobblemonRoster", () => {
     expect(movesModule.MOVES.tackle.power).toBe(40);
 
     const speciesModule = (await import(speciesTsPath)) as {
-      SPECIES: Array<{ id: string; dex: number; learnset: Array<{ level: number; moveId: string }> }>;
+      SPECIES: Array<{
+        id: string;
+        dex: number;
+        learnset: Array<{ level: number; moveId: string }>;
+        evolutions: Array<{ targetId: string; level?: number; item?: string; friendship?: number; timeOfDay?: string }>;
+      }>;
+      SPECIES_BY_ID: Record<
+        string,
+        {
+          id: string;
+          evolutions: Array<{ targetId: string; level?: number; item?: string; friendship?: number; timeOfDay?: string }>;
+        }
+      >;
     };
-    expect(speciesModule.SPECIES).toHaveLength(6);
-    expect(speciesModule.SPECIES.map((s) => s.id)).toEqual([
-      "bulbasaur",
-      "charmander",
-      "squirtle",
-      "pikachu",
-      "eevee",
-      "wooloo"
-    ]);
+    expect(speciesModule.SPECIES).toHaveLength(56);
+    expect(speciesModule.SPECIES_BY_ID.pikachu.evolutions).toContainEqual(
+      expect.objectContaining({ targetId: "raichu", item: "livingrealms:thunder_stone" })
+    );
+    expect(speciesModule.SPECIES_BY_ID.haunter.evolutions).toContainEqual(
+      expect.objectContaining({ targetId: "gengar", item: "livingrealms:link_cable" })
+    );
+    expect(speciesModule.SPECIES_BY_ID.scyther.evolutions).toContainEqual(
+      expect.objectContaining({ targetId: "scizor", item: "livingrealms:link_cable" })
+    );
+    expect(speciesModule.SPECIES_BY_ID.eevee.evolutions).toContainEqual(
+      expect.objectContaining({ targetId: "espeon", friendship: 160, timeOfDay: "day" })
+    );
+    expect(speciesModule.SPECIES_BY_ID.eevee.evolutions).toContainEqual(
+      expect.objectContaining({ targetId: "umbreon", friendship: 160, timeOfDay: "night" })
+    );
+    expect(speciesModule.SPECIES_BY_ID.piloswine.evolutions).toContainEqual(
+      expect.objectContaining({ targetId: "mamoswine", level: 42 })
+    );
 
-    const rosterRaw = JSON.parse(fs.readFileSync(ROSTER_PATH, "utf8")) as RosterEntry[];
+    const rosterJson = JSON.parse(fs.readFileSync(ROSTER_PATH, "utf8")) as
+      | RosterEntry[]
+      | { species: RosterEntry[] };
+    const rosterRaw = Array.isArray(rosterJson) ? rosterJson : rosterJson.species;
     const soundDefsPath = path.join(rpOutDir, "sounds/sound_definitions.json");
     expect(fs.existsSync(soundDefsPath)).toBe(true);
     const soundDefs = JSON.parse(fs.readFileSync(soundDefsPath, "utf8")) as {

@@ -1,50 +1,79 @@
-[
-  {
-    "id": "bulbasaur",
-    "dex": 1,
-    "generation": 1,
-    "biomes": ["forest", "livingrealms:autumn_maple_grove"],
-    "starter": true,
-    "weight": 8
-  },
-  {
-    "id": "charmander",
-    "dex": 4,
-    "generation": 1,
-    "biomes": ["hills", "savanna", "livingrealms:autumn_maple_grove"],
-    "starter": true,
-    "weight": 8
-  },
-  {
-    "id": "squirtle",
-    "dex": 7,
-    "generation": 1,
-    "biomes": ["river", "beach"],
-    "starter": true,
-    "weight": 8
-  },
-  {
-    "id": "pikachu",
-    "dex": 25,
-    "generation": 1,
-    "biomes": ["forest", "livingrealms:autumn_maple_grove"],
-    "starter": true,
-    "weight": 10
-  },
-  {
-    "id": "eevee",
-    "dex": 133,
-    "generation": 1,
-    "biomes": ["plains", "livingrealms:autumn_maple_grove"],
-    "starter": true,
-    "weight": 10
-  },
-  {
-    "id": "wooloo",
-    "dex": 831,
-    "generation": 8,
-    "biomes": ["plains", "livingrealms:autumn_maple_grove"],
-    "starter": false,
-    "weight": 18
-  }
-]
+{
+  "species": [
+    { "id": "bulbasaur", "dex": 1, "generation": 1, "starter": true, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 8 },
+    { "id": "ivysaur", "dex": 2, "generation": 1, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 3 },
+    { "id": "venusaur", "dex": 3, "generation": 1, "biomes": ["forest"], "weight": 1 },
+
+    { "id": "charmander", "dex": 4, "generation": 1, "starter": true, "biomes": ["hills", "savanna", "livingrealms:autumn_maple_grove"], "weight": 8 },
+    { "id": "charmeleon", "dex": 5, "generation": 1, "biomes": ["hills", "savanna"], "weight": 3 },
+    { "id": "charizard", "dex": 6, "generation": 1, "biomes": ["mountains", "savanna"], "weight": 1 },
+
+    { "id": "squirtle", "dex": 7, "generation": 1, "starter": true, "biomes": ["river", "beach"], "weight": 8 },
+    { "id": "wartortle", "dex": 8, "generation": 1, "biomes": ["river", "beach"], "weight": 3 },
+    { "id": "blastoise", "dex": 9, "generation": 1, "biomes": ["ocean", "beach"], "weight": 1 },
+
+    { "id": "pikachu", "dex": 25, "generation": 1, "starter": true, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 10 },
+    { "id": "raichu", "dex": 26, "generation": 1, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 2 },
+
+    { "id": "vulpix", "dex": 37, "generation": 1, "biomes": ["forest", "taiga", "livingrealms:autumn_maple_grove"], "weight": 10 },
+    { "id": "ninetales", "dex": 38, "generation": 1, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 2 },
+
+    { "id": "growlithe", "dex": 58, "generation": 1, "biomes": ["plains", "savanna"], "weight": 10 },
+    { "id": "arcanine", "dex": 59, "generation": 1, "biomes": ["savanna"], "weight": 2 },
+
+    { "id": "gastly", "dex": 92, "generation": 1, "biomes": ["swamp", "monster"], "weight": 10 },
+    { "id": "haunter", "dex": 93, "generation": 1, "biomes": ["swamp", "monster"], "weight": 4 },
+    { "id": "gengar", "dex": 94, "generation": 1, "biomes": ["monster"], "weight": 1 },
+
+    { "id": "scyther", "dex": 123, "generation": 1, "biomes": ["forest", "plains"], "weight": 6 },
+    { "id": "scizor", "dex": 212, "generation": 2, "biomes": ["forest"], "weight": 1 },
+
+    { "id": "magikarp", "dex": 129, "generation": 1, "biomes": ["river", "ocean"], "weight": 16 },
+    { "id": "gyarados", "dex": 130, "generation": 1, "biomes": ["ocean"], "weight": 2 },
+    { "id": "lapras", "dex": 131, "generation": 1, "biomes": ["ocean", "frozen_ocean"], "weight": 3 },
+
+    { "id": "eevee", "dex": 133, "generation": 1, "starter": true, "biomes": ["plains", "livingrealms:autumn_maple_grove"], "weight": 10 },
+    { "id": "vaporeon", "dex": 134, "generation": 1, "biomes": ["river", "ocean"], "weight": 1 },
+    { "id": "jolteon", "dex": 135, "generation": 1, "biomes": ["plains"], "weight": 1 },
+    { "id": "flareon", "dex": 136, "generation": 1, "biomes": ["savanna", "desert"], "weight": 1 },
+    { "id": "espeon", "dex": 196, "generation": 2, "biomes": ["plains", "livingrealms:autumn_maple_grove"], "weight": 1 },
+    { "id": "umbreon", "dex": 197, "generation": 2, "biomes": ["forest", "swamp"], "weight": 1 },
+
+    { "id": "wooper", "dex": 194, "generation": 2, "biomes": ["swamp", "river"], "weight": 14 },
+    { "id": "quagsire", "dex": 195, "generation": 2, "biomes": ["swamp", "river"], "weight": 4 },
+
+    { "id": "swinub", "dex": 220, "generation": 2, "biomes": ["taiga", "cold"], "weight": 12 },
+    { "id": "piloswine", "dex": 221, "generation": 2, "biomes": ["taiga", "cold"], "weight": 4 },
+    { "id": "mamoswine", "dex": 473, "generation": 4, "biomes": ["cold"], "weight": 1 },
+
+    { "id": "larvitar", "dex": 246, "generation": 2, "biomes": ["mountains", "hills"], "weight": 6 },
+    { "id": "pupitar", "dex": 247, "generation": 2, "biomes": ["mountains"], "weight": 2 },
+    { "id": "tyranitar", "dex": 248, "generation": 2, "biomes": ["mountains"], "weight": 1 },
+
+    { "id": "ralts", "dex": 280, "generation": 3, "biomes": ["forest", "livingrealms:autumn_maple_grove"], "weight": 8 },
+    { "id": "kirlia", "dex": 281, "generation": 3, "biomes": ["forest"], "weight": 3 },
+    { "id": "gardevoir", "dex": 282, "generation": 3, "biomes": ["forest"], "weight": 1 },
+
+    { "id": "aron", "dex": 304, "generation": 3, "biomes": ["mountains", "hills"], "weight": 10 },
+    { "id": "lairon", "dex": 305, "generation": 3, "biomes": ["mountains"], "weight": 3 },
+    { "id": "aggron", "dex": 306, "generation": 3, "biomes": ["mountains"], "weight": 1 },
+
+    { "id": "trapinch", "dex": 328, "generation": 3, "biomes": ["desert", "savanna"], "weight": 10 },
+    { "id": "vibrava", "dex": 329, "generation": 3, "biomes": ["desert"], "weight": 3 },
+    { "id": "flygon", "dex": 330, "generation": 3, "biomes": ["desert"], "weight": 1 },
+
+    { "id": "riolu", "dex": 447, "generation": 4, "biomes": ["mountains", "taiga"], "weight": 5 },
+    { "id": "lucario", "dex": 448, "generation": 4, "biomes": ["mountains"], "weight": 1 },
+
+    { "id": "litwick", "dex": 607, "generation": 5, "biomes": ["nether", "swamp"], "weight": 8 },
+    { "id": "lampent", "dex": 608, "generation": 5, "biomes": ["nether"], "weight": 3 },
+    { "id": "chandelure", "dex": 609, "generation": 5, "biomes": ["nether"], "weight": 1 },
+
+    { "id": "rookidee", "dex": 821, "generation": 8, "biomes": ["plains", "forest", "livingrealms:autumn_maple_grove"], "weight": 14 },
+    { "id": "corvisquire", "dex": 822, "generation": 8, "biomes": ["forest", "hills"], "weight": 5 },
+    { "id": "corviknight", "dex": 823, "generation": 8, "biomes": ["mountains", "hills"], "weight": 1 },
+
+    { "id": "wooloo", "dex": 831, "generation": 8, "biomes": ["plains", "livingrealms:autumn_maple_grove"], "weight": 16 },
+    { "id": "dubwool", "dex": 832, "generation": 8, "biomes": ["plains"], "weight": 4 }
+  ]
+}

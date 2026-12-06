@@ -45,7 +45,13 @@ export interface SpeciesDef {
   baseScale: number;
   hitbox: { width: number; height: number };
   learnset: Array<{ level: number; moveId: string }>;
-  evolutions: Array<{ targetId: string; level?: number; item?: string; friendship?: number }>;
+  evolutions: Array<{
+    targetId: string;
+    level?: number;
+    item?: string;
+    friendship?: number;
+    timeOfDay?: "day" | "night";
+  }>;
 }
 
 interface RawShowdownMove {
@@ -99,6 +105,9 @@ interface RawCobblemonSpecies {
       variant?: string;
       minLevel?: number;
       amount?: number;
+      range?: string;
+      itemCondition?: string;
+      move?: string;
     }>;
   }>;
 }
@@ -1036,6 +1045,27 @@ function resolveEmissiveFromVariation(variation: ResolverVariation | undefined):
   return undefined;
 }
 
+function normalizeEvoItem(rawItem: string | undefined, evoVariant?: string): string | undefined {
+  if (!rawItem) {
+    return evoVariant === "trade" ? "livingrealms:link_cable" : undefined;
+  }
+  const slug = rawItem.replace(/^cobblemon:/, "").replace(/^livingrealms:/, "").trim().toLowerCase();
+  if (slug === "metal_coat") {
+    return "livingrealms:link_cable";
+  }
+  if (
+    slug === "fire_stone" ||
+    slug === "water_stone" ||
+    slug === "thunder_stone" ||
+    slug === "leaf_stone" ||
+    slug === "moon_stone" ||
+    slug === "link_cable"
+  ) {
+    return `livingrealms:${slug}`;
+  }
+  return evoVariant === "trade" ? "livingrealms:link_cable" : `livingrealms:${slug}`;
+}
+
 export async function importCobblemonRoster(opts: {
   jarPath: string;
   rosterPath: string;
@@ -1096,6 +1126,7 @@ export async function importCobblemonRoster(opts: {
   }
 
   const neededMoveIds = new Set<string>(["tackle"]);
+  const rosterIds = new Set(roster.map((r) => r.id));
   const speciesList: SpeciesDef[] = [];
   const fallbackPoserSpecies: string[] = [];
   let maxBoneCount = 0;
@@ -1138,7 +1169,9 @@ export async function importCobblemonRoster(opts: {
     for (const evo of rawSpecies.evolutions ?? []) {
       if (!evo.result) continue;
       const targetId = evo.result.trim().toLowerCase().replace(/\s+/g, "_");
+      if (!rosterIds.has(targetId)) continue;
       const evoDef: SpeciesDef["evolutions"][number] = { targetId };
+      let hasMoveReq = false;
       for (const req of evo.requirements ?? []) {
         if (req.variant === "level" && typeof req.minLevel === "number") {
           evoDef.level = req.minLevel;
@@ -1146,11 +1179,38 @@ export async function importCobblemonRoster(opts: {
         if (req.variant === "friendship" && typeof req.amount === "number") {
           evoDef.friendship = req.amount;
         }
+        if (req.variant === "time_range" && (req.range === "day" || req.range === "night")) {
+          evoDef.timeOfDay = req.range;
+        }
+        if (req.variant === "item" || req.variant === "held_item") {
+          const norm = normalizeEvoItem(req.itemCondition, evo.variant);
+          if (norm) evoDef.item = norm;
+        }
+        if (req.variant === "has_move") {
+          hasMoveReq = true;
+        }
       }
       if (evo.requiredContext) {
-        evoDef.item = evo.requiredContext;
+        const norm = normalizeEvoItem(evo.requiredContext, evo.variant);
+        if (norm) evoDef.item = norm;
+      } else if (evo.variant === "trade" && !evoDef.item) {
+        evoDef.item = "livingrealms:link_cable";
       }
-      evolutions.push(evoDef);
+      if (
+        hasMoveReq &&
+        evoDef.level === undefined &&
+        evoDef.item === undefined &&
+        evoDef.friendship === undefined
+      ) {
+        evoDef.level = 42;
+      }
+      if (
+        evoDef.level !== undefined ||
+        evoDef.item !== undefined ||
+        evoDef.friendship !== undefined
+      ) {
+        evolutions.push(evoDef);
+      }
     }
 
     const speciesDef: SpeciesDef = {
@@ -1369,6 +1429,23 @@ export async function importCobblemonRoster(opts: {
     sound_definitions: soundDefinitions
   });
 
+  // Merge Pokemon entity display names into RP/texts/en_US.lang
+  const langPath = path.join(opts.rpOutDir, "texts/en_US.lang");
+  let existingLangLines: string[] = [];
+  if (fs.existsSync(langPath)) {
+    existingLangLines = fs
+      .readFileSync(langPath, "utf8")
+      .split(/\r?\n/)
+      .filter((line) => line.length > 0 && !line.startsWith("entity.livingrealms:mon_"));
+  }
+  const monLangLines = speciesList.map(
+    (sp) => `entity.livingrealms:mon_${sp.id}.name=${sp.name}`
+  );
+  const langContent = `${[...existingLangLines, ...monLangLines].join("\n")}\n`;
+  assertNoEmoji(langContent, langPath);
+  fs.mkdirSync(path.dirname(langPath), { recursive: true });
+  fs.writeFileSync(langPath, langContent, "utf8");
+
   // Generate moves.generated.ts and species.generated.ts
   const extractedMoves = extractShowdownMoves(rawMoves, neededMoveIds);
   fs.mkdirSync(opts.coreGeneratedDir, { recursive: true });
@@ -1419,7 +1496,13 @@ export interface SpeciesDef {
   baseScale: number;
   hitbox: { width: number; height: number };
   learnset: Array<{ level: number; moveId: string }>;
-  evolutions: Array<{ targetId: string; level?: number; item?: string; friendship?: number }>;
+  evolutions: Array<{
+    targetId: string;
+    level?: number;
+    item?: string;
+    friendship?: number;
+    timeOfDay?: "day" | "night";
+  }>;
 }
 
 export const SPECIES: SpeciesDef[] = ${JSON.stringify(speciesList, null, 2)};

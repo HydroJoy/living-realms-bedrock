@@ -14,6 +14,19 @@ export interface MoveDef {
 }
 
 export const MOVES: Record<string, MoveDef> = {
+  "acidarmor": {
+    "id": "acidarmor",
+    "name": "Acid Armor",
+    "type": "Poison",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "def": 2
+    }
+  },
   "agility": {
     "id": "agility",
     "name": "Agility",
@@ -27,6 +40,56 @@ export const MOVES: Record<string, MoveDef> = {
       "spe": 2
     }
   },
+  "airslash": {
+    "id": "airslash",
+    "name": "Air Slash",
+    "type": "Flying",
+    "category": "Special",
+    "power": 75,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0
+  },
+  "amnesia": {
+    "id": "amnesia",
+    "name": "Amnesia",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "spd": 2
+    }
+  },
+  "ancientpower": {
+    "id": "ancientpower",
+    "name": "Ancient Power",
+    "type": "Rock",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1,
+      "def": 1,
+      "spa": 1,
+      "spd": 1,
+      "spe": 1
+    }
+  },
+  "aquaring": {
+    "id": "aquaring",
+    "name": "Aqua Ring",
+    "type": "Water",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
   "aquatail": {
     "id": "aquatail",
     "name": "Aqua Tail",
@@ -36,6 +99,62 @@ export const MOVES: Record<string, MoveDef> = {
     "accuracy": 90,
     "pp": 10,
     "priority": 0
+  },
+  "assurance": {
+    "id": "assurance",
+    "name": "Assurance",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "astonish": {
+    "id": "astonish",
+    "name": "Astonish",
+    "type": "Ghost",
+    "category": "Physical",
+    "power": 30,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "aurasphere": {
+    "id": "aurasphere",
+    "name": "Aura Sphere",
+    "type": "Fighting",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "aurorabeam": {
+    "id": "aurorabeam",
+    "name": "Aurora Beam",
+    "type": "Ice",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "atk": -1
+    }
+  },
+  "autotomize": {
+    "id": "autotomize",
+    "name": "Autotomize",
+    "type": "Steel",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spe": 2
+    }
   },
   "babydolleyes": {
     "id": "babydolleyes",
@@ -60,6 +179,16 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 40,
     "priority": 0
   },
+  "bide": {
+    "id": "bide",
+    "name": "Bide",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 1
+  },
   "bite": {
     "id": "bite",
     "name": "Bite",
@@ -68,6 +197,70 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 60,
     "accuracy": 100,
     "pp": 25,
+    "priority": 0
+  },
+  "blizzard": {
+    "id": "blizzard",
+    "name": "Blizzard",
+    "type": "Ice",
+    "category": "Special",
+    "power": 110,
+    "accuracy": 70,
+    "pp": 5,
+    "priority": 0,
+    "status": "frz",
+    "statusChance": 10
+  },
+  "bodyslam": {
+    "id": "bodyslam",
+    "name": "Body Slam",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 85,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "status": "par",
+    "statusChance": 30
+  },
+  "bonerush": {
+    "id": "bonerush",
+    "name": "Bone Rush",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 25,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": 0
+  },
+  "boomburst": {
+    "id": "boomburst",
+    "name": "Boomburst",
+    "type": "Normal",
+    "category": "Special",
+    "power": 140,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "bravebird": {
+    "id": "bravebird",
+    "name": "Brave Bird",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "brine": {
+    "id": "brine",
+    "name": "Brine",
+    "type": "Water",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "pp": 10,
     "priority": 0
   },
   "bubble": {
@@ -83,6 +276,79 @@ export const MOVES: Record<string, MoveDef> = {
       "spe": -1
     }
   },
+  "bugbuzz": {
+    "id": "bugbuzz",
+    "name": "Bug Buzz",
+    "type": "Bug",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "spd": -1
+    }
+  },
+  "bulldoze": {
+    "id": "bulldoze",
+    "name": "Bulldoze",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "spe": -1
+    }
+  },
+  "bulletpunch": {
+    "id": "bulletpunch",
+    "name": "Bullet Punch",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 1
+  },
+  "burnup": {
+    "id": "burnup",
+    "name": "Burn Up",
+    "type": "Fire",
+    "category": "Special",
+    "power": 130,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "calmmind": {
+    "id": "calmmind",
+    "name": "Calm Mind",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "spa": 1,
+      "spd": 1
+    }
+  },
+  "captivate": {
+    "id": "captivate",
+    "name": "Captivate",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "spa": -2
+    }
+  },
   "charm": {
     "id": "charm",
     "name": "Charm",
@@ -95,6 +361,50 @@ export const MOVES: Record<string, MoveDef> = {
     "statBoosts": {
       "atk": -2
     }
+  },
+  "chipaway": {
+    "id": "chipaway",
+    "name": "Chip Away",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "closecombat": {
+    "id": "closecombat",
+    "name": "Close Combat",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0,
+    "statBoosts": {
+      "def": -1,
+      "spd": -1
+    }
+  },
+  "confuseray": {
+    "id": "confuseray",
+    "name": "Confuse Ray",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "confusion": {
+    "id": "confusion",
+    "name": "Confusion",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 50,
+    "accuracy": 100,
+    "pp": 25,
+    "priority": 0
   },
   "copycat": {
     "id": "copycat",
@@ -119,6 +429,16 @@ export const MOVES: Record<string, MoveDef> = {
       "def": 3
     }
   },
+  "counter": {
+    "id": "counter",
+    "name": "Counter",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": -5
+  },
   "covet": {
     "id": "covet",
     "name": "Covet",
@@ -127,6 +447,49 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 60,
     "accuracy": 100,
     "pp": 25,
+    "priority": 0
+  },
+  "crunch": {
+    "id": "crunch",
+    "name": "Crunch",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "def": -1
+    }
+  },
+  "curse": {
+    "id": "curse",
+    "name": "Curse",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "darkpulse": {
+    "id": "darkpulse",
+    "name": "Dark Pulse",
+    "type": "Dark",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "dazzlinggleam": {
+    "id": "dazzlinggleam",
+    "name": "Dazzling Gleam",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 10,
     "priority": 0
   },
   "defensecurl": {
@@ -141,6 +504,56 @@ export const MOVES: Record<string, MoveDef> = {
     "statBoosts": {
       "def": 1
     }
+  },
+  "destinybond": {
+    "id": "destinybond",
+    "name": "Destiny Bond",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "detect": {
+    "id": "detect",
+    "name": "Detect",
+    "type": "Fighting",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 4
+  },
+  "dig": {
+    "id": "dig",
+    "name": "Dig",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "disable": {
+    "id": "disable",
+    "name": "Disable",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "disarmingvoice": {
+    "id": "disarmingvoice",
+    "name": "Disarming Voice",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
   },
   "discharge": {
     "id": "discharge",
@@ -162,6 +575,16 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 120,
     "accuracy": 100,
     "pp": 15,
+    "priority": 0
+  },
+  "doublehit": {
+    "id": "doublehit",
+    "name": "Double Hit",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 35,
+    "accuracy": 90,
+    "pp": 10,
     "priority": 0
   },
   "doublekick": {
@@ -199,6 +622,123 @@ export const MOVES: Record<string, MoveDef> = {
     "status": "par",
     "statusChance": 30
   },
+  "dragonclaw": {
+    "id": "dragonclaw",
+    "name": "Dragon Claw",
+    "type": "Dragon",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "dragondance": {
+    "id": "dragondance",
+    "name": "Dragon Dance",
+    "type": "Dragon",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1,
+      "spe": 1
+    }
+  },
+  "dragonpulse": {
+    "id": "dragonpulse",
+    "name": "Dragon Pulse",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 85,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "dragonrage": {
+    "id": "dragonrage",
+    "name": "Dragon Rage",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "dragonrush": {
+    "id": "dragonrush",
+    "name": "Dragon Rush",
+    "type": "Dragon",
+    "category": "Physical",
+    "power": 100,
+    "accuracy": 75,
+    "pp": 10,
+    "priority": 0
+  },
+  "dragontail": {
+    "id": "dragontail",
+    "name": "Dragon Tail",
+    "type": "Dragon",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": -6
+  },
+  "drainingkiss": {
+    "id": "drainingkiss",
+    "name": "Draining Kiss",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 50,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "dreameater": {
+    "id": "dreameater",
+    "name": "Dream Eater",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 100,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "drillpeck": {
+    "id": "drillpeck",
+    "name": "Drill Peck",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "earthpower": {
+    "id": "earthpower",
+    "name": "Earth Power",
+    "type": "Ground",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "spd": -1
+    }
+  },
+  "earthquake": {
+    "id": "earthquake",
+    "name": "Earthquake",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 100,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
   "electroball": {
     "id": "electroball",
     "name": "Electro Ball",
@@ -221,6 +761,46 @@ export const MOVES: Record<string, MoveDef> = {
     "status": "brn",
     "statusChance": 10
   },
+  "endure": {
+    "id": "endure",
+    "name": "Endure",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 4
+  },
+  "extrasensory": {
+    "id": "extrasensory",
+    "name": "Extrasensory",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "extremespeed": {
+    "id": "extremespeed",
+    "name": "Extreme Speed",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 2
+  },
+  "falseswipe": {
+    "id": "falseswipe",
+    "name": "False Swipe",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 40,
+    "priority": 0
+  },
   "feint": {
     "id": "feint",
     "name": "Feint",
@@ -230,6 +810,38 @@ export const MOVES: Record<string, MoveDef> = {
     "accuracy": 100,
     "pp": 10,
     "priority": 2
+  },
+  "feintattack": {
+    "id": "feintattack",
+    "name": "Feint Attack",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "finalgambit": {
+    "id": "finalgambit",
+    "name": "Final Gambit",
+    "type": "Fighting",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "fireblast": {
+    "id": "fireblast",
+    "name": "Fire Blast",
+    "type": "Fire",
+    "category": "Special",
+    "power": 110,
+    "accuracy": 85,
+    "pp": 5,
+    "priority": 0,
+    "status": "brn",
+    "statusChance": 10
   },
   "firefang": {
     "id": "firefang",
@@ -250,6 +862,26 @@ export const MOVES: Record<string, MoveDef> = {
     "category": "Special",
     "power": 35,
     "accuracy": 85,
+    "pp": 15,
+    "priority": 0
+  },
+  "fissure": {
+    "id": "fissure",
+    "name": "Fissure",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 30,
+    "pp": 5,
+    "priority": 0
+  },
+  "flail": {
+    "id": "flail",
+    "name": "Flail",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
     "pp": 15,
     "priority": 0
   },
@@ -275,6 +907,18 @@ export const MOVES: Record<string, MoveDef> = {
     "status": "brn",
     "statusChance": 10
   },
+  "flamewheel": {
+    "id": "flamewheel",
+    "name": "Flame Wheel",
+    "type": "Fire",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 25,
+    "priority": 0,
+    "status": "brn",
+    "statusChance": 10
+  },
   "flareblitz": {
     "id": "flareblitz",
     "name": "Flare Blitz",
@@ -286,6 +930,91 @@ export const MOVES: Record<string, MoveDef> = {
     "priority": 0,
     "status": "brn",
     "statusChance": 10
+  },
+  "flashcannon": {
+    "id": "flashcannon",
+    "name": "Flash Cannon",
+    "type": "Steel",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "spd": -1
+    }
+  },
+  "focusenergy": {
+    "id": "focusenergy",
+    "name": "Focus Energy",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0
+  },
+  "forcepalm": {
+    "id": "forcepalm",
+    "name": "Force Palm",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "status": "par",
+    "statusChance": 30
+  },
+  "foresight": {
+    "id": "foresight",
+    "name": "Foresight",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 40,
+    "priority": 0
+  },
+  "furyattack": {
+    "id": "furyattack",
+    "name": "Fury Attack",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 15,
+    "accuracy": 85,
+    "pp": 20,
+    "priority": 0
+  },
+  "furycutter": {
+    "id": "furycutter",
+    "name": "Fury Cutter",
+    "type": "Bug",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 95,
+    "pp": 20,
+    "priority": 0
+  },
+  "futuresight": {
+    "id": "futuresight",
+    "name": "Future Sight",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "gigaimpact": {
+    "id": "gigaimpact",
+    "name": "Giga Impact",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 150,
+    "accuracy": 90,
+    "pp": 5,
+    "priority": 0
   },
   "growl": {
     "id": "growl",
@@ -314,6 +1043,16 @@ export const MOVES: Record<string, MoveDef> = {
       "spa": 1
     }
   },
+  "grudge": {
+    "id": "grudge",
+    "name": "Grudge",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
   "guardsplit": {
     "id": "guardsplit",
     "name": "Guard Split",
@@ -334,6 +1073,29 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 10,
     "priority": 0
   },
+  "harden": {
+    "id": "harden",
+    "name": "Harden",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0,
+    "statBoosts": {
+      "def": 1
+    }
+  },
+  "haze": {
+    "id": "haze",
+    "name": "Haze",
+    "type": "Ice",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0
+  },
   "headbutt": {
     "id": "headbutt",
     "name": "Headbutt",
@@ -342,6 +1104,48 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 70,
     "accuracy": 100,
     "pp": 15,
+    "priority": 0
+  },
+  "healingwish": {
+    "id": "healingwish",
+    "name": "Healing Wish",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "healpulse": {
+    "id": "healpulse",
+    "name": "Heal Pulse",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "heatwave": {
+    "id": "heatwave",
+    "name": "Heat Wave",
+    "type": "Fire",
+    "category": "Special",
+    "power": 95,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": 0,
+    "status": "brn",
+    "statusChance": 10
+  },
+  "heavyslam": {
+    "id": "heavyslam",
+    "name": "Heavy Slam",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
     "priority": 0
   },
   "helpinghand": {
@@ -354,6 +1158,53 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 20,
     "priority": 5
   },
+  "hex": {
+    "id": "hex",
+    "name": "Hex",
+    "type": "Ghost",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "honeclaws": {
+    "id": "honeclaws",
+    "name": "Hone Claws",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1,
+      "accuracy": 1
+    }
+  },
+  "howl": {
+    "id": "howl",
+    "name": "Howl",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 40,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1
+    }
+  },
+  "hurricane": {
+    "id": "hurricane",
+    "name": "Hurricane",
+    "type": "Flying",
+    "category": "Special",
+    "power": 110,
+    "accuracy": 70,
+    "pp": 10,
+    "priority": 0
+  },
   "hydropump": {
     "id": "hydropump",
     "name": "Hydro Pump",
@@ -362,6 +1213,95 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 110,
     "accuracy": 80,
     "pp": 5,
+    "priority": 0
+  },
+  "hyperbeam": {
+    "id": "hyperbeam",
+    "name": "Hyper Beam",
+    "type": "Normal",
+    "category": "Special",
+    "power": 150,
+    "accuracy": 90,
+    "pp": 5,
+    "priority": 0
+  },
+  "hypnosis": {
+    "id": "hypnosis",
+    "name": "Hypnosis",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 60,
+    "pp": 20,
+    "priority": 0,
+    "status": "slp",
+    "statusChance": 100
+  },
+  "icebeam": {
+    "id": "icebeam",
+    "name": "Ice Beam",
+    "type": "Ice",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "status": "frz",
+    "statusChance": 10
+  },
+  "icefang": {
+    "id": "icefang",
+    "name": "Ice Fang",
+    "type": "Ice",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "status": "frz",
+    "statusChance": 10
+  },
+  "iceshard": {
+    "id": "iceshard",
+    "name": "Ice Shard",
+    "type": "Ice",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 1
+  },
+  "icywind": {
+    "id": "icywind",
+    "name": "Icy Wind",
+    "type": "Ice",
+    "category": "Special",
+    "power": 55,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spe": -1
+    }
+  },
+  "imprison": {
+    "id": "imprison",
+    "name": "Imprison",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "incinerate": {
+    "id": "incinerate",
+    "name": "Incinerate",
+    "type": "Fire",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 15,
     "priority": 0
   },
   "inferno": {
@@ -389,6 +1329,16 @@ export const MOVES: Record<string, MoveDef> = {
       "def": 2
     }
   },
+  "ironhead": {
+    "id": "ironhead",
+    "name": "Iron Head",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
   "irontail": {
     "id": "irontail",
     "name": "Iron Tail",
@@ -402,6 +1352,16 @@ export const MOVES: Record<string, MoveDef> = {
       "def": -1
     }
   },
+  "laserfocus": {
+    "id": "laserfocus",
+    "name": "Laser Focus",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0
+  },
   "lastresort": {
     "id": "lastresort",
     "name": "Last Resort",
@@ -412,6 +1372,18 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 5,
     "priority": 0
   },
+  "lavaplume": {
+    "id": "lavaplume",
+    "name": "Lava Plume",
+    "type": "Fire",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "status": "brn",
+    "statusChance": 30
+  },
   "leechseed": {
     "id": "leechseed",
     "name": "Leech Seed",
@@ -419,6 +1391,41 @@ export const MOVES: Record<string, MoveDef> = {
     "category": "Status",
     "power": 0,
     "accuracy": 90,
+    "pp": 10,
+    "priority": 0
+  },
+  "leer": {
+    "id": "leer",
+    "name": "Leer",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0,
+    "statBoosts": {
+      "def": -1
+    }
+  },
+  "lick": {
+    "id": "lick",
+    "name": "Lick",
+    "type": "Ghost",
+    "category": "Physical",
+    "power": 30,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0,
+    "status": "par",
+    "statusChance": 30
+  },
+  "lifedew": {
+    "id": "lifedew",
+    "name": "Life Dew",
+    "type": "Water",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
     "pp": 10,
     "priority": 0
   },
@@ -431,6 +1438,240 @@ export const MOVES: Record<string, MoveDef> = {
     "accuracy": 100,
     "pp": 30,
     "priority": 0
+  },
+  "luckychant": {
+    "id": "luckychant",
+    "name": "Lucky Chant",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0
+  },
+  "meanlook": {
+    "id": "meanlook",
+    "name": "Mean Look",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "mefirst": {
+    "id": "mefirst",
+    "name": "Me First",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "memento": {
+    "id": "memento",
+    "name": "Memento",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "atk": -2,
+      "spa": -2
+    }
+  },
+  "metalburst": {
+    "id": "metalburst",
+    "name": "Metal Burst",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "metalclaw": {
+    "id": "metalclaw",
+    "name": "Metal Claw",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 95,
+    "pp": 35,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1
+    }
+  },
+  "metalsound": {
+    "id": "metalsound",
+    "name": "Metal Sound",
+    "type": "Steel",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 85,
+    "pp": 40,
+    "priority": 0,
+    "statBoosts": {
+      "spd": -2
+    }
+  },
+  "meteormash": {
+    "id": "meteormash",
+    "name": "Meteor Mash",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1
+    }
+  },
+  "minimize": {
+    "id": "minimize",
+    "name": "Minimize",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "evasion": 2
+    }
+  },
+  "mist": {
+    "id": "mist",
+    "name": "Mist",
+    "type": "Ice",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0
+  },
+  "mistyterrain": {
+    "id": "mistyterrain",
+    "name": "Misty Terrain",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "moonblast": {
+    "id": "moonblast",
+    "name": "Moonblast",
+    "type": "Fairy",
+    "category": "Special",
+    "power": 95,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spa": -1
+    }
+  },
+  "moonlight": {
+    "id": "moonlight",
+    "name": "Moonlight",
+    "type": "Fairy",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "morningsun": {
+    "id": "morningsun",
+    "name": "Morning Sun",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "mudbomb": {
+    "id": "mudbomb",
+    "name": "Mud Bomb",
+    "type": "Ground",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 85,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "accuracy": -1
+    }
+  },
+  "muddywater": {
+    "id": "muddywater",
+    "name": "Muddy Water",
+    "type": "Water",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 85,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "accuracy": -1
+    }
+  },
+  "mudshot": {
+    "id": "mudshot",
+    "name": "Mud Shot",
+    "type": "Ground",
+    "category": "Special",
+    "power": 55,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spe": -1
+    }
+  },
+  "mudslap": {
+    "id": "mudslap",
+    "name": "Mud-Slap",
+    "type": "Ground",
+    "category": "Special",
+    "power": 20,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "accuracy": -1
+    }
+  },
+  "mudsport": {
+    "id": "mudsport",
+    "name": "Mud Sport",
+    "type": "Ground",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "mysticalfire": {
+    "id": "mysticalfire",
+    "name": "Mystical Fire",
+    "type": "Fire",
+    "category": "Special",
+    "power": 75,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "spa": -1
+    }
   },
   "nastyplot": {
     "id": "nastyplot",
@@ -445,6 +1686,36 @@ export const MOVES: Record<string, MoveDef> = {
       "spa": 2
     }
   },
+  "nightmare": {
+    "id": "nightmare",
+    "name": "Nightmare",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "nightshade": {
+    "id": "nightshade",
+    "name": "Night Shade",
+    "type": "Ghost",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "nightslash": {
+    "id": "nightslash",
+    "name": "Night Slash",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
   "nuzzle": {
     "id": "nuzzle",
     "name": "Nuzzle",
@@ -456,6 +1727,109 @@ export const MOVES: Record<string, MoveDef> = {
     "priority": 0,
     "status": "par",
     "statusChance": 100
+  },
+  "odorsleuth": {
+    "id": "odorsleuth",
+    "name": "Odor Sleuth",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 40,
+    "priority": 0
+  },
+  "outrage": {
+    "id": "outrage",
+    "name": "Outrage",
+    "type": "Dragon",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "overheat": {
+    "id": "overheat",
+    "name": "Overheat",
+    "type": "Fire",
+    "category": "Special",
+    "power": 130,
+    "accuracy": 90,
+    "pp": 5,
+    "priority": 0,
+    "statBoosts": {
+      "spa": -2
+    }
+  },
+  "painsplit": {
+    "id": "painsplit",
+    "name": "Pain Split",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "payback": {
+    "id": "payback",
+    "name": "Payback",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "peck": {
+    "id": "peck",
+    "name": "Peck",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 35,
+    "accuracy": 100,
+    "pp": 35,
+    "priority": 0
+  },
+  "perishsong": {
+    "id": "perishsong",
+    "name": "Perish Song",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
+  "petalblizzard": {
+    "id": "petalblizzard",
+    "name": "Petal Blizzard",
+    "type": "Grass",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "petaldance": {
+    "id": "petaldance",
+    "name": "Petal Dance",
+    "type": "Grass",
+    "category": "Special",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "pinmissile": {
+    "id": "pinmissile",
+    "name": "Pin Missile",
+    "type": "Bug",
+    "category": "Physical",
+    "power": 25,
+    "accuracy": 95,
+    "pp": 20,
+    "priority": 0
   },
   "playnice": {
     "id": "playnice",
@@ -470,6 +1844,29 @@ export const MOVES: Record<string, MoveDef> = {
       "atk": -1
     }
   },
+  "playrough": {
+    "id": "playrough",
+    "name": "Play Rough",
+    "type": "Fairy",
+    "category": "Physical",
+    "power": 90,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "atk": -1
+    }
+  },
+  "pluck": {
+    "id": "pluck",
+    "name": "Pluck",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
   "poisonpowder": {
     "id": "poisonpowder",
     "name": "Poison Powder",
@@ -481,6 +1878,38 @@ export const MOVES: Record<string, MoveDef> = {
     "priority": 0,
     "status": "psn",
     "statusChance": 100
+  },
+  "powdersnow": {
+    "id": "powdersnow",
+    "name": "Powder Snow",
+    "type": "Ice",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 25,
+    "priority": 0,
+    "status": "frz",
+    "statusChance": 10
+  },
+  "powerswap": {
+    "id": "powerswap",
+    "name": "Power Swap",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "powertrip": {
+    "id": "powertrip",
+    "name": "Power Trip",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 20,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
   },
   "powerwhip": {
     "id": "powerwhip",
@@ -502,6 +1931,49 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 10,
     "priority": 4
   },
+  "psybeam": {
+    "id": "psybeam",
+    "name": "Psybeam",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 65,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "psychic": {
+    "id": "psychic",
+    "name": "Psychic",
+    "type": "Psychic",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "spd": -1
+    }
+  },
+  "psychup": {
+    "id": "psychup",
+    "name": "Psych Up",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "pursuit": {
+    "id": "pursuit",
+    "name": "Pursuit",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
   "quickattack": {
     "id": "quickattack",
     "name": "Quick Attack",
@@ -511,6 +1983,16 @@ export const MOVES: Record<string, MoveDef> = {
     "accuracy": 100,
     "pp": 30,
     "priority": 1
+  },
+  "quickguard": {
+    "id": "quickguard",
+    "name": "Quick Guard",
+    "type": "Fighting",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 3
   },
   "raindance": {
     "id": "raindance",
@@ -545,6 +2027,26 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 25,
     "priority": 0
   },
+  "razorwind": {
+    "id": "razorwind",
+    "name": "Razor Wind",
+    "type": "Normal",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "reflecttype": {
+    "id": "reflecttype",
+    "name": "Reflect Type",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
   "refresh": {
     "id": "refresh",
     "name": "Refresh",
@@ -555,6 +2057,16 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 20,
     "priority": 0
   },
+  "retaliate": {
+    "id": "retaliate",
+    "name": "Retaliate",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0
+  },
   "reversal": {
     "id": "reversal",
     "name": "Reversal",
@@ -563,6 +2075,72 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 0,
     "accuracy": 100,
     "pp": 15,
+    "priority": 0
+  },
+  "roar": {
+    "id": "roar",
+    "name": "Roar",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": -6
+  },
+  "rockslide": {
+    "id": "rockslide",
+    "name": "Rock Slide",
+    "type": "Rock",
+    "category": "Physical",
+    "power": 75,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": 0
+  },
+  "rocksmash": {
+    "id": "rocksmash",
+    "name": "Rock Smash",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "def": -1
+    }
+  },
+  "rockthrow": {
+    "id": "rockthrow",
+    "name": "Rock Throw",
+    "type": "Rock",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 90,
+    "pp": 15,
+    "priority": 0
+  },
+  "rocktomb": {
+    "id": "rocktomb",
+    "name": "Rock Tomb",
+    "type": "Rock",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spe": -1
+    }
+  },
+  "safeguard": {
+    "id": "safeguard",
+    "name": "Safeguard",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 25,
     "priority": 0
   },
   "sandattack": {
@@ -578,6 +2156,39 @@ export const MOVES: Record<string, MoveDef> = {
       "accuracy": -1
     }
   },
+  "sandstorm": {
+    "id": "sandstorm",
+    "name": "Sandstorm",
+    "type": "Rock",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "sandtomb": {
+    "id": "sandtomb",
+    "name": "Sand Tomb",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 35,
+    "accuracy": 85,
+    "pp": 15,
+    "priority": 0
+  },
+  "scaryface": {
+    "id": "scaryface",
+    "name": "Scary Face",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0,
+    "statBoosts": {
+      "spe": -2
+    }
+  },
   "scratch": {
     "id": "scratch",
     "name": "Scratch",
@@ -588,6 +2199,19 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 35,
     "priority": 0
   },
+  "screech": {
+    "id": "screech",
+    "name": "Screech",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 85,
+    "pp": 40,
+    "priority": 0,
+    "statBoosts": {
+      "def": -2
+    }
+  },
   "seedbomb": {
     "id": "seedbomb",
     "name": "Seed Bomb",
@@ -596,6 +2220,39 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 80,
     "accuracy": 100,
     "pp": 15,
+    "priority": 0
+  },
+  "shadowball": {
+    "id": "shadowball",
+    "name": "Shadow Ball",
+    "type": "Ghost",
+    "category": "Special",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spd": -1
+    }
+  },
+  "shadowpunch": {
+    "id": "shadowpunch",
+    "name": "Shadow Punch",
+    "type": "Ghost",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "sheercold": {
+    "id": "sheercold",
+    "name": "Sheer Cold",
+    "type": "Ice",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 30,
+    "pp": 5,
     "priority": 0
   },
   "shellsmash": {
@@ -614,6 +2271,18 @@ export const MOVES: Record<string, MoveDef> = {
       "spa": 2,
       "spe": 2
     }
+  },
+  "sing": {
+    "id": "sing",
+    "name": "Sing",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 55,
+    "pp": 15,
+    "priority": 0,
+    "status": "slp",
+    "statusChance": 100
   },
   "skullbash": {
     "id": "skullbash",
@@ -657,6 +2326,28 @@ export const MOVES: Record<string, MoveDef> = {
     "status": "slp",
     "statusChance": 100
   },
+  "smackdown": {
+    "id": "smackdown",
+    "name": "Smack Down",
+    "type": "Rock",
+    "category": "Physical",
+    "power": 50,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "smog": {
+    "id": "smog",
+    "name": "Smog",
+    "type": "Poison",
+    "category": "Special",
+    "power": 30,
+    "accuracy": 70,
+    "pp": 20,
+    "priority": 0,
+    "status": "psn",
+    "statusChance": 40
+  },
   "smokescreen": {
     "id": "smokescreen",
     "name": "Smokescreen",
@@ -670,6 +2361,19 @@ export const MOVES: Record<string, MoveDef> = {
       "accuracy": -1
     }
   },
+  "snarl": {
+    "id": "snarl",
+    "name": "Snarl",
+    "type": "Dark",
+    "category": "Special",
+    "power": 55,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "spa": -1
+    }
+  },
   "solarbeam": {
     "id": "solarbeam",
     "name": "Solar Beam",
@@ -678,6 +2382,16 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 120,
     "accuracy": 100,
     "pp": 10,
+    "priority": 0
+  },
+  "sonicboom": {
+    "id": "sonicboom",
+    "name": "Sonic Boom",
+    "type": "Normal",
+    "category": "Special",
+    "power": 0,
+    "accuracy": 90,
+    "pp": 20,
     "priority": 0
   },
   "spark": {
@@ -691,6 +2405,106 @@ export const MOVES: Record<string, MoveDef> = {
     "priority": 0,
     "status": "par",
     "statusChance": 30
+  },
+  "spite": {
+    "id": "spite",
+    "name": "Spite",
+    "type": "Ghost",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "splash": {
+    "id": "splash",
+    "name": "Splash",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 40,
+    "priority": 0
+  },
+  "steelwing": {
+    "id": "steelwing",
+    "name": "Steel Wing",
+    "type": "Steel",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 90,
+    "pp": 25,
+    "priority": 0,
+    "statBoosts": {
+      "def": 1
+    }
+  },
+  "stompingtantrum": {
+    "id": "stompingtantrum",
+    "name": "Stomping Tantrum",
+    "type": "Ground",
+    "category": "Physical",
+    "power": 75,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "stoneedge": {
+    "id": "stoneedge",
+    "name": "Stone Edge",
+    "type": "Rock",
+    "category": "Physical",
+    "power": 100,
+    "accuracy": 80,
+    "pp": 5,
+    "priority": 0
+  },
+  "suckerpunch": {
+    "id": "suckerpunch",
+    "name": "Sucker Punch",
+    "type": "Dark",
+    "category": "Physical",
+    "power": 70,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 1
+  },
+  "superpower": {
+    "id": "superpower",
+    "name": "Superpower",
+    "type": "Fighting",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 5,
+    "priority": 0,
+    "statBoosts": {
+      "atk": -1,
+      "def": -1
+    }
+  },
+  "supersonic": {
+    "id": "supersonic",
+    "name": "Supersonic",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 55,
+    "pp": 20,
+    "priority": 0
+  },
+  "swagger": {
+    "id": "swagger",
+    "name": "Swagger",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 85,
+    "pp": 15,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 2
+    }
   },
   "sweetkiss": {
     "id": "sweetkiss",
@@ -713,6 +2527,29 @@ export const MOVES: Record<string, MoveDef> = {
     "priority": 0,
     "statBoosts": {
       "evasion": -2
+    }
+  },
+  "swift": {
+    "id": "swift",
+    "name": "Swift",
+    "type": "Normal",
+    "category": "Special",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "swordsdance": {
+    "id": "swordsdance",
+    "name": "Swords Dance",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 2
     }
   },
   "synthesis": {
@@ -758,6 +2595,36 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 20,
     "priority": 0
   },
+  "taunt": {
+    "id": "taunt",
+    "name": "Taunt",
+    "type": "Dark",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "teleport": {
+    "id": "teleport",
+    "name": "Teleport",
+    "type": "Psychic",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": -6
+  },
+  "thrash": {
+    "id": "thrash",
+    "name": "Thrash",
+    "type": "Normal",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
   "thunder": {
     "id": "thunder",
     "name": "Thunder",
@@ -776,6 +2643,30 @@ export const MOVES: Record<string, MoveDef> = {
     "type": "Electric",
     "category": "Special",
     "power": 90,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0,
+    "status": "par",
+    "statusChance": 10
+  },
+  "thunderfang": {
+    "id": "thunderfang",
+    "name": "Thunder Fang",
+    "type": "Electric",
+    "category": "Physical",
+    "power": 65,
+    "accuracy": 95,
+    "pp": 15,
+    "priority": 0,
+    "status": "par",
+    "statusChance": 10
+  },
+  "thunderpunch": {
+    "id": "thunderpunch",
+    "name": "Thunder Punch",
+    "type": "Electric",
+    "category": "Physical",
+    "power": 75,
     "accuracy": 100,
     "pp": 15,
     "priority": 0,
@@ -806,6 +2697,18 @@ export const MOVES: Record<string, MoveDef> = {
     "status": "par",
     "statusChance": 100
   },
+  "toxic": {
+    "id": "toxic",
+    "name": "Toxic",
+    "type": "Poison",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 90,
+    "pp": 10,
+    "priority": 0,
+    "status": "psn",
+    "statusChance": 100
+  },
   "trumpcard": {
     "id": "trumpcard",
     "name": "Trump Card",
@@ -816,6 +2719,36 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 5,
     "priority": 0
   },
+  "twister": {
+    "id": "twister",
+    "name": "Twister",
+    "type": "Dragon",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 20,
+    "priority": 0
+  },
+  "uproar": {
+    "id": "uproar",
+    "name": "Uproar",
+    "type": "Normal",
+    "category": "Special",
+    "power": 90,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "vacuumwave": {
+    "id": "vacuumwave",
+    "name": "Vacuum Wave",
+    "type": "Fighting",
+    "category": "Special",
+    "power": 40,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 1
+  },
   "vinewhip": {
     "id": "vinewhip",
     "name": "Vine Whip",
@@ -824,6 +2757,16 @@ export const MOVES: Record<string, MoveDef> = {
     "power": 45,
     "accuracy": 100,
     "pp": 25,
+    "priority": 0
+  },
+  "waterfall": {
+    "id": "waterfall",
+    "name": "Waterfall",
+    "type": "Water",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
     "priority": 0
   },
   "watergun": {
@@ -846,6 +2789,58 @@ export const MOVES: Record<string, MoveDef> = {
     "pp": 20,
     "priority": 0
   },
+  "wavecrash": {
+    "id": "wavecrash",
+    "name": "Wave Crash",
+    "type": "Water",
+    "category": "Physical",
+    "power": 120,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "whirlpool": {
+    "id": "whirlpool",
+    "name": "Whirlpool",
+    "type": "Water",
+    "category": "Special",
+    "power": 35,
+    "accuracy": 85,
+    "pp": 15,
+    "priority": 0
+  },
+  "willowisp": {
+    "id": "willowisp",
+    "name": "Will-O-Wisp",
+    "type": "Fire",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 85,
+    "pp": 15,
+    "priority": 0,
+    "status": "brn",
+    "statusChance": 100
+  },
+  "wingattack": {
+    "id": "wingattack",
+    "name": "Wing Attack",
+    "type": "Flying",
+    "category": "Physical",
+    "power": 60,
+    "accuracy": 100,
+    "pp": 35,
+    "priority": 0
+  },
+  "wish": {
+    "id": "wish",
+    "name": "Wish",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
   "withdraw": {
     "id": "withdraw",
     "name": "Withdraw",
@@ -859,10 +2854,44 @@ export const MOVES: Record<string, MoveDef> = {
       "def": 1
     }
   },
+  "workup": {
+    "id": "workup",
+    "name": "Work Up",
+    "type": "Normal",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 30,
+    "priority": 0,
+    "statBoosts": {
+      "atk": 1,
+      "spa": 1
+    }
+  },
   "worryseed": {
     "id": "worryseed",
     "name": "Worry Seed",
     "type": "Grass",
+    "category": "Status",
+    "power": 0,
+    "accuracy": 100,
+    "pp": 10,
+    "priority": 0
+  },
+  "xscissor": {
+    "id": "xscissor",
+    "name": "X-Scissor",
+    "type": "Bug",
+    "category": "Physical",
+    "power": 80,
+    "accuracy": 100,
+    "pp": 15,
+    "priority": 0
+  },
+  "yawn": {
+    "id": "yawn",
+    "name": "Yawn",
+    "type": "Normal",
     "category": "Status",
     "power": 0,
     "accuracy": 100,
