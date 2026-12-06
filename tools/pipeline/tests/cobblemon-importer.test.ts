@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { PNG } from "pngjs";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   importCobblemonRoster,
@@ -382,20 +383,42 @@ describe("importCobblemonRoster", () => {
     ) as { animations: Record<string, unknown> };
     expect(pupitarAnim.animations.demopose).toBeUndefined();
 
-    // Emissive texture & render controller checks for Charmander and Pikachu
-    for (const emissiveId of ["charmander", "pikachu"]) {
+    // Single-pass baked emissive & clean transparent pixels (no entity_emissive_alpha cutout bleed)
+    for (const emissiveId of ["charmander", "pikachu", "venomoth"]) {
       const emissivePng = path.join(
         rpOutDir,
         `textures/entity/mon_${emissiveId}/${emissiveId}_emissive.png`
       );
-      expect(fs.existsSync(emissivePng)).toBe(true);
+      expect(fs.existsSync(emissivePng)).toBe(false);
       const rc = JSON.parse(
         fs.readFileSync(
           path.join(rpOutDir, `render_controllers/mon_${emissiveId}.render_controllers.json`),
           "utf8"
         )
       ) as { render_controllers: Record<string, unknown> };
-      expect(rc.render_controllers[`controller.render.livingrealms.${emissiveId}_emissive`]).toBeDefined();
+      expect(rc.render_controllers[`controller.render.livingrealms.${emissiveId}`]).toBeDefined();
+      expect(
+        rc.render_controllers[`controller.render.livingrealms.${emissiveId}_emissive`]
+      ).toBeUndefined();
+
+      const bakedPng = PNG.sync.read(
+        fs.readFileSync(path.join(rpOutDir, `textures/entity/mon_${emissiveId}/${emissiveId}.png`))
+      );
+      let dirtyTransparent = 0;
+      let opaqueCount = 0;
+      for (let i = 0; i < bakedPng.data.length; i += 4) {
+        if (bakedPng.data[i + 3] === 0) {
+          if (bakedPng.data[i] !== 0 || bakedPng.data[i + 1] !== 0 || bakedPng.data[i + 2] !== 0) {
+            dirtyTransparent += 1;
+          }
+        } else {
+          opaqueCount += 1;
+        }
+      }
+      expect(dirtyTransparent).toBe(0);
+      if (emissiveId === "charmander") {
+        expect(opaqueCount).toBeGreaterThan(1500);
+      }
     }
   });
 

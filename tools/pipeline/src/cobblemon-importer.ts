@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import JSZip from "jszip";
+import { PNG } from "pngjs";
 
 export interface RosterEntry {
   id: string;
@@ -1313,6 +1314,41 @@ function writeBufferFile(filePath: string, buf: Buffer): void {
   fs.writeFileSync(filePath, buf);
 }
 
+function bakeEntityTexture(baseBuf: Buffer, emissiveBuf?: Buffer): Buffer {
+  const base = PNG.sync.read(baseBuf);
+  if (emissiveBuf) {
+    const em = PNG.sync.read(emissiveBuf);
+    if (em.width === base.width && em.height === base.height) {
+      for (let i = 0; i < base.data.length; i += 4) {
+        const ea = em.data[i + 3];
+        if (ea === 0) continue;
+        if (ea === 255 || base.data[i + 3] === 0) {
+          base.data[i] = em.data[i];
+          base.data[i + 1] = em.data[i + 1];
+          base.data[i + 2] = em.data[i + 2];
+          base.data[i + 3] = 255;
+        } else {
+          const alpha = ea / 255;
+          const inv = 1 - alpha;
+          base.data[i] = Math.round(em.data[i] * alpha + base.data[i] * inv);
+          base.data[i + 1] = Math.round(em.data[i + 1] * alpha + base.data[i + 1] * inv);
+          base.data[i + 2] = Math.round(em.data[i + 2] * alpha + base.data[i + 2] * inv);
+          base.data[i + 3] = 255;
+        }
+      }
+    }
+  }
+  // Zero out hidden RGB values on alpha=0 cutout pixels so mipmaps/shaders never bleed sage green
+  for (let i = 0; i < base.data.length; i += 4) {
+    if (base.data[i + 3] === 0) {
+      base.data[i] = 0;
+      base.data[i + 1] = 0;
+      base.data[i + 2] = 0;
+    }
+  }
+  return PNG.sync.write(base);
+}
+
 function resolveTextureRef(tex: string | { frames?: string[] } | undefined): string | undefined {
   if (!tex) return undefined;
   if (typeof tex === "string") return cobblemonRefToJarPath(tex);
@@ -1741,48 +1777,38 @@ export async function importCobblemonRoster(opts: {
     }
     writeMinifiedJsonFile(path.join(opts.rpOutDir, `models/entity/mon_${id}.geo.json`), geoJson);
 
-    // Textures (normal, shiny, optional emissive)
+    // Textures (normal, shiny; composite emissive layers & clear transparent RGB to avoid cutout bleed)
     const normalTexPath = resolveTextureRef(baseVariation.texture);
     const normalTexEntry = normalTexPath ? jarZip.file(normalTexPath) : null;
     if (!normalTexEntry || !normalTexPath) {
       throw new Error(`Missing normal texture in JAR: ${normalTexPath ?? "undefined"}`);
     }
-    writeBufferFile(
-      path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}.png`),
-      await normalTexEntry.async("nodebuffer")
-    );
+    const normalTexBuf = await normalTexEntry.async("nodebuffer");
 
     const shinyTexPath = resolveTextureRef(shinyVariation?.texture) ?? normalTexPath;
     const shinyTexEntry = jarZip.file(shinyTexPath) ?? normalTexEntry;
-    writeBufferFile(
-      path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_shiny.png`),
-      await shinyTexEntry.async("nodebuffer")
-    );
+    const shinyTexBuf = await shinyTexEntry.async("nodebuffer");
 
     const emissiveJarPath = resolveEmissiveFromVariation(baseVariation);
     const emissiveShinyJarPath = resolveEmissiveFromVariation(shinyVariation);
-    let hasEmissive = false;
-    let hasEmissiveShiny = false;
-    if (emissiveJarPath) {
-      const emissiveEntry = jarZip.file(emissiveJarPath);
-      if (emissiveEntry) {
-        writeBufferFile(
-          path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_emissive.png`),
-          await emissiveEntry.async("nodebuffer")
-        );
-        hasEmissive = true;
-      }
-    }
-    if (emissiveShinyJarPath) {
-      const emissiveShinyEntry = jarZip.file(emissiveShinyJarPath);
-      if (emissiveShinyEntry) {
-        writeBufferFile(
-          path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_emissive_shiny.png`),
-          await emissiveShinyEntry.async("nodebuffer")
-        );
-        hasEmissiveShiny = true;
-      }
-    }
+    const emissiveEntry = emissiveJarPath ? jarZip.file(emissiveJarPath) : null;
+    const emissiveBuf = emissiveEntry ? await emissiveEntry.async("nodebuffer") : undefined;
+    const emissiveShinyEntry = emissiveShinyJarPath ? jarZip.file(emissiveShinyJarPath) : null;
+    const emissiveShinyBuf = emissiveShinyEntry
+      ? await emissiveShinyEntry.async("nodebuffer")
+      : emissiveBuf;
+
+    writeBufferFile(
+      path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}.png`),
+      bakeEntityTexture(normalTexBuf, emissiveBuf)
+    );
+    writeBufferFile(
+      path.join(opts.rpOutDir, `textures/entity/mon_${id}/${id}_shiny.png`),
+      bakeEntityTexture(shinyTexBuf, emissiveShinyBuf)
+    );
+
+    const hasEmissive = false;
+    const hasEmissiveShiny = false;
 
     // Animations (filter valid animation.* keys, strip geckolib/timeline/particles, sanitize Molang, resolve poser, prune unused clips, minify)
     const animCandidates = animsByDex4.get(dex4) ?? [];
